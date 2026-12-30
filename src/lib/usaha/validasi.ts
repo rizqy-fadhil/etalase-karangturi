@@ -22,7 +22,7 @@ const teks = (nilai: unknown) =>
  * Memeriksa dan merapikan isian usaha. Dipakai di HP dan diulang di server,
  * jadi aturan formulir mitra, panel admin, dan impor selalu sama.
  */
-export function periksaIsi(mentah: unknown): HasilPeriksa {
+export function periksaIsi(mentah: unknown, pilihan: { tanpaFoto?: boolean } = {}): HasilPeriksa {
   const data = objek(mentah);
   const galat: Galat = {};
 
@@ -57,7 +57,7 @@ export function periksaIsi(mentah: unknown): HasilPeriksa {
   );
 
   const foto = Array.isArray(data.foto) ? [...new Set(data.foto)] : [];
-  if (!foto.length) galat.foto = 'Tambahkan minimal satu foto usaha.';
+  if (!foto.length && !pilihan.tanpaFoto) galat.foto = 'Tambahkan minimal satu foto usaha.';
   else if (foto.length > BATAS.fotoUsaha) galat.foto = `Paling banyak ${BATAS.fotoUsaha} foto usaha.`;
   else if (!foto.every((id) => typeof id === 'string' && POLA_ID.test(id))) {
     galat.foto = 'Foto tidak dikenali. Unggah lagi.';

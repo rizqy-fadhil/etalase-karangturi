@@ -1,0 +1,114 @@
+---
+import { Content } from '../../../docs/guides/ADMIN_GUIDE.md';
+import Admin from '../../layouts/Admin.astro';
+---
+
+<Admin judul="Panduan pengurus" kembali="/admin/akun" aktif="/admin/akun">
+  <button class="tombol lembut" type="button" data-cetak>Cetak panduan (A4)</button>
+  <article class="kartu panduan">
+    <Content />
+  </article>
+</Admin>
+
+<script>
+  document.querySelector('[data-cetak]')?.addEventListener('click', () => window.print());
+</script>
+
+<style is:global>
+  .panduan > * {
+    max-width: 640px;
+  }
+
+  /* Judul sudah ada di kepala halaman. Dua kalimat ini hanya berguna di repository. */
+  .panduan > h1,
+  .panduan > h1 + p,
+  .panduan > p:last-child {
+    display: none;
+  }
+
+  .panduan h2 {
+    margin-top: 16px;
+    font-size: 1.125rem;
+  }
+
+  .panduan :is(ol, ul) {
+    display: grid;
+    gap: 6px;
+    padding-left: 22px;
+  }
+
+  .panduan ol {
+    list-style: decimal;
+  }
+
+  .panduan ul {
+    list-style: disc;
+  }
+
+  .panduan img {
+    width: min(240px, 100%);
+    height: auto;
+    border: 1px solid var(--netral-200);
+    border-radius: 12px;
+  }
+
+  .panduan table {
+    border-collapse: collapse;
+  }
+
+  .panduan :is(th, td) {
+    padding: 8px;
+    border: 1px solid var(--netral-200);
+    text-align: left;
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+
+    body:has(.panduan) :is(nav, header a, [data-cetak]) {
+      display: none;
+    }
+
+    body {
+      background: none;
+    }
+
+    .panduan.kartu {
+      display: block;
+      padding: 0;
+      box-shadow: none;
+      font-size: 11pt;
+    }
+
+    .panduan h2 {
+      margin: 6mm 0 2mm;
+      break-after: avoid;
+    }
+
+    .panduan p:has(img) {
+      float: right;
+      margin: 0 0 4mm 6mm;
+      break-inside: avoid;
+    }
+
+    .panduan img {
+      width: 42mm;
+    }
+
+    .panduan h2:has(+ p > img) {
+      clear: both;
+    }
+
+    /* Gambar yang mengapung tidak boleh terpotong ke halaman berikutnya. */
+    .panduan h2:nth-of-type(3) {
+      break-before: page;
+    }
+
+    .panduan :is(li, table) {
+      break-inside: avoid;
+    }
+  }
+</style>

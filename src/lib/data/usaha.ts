@@ -230,14 +230,24 @@ export async function ubahUsaha(
   return true;
 }
 
-export async function ubahStatus(db: Db, admin: Admin, id: string, status: StatusUsaha) {
-  const usaha = await db.prepare('SELECT nama FROM usaha WHERE id = ?').bind(id).first<{ nama: string }>();
-  if (!usaha) return false;
+/** Usaha tanpa foto, misalnya hasil impor, belum boleh ditayangkan. */
+export async function ubahStatus(
+  db: Db,
+  admin: Admin,
+  id: string,
+  status: StatusUsaha,
+): Promise<'berhasil' | 'tidak-ada' | 'tanpa-foto'> {
+  const usaha = await db
+    .prepare('SELECT nama, EXISTS (SELECT 1 FROM usaha_foto WHERE usaha_id = usaha.id) AS berfoto FROM usaha WHERE id = ?')
+    .bind(id)
+    .first<{ nama: string; berfoto: number }>();
+  if (!usaha) return 'tidak-ada';
+  if (status === 'tayang' && !usaha.berfoto) return 'tanpa-foto';
   const tindakan: Tindakan = status === 'tayang' ? 'tayangkan' : 'sembunyikan';
   await jalankan(db, [
     ...jaga(db, 'SELECT count(*) FROM usaha WHERE id = ? AND status <> ?', id, status),
     db.prepare('UPDATE usaha SET status = ?, versi = versi + 1 WHERE id = ?').bind(status, id),
     catat(db, admin, { tindakan, usahaId: id, judul: usaha.nama }),
   ]);
-  return true;
+  return 'berhasil';
 }

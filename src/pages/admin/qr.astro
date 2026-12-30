@@ -1,0 +1,59 @@
+---
+import { env } from 'cloudflare:workers';
+import KotakInfo from '../../components/KotakInfo.astro';
+import Qr from '../../components/Qr.astro';
+import TidakAda from '../../components/TidakAda.astro';
+import Admin from '../../layouts/Admin.astro';
+import { bacaUsaha } from '../../lib/data/usaha';
+
+const id = Astro.url.searchParams.get('usaha');
+const usaha = id ? await bacaUsaha(env.DB, id) : null;
+if (id && !usaha) Astro.response.status = 404;
+const alamat = usaha ? `${Astro.url.origin}/usaha/${usaha.slug}` : Astro.url.origin;
+const saring = id ? `usaha=${id}&` : '';
+---
+
+{
+  id && !usaha ? (
+    <TidakAda />
+  ) : (
+    <Admin
+      judul={usaha ? `QR ${usaha.isi.nama}` : 'QR beranda'}
+      kembali={usaha ? `/admin/umkm/${usaha.id}` : '/admin/akun'}
+      aktif={usaha ? '/admin/umkm' : '/admin/akun'}
+    >
+      <section class="kartu">
+        <div class="qr">
+          <Qr teks={alamat} />
+        </div>
+        <p class="alamat">
+          Membuka <strong>{alamat}</strong>
+        </p>
+        <a class="tombol" href={`/admin/cetak?${saring}ukuran=a6`}>
+          Cetak stiker A6
+        </a>
+        <a class="tombol garis" href={`/admin/cetak?${saring}ukuran=a3`}>
+          Cetak poster A3
+        </a>
+        <a class="tombol garis" href={`/api/admin/qr.svg${id ? `?usaha=${id}` : ''}`} download>
+          Unduh QR saja (SVG)
+        </a>
+      </section>
+      <KotakInfo>
+        Alamat di atas harus sudah final sebelum dicetak. Kalau alamat website berganti, QR yang sudah
+        dicetak tidak berfungsi lagi. Coba pindai satu cetakan dulu.
+      </KotakInfo>
+    </Admin>
+  )
+}
+
+<style>
+  .qr {
+    width: min(260px, 100%);
+    margin: 0 auto;
+  }
+
+  .alamat {
+    text-align: center;
+  }
+</style>

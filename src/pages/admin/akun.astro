@@ -1,11 +1,14 @@
 ---
-import { Globe, LogOut, Users } from '@lucide/astro';
+import { BookOpen, Database, Globe, LogOut, QrCode, Users } from '@lucide/astro';
 import DaftarMenu from '../../components/DaftarMenu.astro';
 import Admin from '../../layouts/Admin.astro';
 
 const { nama, email } = Astro.locals.admin!;
 const menu = [
   { ke: '/admin/kelola', nama: 'Kelola admin', ket: 'Tambah atau keluarkan pengurus', ikon: Users },
+  { ke: '/admin/data', nama: 'Data dan cadangan', ket: 'Unduh, impor, dan cadangkan', ikon: Database },
+  { ke: '/admin/qr', nama: 'QR beranda', ket: 'Poster dan stiker siap cetak', ikon: QrCode },
+  { ke: '/admin/panduan', nama: 'Panduan pengurus', ket: 'Bisa dicetak', ikon: BookOpen },
   { ke: '/', nama: 'Buka website', ikon: Globe },
 ];
 ---
