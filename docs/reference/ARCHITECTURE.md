@@ -60,6 +60,7 @@ Aturan cache ada di `src/middleware.ts`:
 
 - Halaman umum segar 1 menit, lalu salinan lama boleh dipakai paling lama 5 menit sambil diperbarui. Foto tayang disimpan 1 jam.
 - Perubahan oleh pengurus langsung mengosongkan cache halaman umum dan foto.
+- Pencarian menyaring daftar di HP, jadi semua kata memakai satu halaman dari cache. Tanpa JavaScript, server yang menyaring.
 - Halaman umum tidak pernah membaca sesi. Halaman lain selalu `no-store`.
 
 Hasil ukur CPU ada di [TESTING](../guides/TESTING.md).

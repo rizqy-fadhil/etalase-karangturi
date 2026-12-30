@@ -57,7 +57,9 @@ Diukur 30 Desember 2026 dengan 8 usaha contoh, sebelum halaman umum memakai Work
 | Profil usaha | 9,1 ms | 39,9 ms | 11 dari 25 |
 | Foto besar | 4,9 ms | 13,5 ms | 2 dari 26 |
 
-Semua permintaan tetap dijawab 200. Pengukuran setelah cache dipasang **belum dilakukan**.
+Setelah cache dipasang, 100 kunjungan ke empat halaman itu hanya menjalankan Worker 6 kali. Beranda dan pencarian memakai 4,5 sampai 7,8 ms, sedangkan profil usaha 11,1 dan 18,5 ms. Pencarian dengan 15 kata berbeda selalu menjalankan Worker, mediannya 18,0 ms dan 9 kali melewati batas. Karena itu pencarian dipindahkan ke HP pengunjung, dan perubahan ini **belum diukur**.
+
+Semua permintaan pada kedua pengukuran dijawab 200, tanpa galat 1102.
 
 ## Menguji di HP
 

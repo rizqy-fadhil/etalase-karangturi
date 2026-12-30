@@ -7,7 +7,7 @@ Alamat profil usaha tidak boleh berubah setelah QR dicetak.
 | Alamat | Halaman | Akses |
 | --- | --- | --- |
 | `/` | Beranda | Umum |
-| `/jelajahi?q=&kategori=` | Jelajahi dan pencarian | Umum |
+| `/jelajahi?q=&kategori=` | Jelajahi dan pencarian. Dengan JavaScript, kata ditulis di `#cari=` | Umum |
 | `/usaha/{slug}` | Profil usaha | Umum |
 | `/usaha/{slug}/menu` | Semua menu | Umum |
 | `/tersimpan` | Tersimpan | Umum, data di HP atau akun |

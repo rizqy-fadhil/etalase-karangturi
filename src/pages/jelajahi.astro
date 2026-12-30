@@ -35,7 +35,7 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
       <KolomCari nilai={cari}>
         {kategori && <input type="hidden" name="kategori" value={kategori} />}
       </KolomCari>
-      <nav aria-label="Kategori">
+      <nav aria-label="Kategori" data-kategori>
         <a class="pil" href={alamat()} aria-current={kategori ? undefined : 'true'}>Semua</a>
         {
           KATEGORI.map((k) => (
@@ -51,16 +51,18 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
   <div class="isi">
     {
       usaha.length ? (
-        <>
-          <h2>{usaha.length} usaha</h2>
+        <div data-hasil>
+          <h2 data-jumlah aria-live="polite">
+            {usaha.length} usaha
+          </h2>
           <ul class="kisi">
             {usaha.map((u, i) => (
-              <li>
+              <li data-cari={`${u.nama}\n${u.kategori}\n${u.namaProduk}`.toLowerCase()}>
                 <KartuUsaha usaha={u} utama={i < 4} />
               </li>
             ))}
           </ul>
-        </>
+        </div>
       ) : cari ? (
         <Kosong judul="Belum ada usaha yang cocok">
           <Search slot="ikon" size={44} aria-hidden="true" />
@@ -82,8 +84,30 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
         </Kosong>
       )
     }
+    {
+      !cari && usaha.length > 0 && (
+        <div data-kosong aria-live="polite" hidden>
+          <Kosong judul="Belum ada usaha yang cocok">
+            <Search slot="ikon" size={44} aria-hidden="true" />
+            <p>
+              Tidak ada hasil untuk "<span data-kata />"{kategori && ` di ${kategori}`}. Coba kata yang
+              lebih umum, misalnya "nasi" atau "makanan".
+            </p>
+            <a class="tombol lembut" href="/jelajahi">
+              Lihat semua usaha
+            </a>
+          </Kosong>
+        </div>
+      )
+    }
   </div>
 </Publik>
+
+<script>
+  import { pasangSaringan } from '../lib/klien/cari';
+
+  pasangSaringan();
+</script>
 
 <style>
   header {

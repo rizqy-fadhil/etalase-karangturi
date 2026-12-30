@@ -25,6 +25,12 @@ const { nilai = '', aksi = '/jelajahi', label = 'Cari usaha atau produk' } = Ast
   <slot />
 </form>
 
+<script>
+  import { pasangKolomCari } from '../lib/klien/cari';
+
+  pasangKolomCari();
+</script>
+
 <style>
   form {
     display: flex;

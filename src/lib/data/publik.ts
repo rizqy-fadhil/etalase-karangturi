@@ -14,9 +14,11 @@ export interface RingkasanUsaha {
   jamBuka: JamBuka | null;
   foto: string | null;
   hargaMulai: number | null;
+  /** Nama semua produk, untuk pencarian di HP. */
+  namaProduk: string;
 }
 
-export interface ProfilUsaha extends Omit<RingkasanUsaha, 'foto' | 'hargaMulai'> {
+export interface ProfilUsaha extends Omit<RingkasanUsaha, 'foto' | 'hargaMulai' | 'namaProduk'> {
   whatsapp: string;
   deskripsi: string | null;
   metodeBayar: MetodeBayar[];
@@ -36,11 +38,13 @@ interface BarisRingkas {
   jam_buka: string | null;
   foto: string | null;
   harga_mulai: number | null;
+  nama_produk: string | null;
 }
 
 const RINGKAS = `SELECT u.slug, u.nama, u.kategori, u.alamat, u.jam_buka,
   (SELECT foto_id FROM usaha_foto WHERE usaha_id = u.id ORDER BY urutan LIMIT 1) AS foto,
-  (SELECT min(harga) FROM produk WHERE usaha_id = u.id) AS harga_mulai
+  (SELECT min(harga) FROM produk WHERE usaha_id = u.id) AS harga_mulai,
+  (SELECT group_concat(nama, char(10)) FROM produk WHERE usaha_id = u.id) AS nama_produk
   FROM usaha u WHERE u.status = 'tayang'`;
 
 const keRingkasan = (baris: BarisRingkas): RingkasanUsaha => ({
@@ -51,6 +55,7 @@ const keRingkasan = (baris: BarisRingkas): RingkasanUsaha => ({
   jamBuka: baris.jam_buka ? (JSON.parse(baris.jam_buka) as JamBuka) : null,
   foto: baris.foto,
   hargaMulai: baris.harga_mulai,
+  namaProduk: baris.nama_produk ?? '',
 });
 
 export async function daftarUsaha(db: Db, saring: { cari?: string; kategori?: Kategori } = {}) {
