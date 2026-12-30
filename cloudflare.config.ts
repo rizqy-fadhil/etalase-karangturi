@@ -13,8 +13,6 @@ export default defineConfig(({ mode }) => {
       compatibilityDate: '2026-12-01',
       env: {
         DB: bindings.d1(mode === 'development' ? { id: DB_LOKAL } : { name: nama }),
-        // Membuka endpoint percobaan ENV-01. Selalu mati di produksi.
-        PERCOBAAN: bindings.text(produksi ? 'mati' : 'nyala'),
       },
       observability: { enabled: true },
     },

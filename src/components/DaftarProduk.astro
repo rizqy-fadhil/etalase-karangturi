@@ -1,0 +1,71 @@
+---
+import type { Kategori } from '../lib/konstanta';
+import type { Produk } from '../lib/usaha/tipe';
+import { tulisHarga } from '../lib/format';
+import FotoAtauIkon from './FotoAtauIkon.astro';
+
+interface Props {
+  produk: Produk[];
+  kategori: Kategori;
+}
+
+const { produk, kategori } = Astro.props;
+---
+
+<ul>
+  {
+    produk.map((barang) => (
+      <li>
+        <div class="foto">
+          <FotoAtauIkon foto={barang.fotoId} kategori={kategori} />
+        </div>
+        <div>
+          <p class="nama">{barang.nama}</p>
+          <p class="harga">{tulisHarga(barang)}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: 16px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  li > div:last-child {
+    min-width: 0;
+  }
+
+  .foto {
+    flex: none;
+    overflow: hidden;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+  }
+
+  .nama {
+    font-weight: 600;
+    line-height: 1.4667;
+  }
+
+  .harga {
+    color: var(--primer-700);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

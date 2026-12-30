@@ -27,7 +27,7 @@ Aplikasi memakai bahasa Indonesia sehari-hari yang dipahami warga dari semua umu
 
 | Keadaan | Teks |
 | --- | --- |
-| Pencarian kosong | Belum ada usaha yang cocok. Coba kata yang lebih umum, misalnya "sate" atau "makanan". |
+| Pencarian kosong | Belum ada usaha yang cocok. Coba kata yang lebih umum, misalnya "nasi" atau "makanan". |
 | Nomor salah | Nomor WhatsApp belum lengkap. |
 | Jaringan putus | Belum terkirim. Periksa internet, lalu coba lagi. Isian Anda masih ada. |
 | Pendaftaran terkirim | Pengurus memeriksa isian dan foto. Kabar dikirim ke nomor WhatsApp Anda. |

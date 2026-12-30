@@ -24,7 +24,9 @@ Status: rancangan awal. Alamat dapat berubah sampai issue terkait selesai, kecua
 
 | Metode dan alamat | Fungsi | Akses |
 | --- | --- | --- |
-| `GET /foto/{id}` | Menyajikan foto dengan cache | Umum, hanya usaha tayang |
+| `POST /api/foto` | Menyimpan satu foto yang sudah dikecilkan, dalam ukuran besar dan kecil | Umum, dibatasi |
+| `GET /foto/{id}/{besar\|kecil}` | Menyajikan foto dengan cache | Umum, hanya usaha tayang |
+| `GET /tersimpan/daftar?slug=` | Potongan halaman berisi usaha tersimpan | Umum |
 | `POST /api/pengajuan` | Mengirim pendaftaran | Umum, dibatasi |
 | `GET /api/ubah/{token}` | Mengambil data usaha sendiri | Tautan khusus |
 | `POST /api/ubah/{token}` | Mengirim perubahan | Tautan khusus |
@@ -57,7 +59,8 @@ Status: rancangan awal. Alamat dapat berubah sampai issue terkait selesai, kecua
 | `BELUM_MASUK` | 401 | Sesi tidak ada atau berakhir |
 | `TIDAK_BERHAK` | 403 | Akun tidak punya izin |
 | `TIDAK_DITEMUKAN` | 404 | Data atau tautan tidak berlaku |
-| `SUDAH_DIPUTUSKAN` | 409 | Pengajuan sudah diputuskan admin lain |
+| `SUDAH_BERUBAH` | 409 | Data sudah diubah atau diputuskan orang lain |
+| `TERLALU_BESAR` | 413 | Kiriman melebihi batas ukuran |
 | `TERLALU_SERING` | 429 | Kiriman dibatasi sementara |
 
 Galat server tidak menampilkan detail teknis ke pengguna.

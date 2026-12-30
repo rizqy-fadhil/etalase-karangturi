@@ -51,6 +51,6 @@ Catat di issue atau pull request: tanggal, commit, lingkungan, perangkat, hasil 
 
 ## Data uji
 
-Pengujian memakai usaha fiktif dan foto dari `public/images/contoh/`. Nomor contoh ditulis `08xx-xxxx-xxxx`. Untuk uji WhatsApp, pakai nomor anggota tim yang dimasukkan di lingkungan uji dan tidak ditulis di repository.
+Pengujian memakai usaha fiktif dan foto dari `database/seed/foto/`. Nomor contoh ditulis `08xx-xxxx-xxxx`. Untuk uji WhatsApp, pakai nomor anggota tim yang dimasukkan di lingkungan uji dan tidak ditulis di repository.
 
 [Indeks planning](README.md) · [Beranda dokumentasi](../README.md)

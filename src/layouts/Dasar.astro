@@ -3,21 +3,50 @@ import '../styles/global.css';
 
 interface Props {
   judul: string;
-  deskripsi: string;
+  deskripsi?: string;
+  /** Alamat tetap halaman. Tanpa ini, halaman tidak diindeks mesin pencari. */
+  kanonik?: string;
+  gambar?: string;
+  /** Data terstruktur schema.org. */
+  data?: Record<string, unknown>;
 }
 
-const { judul, deskripsi } = Astro.props;
+const { judul, deskripsi, kanonik, gambar, data } = Astro.props;
+const alamat = (jalur: string) => new URL(jalur, Astro.url.origin).href;
+const judulLengkap = judul === 'Etalase Karangturi' ? judul : `${judul} | Etalase Karangturi`;
+// Tanda < diganti agar isian usaha tidak bisa menutup elemen script.
+const jsonAman = data && JSON.stringify(data).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0e4f6b" />
-    <meta name="description" content={deskripsi} />
-    <link rel="icon" href="data:," />
-    <title>{judul}</title>
+    <title>{judulLengkap}</title>
+    {deskripsi && <meta name="description" content={deskripsi} />}
+    {
+      kanonik ? (
+        <>
+          <link rel="canonical" href={alamat(kanonik)} />
+          <meta property="og:site_name" content="Etalase Karangturi" />
+          <meta property="og:locale" content="id_ID" />
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={judul} />
+          <meta property="og:url" content={alamat(kanonik)} />
+          {deskripsi && <meta property="og:description" content={deskripsi} />}
+          <meta property="og:image" content={alamat(gambar ?? '/images/bagikan.png')} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+    <link rel="icon" href="/ikon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/ikon-180.png" />
+    <link rel="manifest" href="/situs.webmanifest" />
+    {jsonAman && <script is:inline type="application/ld+json" set:html={jsonAman} />}
   </head>
   <body>
     <slot />

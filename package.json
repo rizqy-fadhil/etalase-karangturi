@@ -13,9 +13,11 @@
     "typecheck": "cf workers types && astro check",
     "lint": "eslint .",
     "test": "vitest run",
+    "test:browser": "npm run db:seed && playwright test --trace off",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local --dir database/migrations",
-    "build:uji": "astro build --mode uji"
+    "build:uji": "astro build --mode uji",
+    "db:seed": "node database/seed/contoh.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
@@ -25,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
     "cf": "^1.4.0",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",

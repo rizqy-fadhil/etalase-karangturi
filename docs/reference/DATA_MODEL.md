@@ -1,6 +1,6 @@
 # Model data
 
-Status: rancangan untuk DATA-01. Nama tabel dan kolom memakai bahasa Indonesia agar sama dengan istilah di aplikasi.
+Skema yang berlaku ada di `database/migrations/`. Nama tabel dan kolom memakai bahasa Indonesia agar sama dengan istilah di aplikasi.
 
 ```mermaid
 erDiagram
@@ -24,14 +24,15 @@ erDiagram
 | alamat | Ya | Ya | Boleh hanya RT/RW |
 | whatsapp | Ya | Ya | Disimpan dalam format internasional |
 | deskripsi | Tidak | Ya | |
-| jam_buka | Tidak | Ya | Per hari, dapat lebih dari satu rentang |
+| jam_buka | Tidak | Ya | Satu rentang per hari, boleh melewati tengah malam |
 | metode_bayar | Tidak | Ya | Tunai, QRIS, transfer |
 | titik_maps | Tidak | Ya | Tombol Maps muncul hanya bila diisi |
-| media_sosial | Tidak | Ya | |
+| instagram, tiktok | Tidak | Ya | Nama akun saja |
 | nama_pemilik | Ya | **Tidak** | Hanya admin |
 | persetujuan_pada | Ya | **Tidak** | Waktu pemilik menyetujui penayangan |
 | status | Ya | **Tidak** | Lihat bagian status |
 | catatan_admin | Tidak | **Tidak** | Hanya admin |
+| versi | Ya | **Tidak** | Naik setiap diubah, supaya dua admin tidak saling menimpa |
 | dibuat_pada, diubah_pada | Ya | Tanggal ubah saja | Disimpan UTC, ditampilkan WIB |
 
 ## Tabel lain
@@ -39,14 +40,17 @@ erDiagram
 | Tabel | Isi utama | Aturan |
 | --- | --- | --- |
 | produk | usaha, nama, harga, satuan, urutan | Minimal 1 per usaha; harga boleh kosong |
-| foto | usaha atau produk, jenis, isi, ukuran, urutan | 1 sampai 3 foto usaha, paling banyak 1 per produk |
-| pengajuan | jenis, usaha, isi, status, catatan, pemutus | Jenis: pendaftaran atau perubahan |
-| tautan_ubah | usaha, hash token, dicabut_pada | Token asli hanya terlihat saat dibuat |
+| foto | jenis, isi besar, isi kecil | Disimpan sebagai teks base64, karena BLOB dari D1 lebih mahal dibaca Worker (sekitar 8 ms dibanding 0,3 ms untuk 300 KB di laptop) |
+| usaha_foto | usaha, foto, urutan | Paling banyak 3 foto per usaha. Foto produk menempel di tabel produk |
+| pengajuan | jenis, usaha, isi, dasar, status, putaran, catatan, pemutus | Jenis: pendaftaran atau perubahan. `dasar` menyimpan data saat perubahan dibuat |
+| pengajuan_foto | pengajuan, foto | Menjaga foto yang masih diperiksa |
+| tautan_ubah | usaha atau pengajuan, hash token, dicabut_pada | Token asli hanya terlihat saat dibuat |
 | admin | email, nama, aktif | Minimal dua admin aktif |
-| sesi | admin, hash token, berakhir_pada | Dihapus saat keluar atau admin dikeluarkan |
+| pengguna | ID Google, email, nama | Semua akun yang pernah masuk, admin maupun bukan |
+| sesi | pengguna, hash token, berakhir_pada | Dihapus saat keluar. Izin admin diperiksa ulang di setiap permintaan |
 | riwayat | pelaku, tindakan, usaha, sebelum, sesudah, waktu | Hanya ditambah, tidak diubah |
-
-Tabel untuk pengguna yang masuk secara opsional dirancang pada AUTH-02.
+| batas_kiriman | hash alamat jaringan, jumlah, berakhir_pada | Hash berganti setiap jendela waktu |
+| penjaga | syarat | Selalu kosong. Membatalkan transaksi bila data sudah berubah |
 
 ## Status
 

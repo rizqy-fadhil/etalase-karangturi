@@ -1,0 +1,31 @@
+---
+import type { Kategori } from '../lib/konstanta';
+import { alamatFoto } from '../lib/foto';
+import IkonKategori from './IkonKategori.astro';
+
+interface Props {
+  foto: string | null;
+  kategori: Kategori;
+  alt?: string;
+  ukuran?: 'besar' | 'kecil';
+  utama?: boolean;
+  ikon?: number;
+}
+
+const { foto, kategori, alt = '', ukuran = 'kecil', utama, ikon } = Astro.props;
+---
+
+{
+  foto ? (
+    <img
+      class="foto-isi"
+      src={alamatFoto(foto, ukuran)}
+      alt={alt}
+      loading={utama ? 'eager' : 'lazy'}
+      fetchpriority={utama ? 'high' : undefined}
+      decoding="async"
+    />
+  ) : (
+    <IkonKategori kategori={kategori} ukuran={ikon} />
+  )
+}
