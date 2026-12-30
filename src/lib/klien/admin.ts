@@ -11,7 +11,6 @@ function siapKirim(kirim: NonNullable<Hasil['kirim']>, lanjut: () => void) {
   const dialog = document.querySelector<HTMLDialogElement>('#siap-kirim')!;
   dialog.querySelector('textarea')!.value = kirim.pesan;
   dialog.querySelector<HTMLAnchorElement>('[data-wa]')!.href = kirim.tautan;
-  dialog.querySelector<HTMLElement>('[data-peringatan]')!.hidden = !kirim.pesan.includes('/ubah/');
   dialog.querySelector<HTMLButtonElement>('[data-salin-pesan]')!.onclick = (kejadian) => {
     const tombol = kejadian.currentTarget as HTMLButtonElement;
     void salin(kirim.pesan).then((berhasil) => {
@@ -19,7 +18,7 @@ function siapKirim(kirim: NonNullable<Hasil['kirim']>, lanjut: () => void) {
       tombol.textContent = berhasil ? 'Sudah disalin' : 'Salin dari kotak di atas';
     });
   };
-  // Tombol Esc tidak menutup, supaya tautan sekali tampil tidak hilang tanpa sengaja.
+  // Tombol Esc tidak menutup, supaya pesan yang belum dikirim tidak hilang tanpa sengaja.
   dialog.oncancel = (kejadian) => kejadian.preventDefault();
   dialog.onclose = lanjut;
   dialog.showModal();

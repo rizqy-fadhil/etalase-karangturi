@@ -49,7 +49,7 @@ const waktu = new Date().toISOString();
 
 const sql = [
   'DROP TRIGGER IF EXISTS riwayat_tidak_diubah;',
-  ...['usaha_akun', 'tersimpan', 'riwayat', 'tautan_ubah', 'pengajuan_foto', 'pengajuan', 'usaha_foto', 'produk', 'usaha', 'foto', 'sesi', 'pengguna', 'admin', 'batas_kiriman'].map((t) => `DELETE FROM ${t};`),
+  ...['usaha_akun', 'tersimpan', 'riwayat', 'pengajuan_foto', 'pengajuan', 'usaha_foto', 'produk', 'usaha', 'foto', 'sesi', 'pengguna', 'admin', 'batas_kiriman'].map((t) => `DELETE FROM ${t};`),
   `CREATE TRIGGER riwayat_tidak_diubah BEFORE UPDATE ON riwayat BEGIN SELECT RAISE(ABORT, 'riwayat tidak boleh diubah'); END;`,
   masuk('admin', { id: id('9000', 1), email: 'admin1@contoh.id', nama: 'Admin Satu', dibuat_pada: waktu }),
   masuk('admin', { id: id('9000', 2), email: 'admin2@contoh.id', nama: 'Admin Dua', dibuat_pada: waktu }),

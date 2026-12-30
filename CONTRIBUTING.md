@@ -6,7 +6,7 @@ Workflow: **issue → branch → pengujian → pull request → review → merge
 
 | Anggota | Rencana tanggung jawab |
 | --- | --- |
-| Fadhil (`rizqy-fadhil`) | Kerangka aplikasi, penayangan, login, panel admin, tautan khusus, keamanan |
+| Fadhil (`rizqy-fadhil`) | Kerangka aplikasi, penayangan, login, panel admin, ubah data mitra, keamanan |
 | Mirza | Database, komponen, halaman pengunjung, formulir mitra, impor, SEO, QR, panduan pengurus |
 | Lintang | Pendataan, pemeriksaan data, dan evaluasi |
 

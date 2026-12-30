@@ -24,7 +24,7 @@ Status: sebagian besar test case sudah berjalan otomatis di lingkungan lokal. Ha
 | T-06 | Tersimpan | Simpan usaha, tutup browser, buka lagi, lalu sembunyikan usaha itu dari admin | Usaha tetap tersimpan; usaha yang disembunyikan tidak lagi dapat dibuka | UI-05, ADM-02 |
 | T-07 | Bagikan | Kirim tautan profil ke WhatsApp | Pratinjau memuat nama, deskripsi singkat, dan foto usaha | UI-04, SEO-01 |
 | T-08 | Formulir mitra | Isi 3 langkah lengkap; ulangi dengan isian wajib kosong; ulangi dengan jaringan terputus saat mengirim | Kiriman lengkap masuk antrean; isian kosong diberi pesan di kolomnya; isian tidak hilang saat pengiriman gagal | MIT-01, QA-02 |
-| T-09 | Tautan khusus | Ubah harga lewat tautan yang benar, tautan salah, dan tautan yang sudah dicabut | Tautan benar membuat pengajuan perubahan; dua lainnya ditolak tanpa membocorkan data | MIT-02, QA-02 |
+| T-09 | Akun pemilik | Ubah harga dengan akun pemilik, akun lain, akun yang sudah dilepas, dan tanpa masuk | Akun pemilik membuat pengajuan perubahan; yang lain ditolak tanpa membocorkan data | MIT-02, QA-02 |
 | T-10 | Data lama tetap tayang | Kirim perubahan harga, buka halaman publik sebelum dan sesudah disetujui | Harga lama tampil sampai disetujui, lalu harga baru tampil | ADM-04, MIT-02, QA-02 |
 | T-11 | Antrean admin | Setujui, minta perbaikan, dan tolak masing-masing satu pengajuan | Status, catatan, dan riwayat sesuai; hanya yang disetujui tayang | ADM-04, QA-02 |
 | T-12 | Login admin | Masuk dengan email terdaftar, email tidak terdaftar, dan sesi kedaluwarsa | Hanya email terdaftar yang diterima; lainnya kembali ke halaman masuk dengan pesan jelas | AUTH-01, QA-02 |
@@ -37,17 +37,17 @@ Status: sebagian besar test case sudah berjalan otomatis di lingkungan lokal. Ha
 | T-19 | Privasi | Periksa HTML, API publik, dan ekspor publik satu usaha | Nama pemilik, catatan admin, dan token tidak ditemukan | DATA-01, DATA-05, SEC-01 |
 | T-20 | Batas CPU dan kuota | Jalankan beranda, pencarian, dan simpan foto pada layanan sebenarnya; catat CPU per permintaan | Persentil 95 di bawah batas paket, atau ada keputusan pengganti yang tercatat | ENV-01 |
 | T-21 | HP murah | Jalankan alur pengunjung pada satu HP Android murah dengan jaringan seluler | Beranda terbaca dalam 3 detik pada pembukaan pertama, semua tombol mudah ditekan | QA-01, QA-02 |
-| T-22 | SEO lokal | Periksa judul, deskripsi, sitemap, robots, dan data terstruktur satu profil | Data terstruktur sah; halaman admin dan tautan khusus tidak diindeks | SEO-01 |
+| T-22 | SEO lokal | Periksa judul, deskripsi, sitemap, robots, dan data terstruktur satu profil | Data terstruktur sah; halaman admin dan akun tidak diindeks | SEO-01 |
 | T-23 | QR | Pindai cetakan stiker A6 dan poster A3 dari tiga HP berbeda | QR beranda membuka beranda dan QR usaha membuka profil yang tepat | QR-01, QA-02, OPS-02 |
 | T-24 | Cadangan | Ekspor cadangan, pulihkan ke database uji, bandingkan jumlah baris dan foto | Jumlah dan isi contoh sama | OPS-01, OPS-03 |
 | T-25 | Aksesibilitas | Pakai keyboard, perbesar teks 200%, dan periksa kontras | Semua kendali dapat dicapai, tidak ada teks terpotong, kontras teks minimal 4,5:1 | UI-01, QA-01 |
-| T-26 | Spam | Kirim formulir berulang dan formulir dengan kolom jebakan terisi | Kiriman berulang dibatasi dan kiriman robot tidak masuk antrean | MIT-03 |
-| T-27 | Login opsional | Masuk sebagai pengunjung dan mitra, lalu keluar | Tersimpan ikut ke akun; semua fitur publik tetap jalan tanpa masuk | AUTH-02 |
+| T-26 | Spam | Kirim formulir berulang dari satu akun, dan kirim tanpa masuk | Kiriman berulang dibatasi, dan kiriman tanpa akun ditolak | MIT-03 |
+| T-27 | Login pengunjung | Masuk sebagai pengunjung dan mitra, lalu keluar | Tersimpan ikut ke akun; semua fitur pengunjung tetap jalan tanpa masuk | AUTH-02 |
 | T-28 | Uji pengurus | Minta satu calon pengurus menyetujui pengajuan dan mengubah harga hanya dengan panduan | Kedua tugas selesai tanpa bantuan tim | OPS-01, OPS-02 |
 
 ## Mencatat hasil
 
-Catat di issue atau pull request: tanggal, commit, lingkungan, perangkat, hasil yang diharapkan, hasil sebenarnya, dan bagian yang belum diuji. Bukti tidak boleh memuat nama pemilik, nomor telepon, alamat lengkap, atau tautan khusus.
+Catat di issue atau pull request: tanggal, commit, lingkungan, perangkat, hasil yang diharapkan, hasil sebenarnya, dan bagian yang belum diuji. Bukti tidak boleh memuat nama pemilik, nomor telepon, atau alamat lengkap.
 
 ## Data uji
 

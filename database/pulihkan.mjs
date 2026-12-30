@@ -14,7 +14,7 @@ if (!berkas || !database) {
 const cadangan = JSON.parse(readFileSync(resolve(process.env.INIT_CWD ?? '.', berkas), 'utf8'));
 if (cadangan.versi !== 1) throw new Error('Berkas ini bukan cadangan Etalase yang dikenali.');
 
-const TABEL = ['admin', 'pengguna', 'foto', 'usaha', 'usaha_foto', 'produk', 'pengajuan', 'pengajuan_foto', 'tautan_ubah', 'riwayat', 'tersimpan', 'usaha_akun'];
+const TABEL = ['admin', 'pengguna', 'foto', 'usaha', 'usaha_foto', 'produk', 'pengajuan', 'pengajuan_foto', 'riwayat', 'tersimpan', 'usaha_akun'];
 // D1 membatasi satu perintah sampai 100 KB, jadi isi foto disambung sedikit demi sedikit.
 const POTONG = 80_000;
 const q = (nilai) =>

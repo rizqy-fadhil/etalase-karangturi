@@ -11,7 +11,7 @@ Proyek ini bagian dari KKN BBK 9 Universitas Airlangga, 9 sampai 29 Januari 2027
 | Tampilan | Untuk | Yang bisa dilakukan |
 | --- | --- | --- |
 | Pengunjung | Pembeli | Mencari, melihat menu dan harga, menyimpan, memesan lewat WhatsApp |
-| Mitra UMKM | Pemilik usaha | Mendaftar dan mengubah data tanpa akun |
+| Mitra UMKM | Pemilik usaha | Mendaftar dan mengubah data dengan akun Google |
 | Admin | Tim KKN, lalu pengurus | Memeriksa pengajuan, mengelola data, mengganti admin |
 
 ## Prinsip

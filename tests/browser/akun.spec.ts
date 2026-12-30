@@ -25,6 +25,8 @@ test('tersimpan ikut ke akun, dan usaha saya bisa diubah (T-27)', async ({ page,
   await pengurus.getByRole('button', { name: 'Hubungkan akun' }).click();
   await pengurus.getByLabel('Email akun Google pemilik').fill('Warga@contoh.id');
   await pengurus.getByRole('button', { name: 'Hubungkan', exact: true }).click();
+  await expect(pengurus.getByLabel('Isi pesan')).toHaveValue(/terhubung ke akun Google warga@contoh\.id/);
+  await pengurus.getByRole('button', { name: 'Selesai' }).click();
   await expect(pengurus.getByText('warga@contoh.id').first()).toBeVisible();
 
   await page.goto('/akun');
@@ -35,6 +37,7 @@ test('tersimpan ikut ke akun, dan usaha saya bisa diubah (T-27)', async ({ page,
   await expect(page.getByRole('heading', { name: 'Perubahan terkirim' })).toBeVisible();
 
   await page.goto('/akun');
+  await expect(page.getByText('Perubahan sedang diperiksa')).toBeVisible();
   await page.getByText('Hapus akun', { exact: true }).click();
   await page.getByRole('button', { name: 'Hapus akun saya' }).click();
   await expect(page.getByText('sudah dihapus')).toBeVisible();

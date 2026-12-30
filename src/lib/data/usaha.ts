@@ -1,6 +1,7 @@
 import { buatSlug } from '../format';
 import type { Kategori, MetodeBayar } from '../konstanta';
 import type { IsiUsaha, JamBuka, Produk } from '../usaha/tipe';
+import { perintahHubungkan } from './akun';
 import { catat, type Tindakan } from './riwayat';
 import type { Admin } from './sesi';
 import { idBaru, jaga, jalankan, kini, type Db } from './umum';
@@ -47,7 +48,7 @@ function keUsaha(baris: Baris, foto: string[], produk: Produk[]): UsahaLengkap {
   };
 }
 
-/** Data lengkap termasuk nama pemilik. Hanya untuk admin dan pemegang tautan khusus. */
+/** Data lengkap termasuk nama pemilik. Hanya untuk admin dan akun pemilik. */
 export async function bacaUsaha(db: Db, id: string): Promise<UsahaLengkap | null> {
   const [usaha, foto, produk] = await db.batch([
     db.prepare('SELECT * FROM usaha WHERE id = ?').bind(id),
@@ -199,12 +200,14 @@ export async function tambahUsaha(
   db: Db,
   admin: Admin,
   isi: IsiUsaha,
-  lain: { persetujuanPada: string; catatanAdmin: string | null },
+  lain: { persetujuanPada: string; catatanAdmin: string | null; emailPemilik?: string | null },
 ) {
   const id = idBaru();
+  const { emailPemilik, ...usaha } = lain;
   await denganSlug(db, isi.nama, (slug) =>
     jalankan(db, [
-      ...perintahTambah(db, { id, slug, isi, ...lain }),
+      ...perintahTambah(db, { id, slug, isi, ...usaha }),
+      ...(emailPemilik ? [perintahHubungkan(db, id, emailPemilik)] : []),
       catat(db, admin, { tindakan: 'tambah', usahaId: id, judul: isi.nama, sesudah: isi }),
     ]),
   );

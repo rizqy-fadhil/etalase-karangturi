@@ -23,8 +23,8 @@ Bobot: S = 1, M = 2, L = 3.
 
 | Anggota | Paket |
 | --- | --- |
-| Fadhil | BRAND-01 (Logo Etalase dan izin pemakaian lambang)<br>ADM-04 (Antrean pengajuan dan keputusan admin)<br>MIT-02 (Ubah data lewat tautan khusus)<br>MIT-03 (Penyaring spam pada formulir publik) |
-| Mirza | MIT-01 (Formulir pendaftaran mitra 3 langkah tanpa akun)<br>DATA-03 (Impor dan ekspor spreadsheet) |
+| Fadhil | BRAND-01 (Logo Etalase dan izin pemakaian lambang)<br>ADM-04 (Antrean pengajuan dan keputusan admin)<br>MIT-02 (Ubah data lewat akun pemilik)<br>MIT-03 (Penyaring spam pada formulir publik) |
+| Mirza | MIT-01 (Formulir pendaftaran mitra 3 langkah)<br>DATA-03 (Impor dan ekspor spreadsheet) |
 | Lintang | DATA-04 (Pendataan lapangan dan foto 15 sampai 25 UMKM) |
 
 ## Sprint 3: Peluncuran
@@ -39,7 +39,7 @@ Bobot: S = 1, M = 2, L = 3.
 
 | Anggota | Paket |
 | --- | --- |
-| Fadhil | OPS-03 (Serah terima akun dan kepemilikan)<br>AUTH-02 (Login Google opsional untuk pengunjung dan mitra) |
+| Fadhil | OPS-03 (Serah terima akun dan kepemilikan)<br>AUTH-02 (Login Google untuk pengunjung dan mitra) |
 | Lintang | QA-03 (Evaluasi dan perbaikan setelah peluncuran) |
 
 ## Catatan

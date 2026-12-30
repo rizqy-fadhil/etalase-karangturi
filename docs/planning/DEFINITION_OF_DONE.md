@@ -8,7 +8,7 @@ Status: kriteria penerimaan, bukan laporan hasil pengujian.
 - Test case yang disebut di issue sudah dijalankan. Hasil sebenarnya dicatat, termasuk bagian yang belum diuji.
 - Keadaan kosong, memuat, galat, dan tanpa izin diperiksa bila berada dalam scope.
 - Lint, pemeriksaan tipe, test, dan build lulus.
-- Tidak ada secret, data warga, atau tautan khusus pada diff, log, dan screenshot.
+- Tidak ada secret atau data warga pada diff, log, dan screenshot.
 - Dokumentasi yang terdampak diperbarui dalam pull request yang sama.
 - Pull request sudah ditinjau dan di-merge.
 

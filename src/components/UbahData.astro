@@ -9,15 +9,14 @@ import KepalaHalaman from './KepalaHalaman.astro';
 import KotakInfo from './KotakInfo.astro';
 import Terkirim from './Terkirim.astro';
 
-/** Halaman ubah data untuk pemilik, lewat tautan khusus atau akun yang sudah dihubungkan. */
+/** Halaman ubah data untuk akun pemilik: usaha yang sudah ada, atau pendaftaran yang belum disetujui. */
 interface Props {
   api: string;
-  usahaId: string | null;
-  pendaftaran?: Pengajuan | null;
-  lewatAkun?: boolean;
+  usahaId?: string;
+  pendaftaran?: Pengajuan;
 }
 
-const { api, usahaId, pendaftaran, lewatAkun } = Astro.props;
+const { api, usahaId, pendaftaran } = Astro.props;
 const usaha = usahaId ? await bacaUsaha(env.DB, usahaId) : null;
 const terbuka = usahaId ? await pengajuanTerbuka(env.DB, usahaId) : pendaftaran;
 // Perubahan yang belum diputuskan ditampilkan lagi supaya pemilik melanjutkan, bukan mengulang.
@@ -25,16 +24,10 @@ const isi = usaha && terbuka ? gabungIsi(usaha.isi, terbuka.dasar!, terbuka.isi)
 ---
 
 <Publik judul="Ubah data usaha" tanpaNav>
-  <KepalaHalaman judul="Ubah data usaha" kembali={lewatAkun ? '/akun' : '/'} />
+  <KepalaHalaman judul="Ubah data usaha" kembali="/akun" />
   <div class="isi isi-sempit">
     <div class="isian-ubah" data-sebelum-terkirim>
-      <KotakInfo>
-        {
-          lewatAkun
-            ? `Data ${isi.nama}. Perubahan diperiksa pengurus dulu sebelum tampil.`
-            : `Tautan ini khusus untuk ${isi.nama}. Jangan dibagikan ke orang lain.`
-        }
-      </KotakInfo>
+      <KotakInfo>Data {isi.nama}. {usaha ? 'Perubahan' : 'Isian'} diperiksa pengurus dulu sebelum tampil.</KotakInfo>
       {
         terbuka?.status === 'perlu_perbaikan' && (
           <div class="catatan" role="status">

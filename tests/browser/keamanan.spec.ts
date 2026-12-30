@@ -72,13 +72,13 @@ test('alamat berbahaya dan nomor aneh ditolak', async ({ page }) => {
 test('halaman umum sama untuk semua orang, jadi aman disimpan di cache', async ({ page, request }) => {
   await masuk(page, 'admin1@contoh.id', '/admin/umkm');
   const usaha = (await (await request.get('/jelajahi')).text()).match(/\/usaha\/[a-z0-9-]+/)![0];
-  for (const alamat of ['/', '/jelajahi?q=nasi', usaha, `${usaha}/menu`, '/tersimpan', '/tentang', '/privasi', '/daftar']) {
+  for (const alamat of ['/', '/jelajahi?q=nasi', usaha, `${usaha}/menu`, '/tersimpan', '/tentang', '/privasi']) {
     const [tamu, admin] = [await request.get(alamat), await page.request.get(alamat)];
     expect(await admin.text(), alamat).toBe(await tamu.text());
     expect(admin.headers()['cache-control'], alamat).toBe('public, max-age=60');
     expect(admin.headers()['set-cookie'], alamat).toBeUndefined();
   }
-  for (const alamat of ['/masuk', '/akun', '/admin/umkm', '/ubah/x', '/api/admin/cadangan']) {
+  for (const alamat of ['/masuk', '/akun', '/daftar', '/admin/umkm', '/api/admin/cadangan']) {
     const jawaban = await page.request.get(alamat, { maxRedirects: 0 });
     expect(jawaban.headers()['cache-control'], alamat).toBe('private, no-store');
   }

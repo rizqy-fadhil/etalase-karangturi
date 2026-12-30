@@ -24,7 +24,7 @@ Gambar berasal dari [Figma](https://www.figma.com/design/xA1V6FtV4cqFZ3LAUgiECP)
 | --- | --- | --- | --- |
 | <img src="mitra-daftar-usaha.png" alt="Langkah 1: data usaha" width="220" /> | <img src="mitra-daftar-produk.png" alt="Langkah 2: produk dan harga" width="220" /> | <img src="mitra-daftar-foto.png" alt="Langkah 3: foto dan persetujuan" width="220" /> | <img src="mitra-terkirim.png" alt="Pendaftaran terkirim" width="220" /> |
 
-| Ubah data lewat tautan khusus |
+| Ubah data (rancangan sebelum D-10, saat masih memakai tautan khusus) |
 | --- |
 | <img src="mitra-ubah-data.png" alt="Ubah data lewat tautan khusus" width="220" /> |
 

@@ -77,7 +77,7 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
       ) : (
         <Kosong judul={kategori ? `Belum ada usaha ${kategori}` : 'Belum ada usaha'}>
           <Search slot="ikon" size={44} aria-hidden="true" />
-          <p>Punya usaha di Karangturi? Daftarnya gratis dan tidak perlu akun.</p>
+          <p>Punya usaha di Karangturi? Daftarnya gratis, cukup dengan akun Google.</p>
           <a class="tombol lembut" href={kategori ? '/jelajahi' : '/daftar'}>
             {kategori ? 'Lihat semua usaha' : 'Daftarkan usaha'}
           </a>

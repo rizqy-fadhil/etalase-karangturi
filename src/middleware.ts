@@ -13,7 +13,7 @@ const KEPALA: Record<string, string> = {
 
 // Isi halaman ini sama untuk semua orang, jadi boleh disimpan di cache bersama Cloudflare.
 // Sesi sengaja tidak dibaca di sini, jadi data pribadi tidak mungkin ikut tersimpan.
-const UMUM = ['/', '/jelajahi', '/tersimpan', '/tentang', '/privasi', '/daftar', '/sitemap.xml', '/robots.txt'];
+const UMUM = ['/', '/jelajahi', '/tersimpan', '/tentang', '/privasi', '/sitemap.xml', '/robots.txt'];
 
 const diBawah = (jalur: string, awal: string) => jalur === awal || jalur.startsWith(`${awal}/`);
 
@@ -65,14 +65,10 @@ export const onRequest = defineMiddleware(async (konteks, lanjut) => {
   const hasil = new Response(jawaban.body, jawaban);
   for (const [nama, nilai] of Object.entries(KEPALA)) hasil.headers.set(nama, nilai);
   if (url.protocol === 'https:') hasil.headers.set('strict-transport-security', 'max-age=31536000');
-  if (diBawah(jalur, '/ubah') || diBawah(jalur, '/api/ubah')) {
-    // Alamat ini memuat token, jadi tidak boleh ikut terkirim ke situs lain.
-    hasil.headers.set('referrer-policy', 'no-referrer');
-  }
   // Website uji berisi data contoh, jadi tidak boleh muncul di Google.
   if (url.hostname.includes('-uji.')) hasil.headers.set('x-robots-tag', 'noindex');
   if (!hasil.headers.has('cache-control')) {
-    const pribadi = api || token || ['/admin', '/ubah', '/akun', '/masuk'].some((a) => diBawah(jalur, a));
+    const pribadi = api || token || ['/admin', '/daftar', '/akun', '/masuk'].some((a) => diBawah(jalur, a));
     hasil.headers.set('cache-control', pribadi ? 'private, no-store' : 'public, max-age=60');
   }
   // Selain yang ditandai di sini, adapter selalu mengirim `no-store` ke Cloudflare.

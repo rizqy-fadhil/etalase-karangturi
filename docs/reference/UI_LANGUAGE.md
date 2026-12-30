@@ -19,7 +19,7 @@ Aplikasi memakai bahasa Indonesia sehari-hari yang dipahami warga dari semua umu
 | Pengurus | Administrator (di layar untuk umum) |
 | Masuk | Login, sign in |
 | Tersimpan | Favorit, wishlist |
-| Tautan khusus | Magic link, token |
+| Akun pemilik | Owner, user terhubung |
 | Sembunyikan | Nonaktifkan, hapus |
 | Minta perbaikan | Revisi, reject |
 

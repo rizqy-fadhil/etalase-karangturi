@@ -9,12 +9,13 @@ import {
   kirimUlang,
   pengajuanTerbuka,
   putuskan,
-  tautanPerbaikan,
+  pendaftaranSaya,
+  semuaPendaftaranSaya,
 } from '../src/lib/data/pengajuan';
 import { bacaRiwayat } from '../src/lib/data/riwayat';
 import { bacaSesi, mulaiSesi, type Admin } from '../src/lib/data/sesi';
-import { bacaTautan, buatTautanUsaha, cabutTautanUsaha } from '../src/lib/data/tautan';
-import { Bentrok, sha256 } from '../src/lib/data/umum';
+import { akunUsaha, hapusAkun, milikSaya, ubahAkunUsaha, usahaSaya } from '../src/lib/data/akun';
+import { Bentrok } from '../src/lib/data/umum';
 import { bacaUsaha, tambahUsaha, ubahStatus, ubahUsaha } from '../src/lib/data/usaha';
 import { periksaIsi } from '../src/lib/usaha/validasi';
 import type { IsiUsaha } from '../src/lib/usaha/tipe';
@@ -23,6 +24,7 @@ import { isian } from './bantuan/isian';
 
 const A: Admin = { id: 'a1', email: 'satu@contoh.id', nama: 'Satu' };
 const B: Admin = { id: 'a2', email: 'dua@contoh.id', nama: 'Dua' };
+const PEMILIK = 'pemilik@contoh.id';
 let db: D1Database;
 let isi: IsiUsaha;
 
@@ -85,35 +87,48 @@ describe('usaha', () => {
 
 describe('pengajuan', () => {
   it('menayangkan pendaftaran hanya setelah disetujui, dan hanya sekali (T-11)', async () => {
-    const id = await kirimPendaftaran(db, isi);
+    const id = await kirimPendaftaran(db, PEMILIK, isi);
     expect(await daftarUsaha(db)).toEqual([]);
     const hasil = (await putuskan(db, A, id, setuju))!;
     expect((await profilUsaha(db, hasil.slug!))?.nama).toBe(isi.nama);
-    expect((await bacaTautan(db, hasil.token!))?.usahaId).toBeTruthy();
+    const [usaha] = await usahaSaya(db, PEMILIK);
+    expect(usaha).toMatchObject({ nama: isi.nama, status: 'tayang', perubahan: null });
+    expect(await milikSaya(db, 'lain@contoh.id', usaha.id)).toBe(false);
     await expect(putuskan(db, B, id, setuju)).rejects.toThrow(Bentrok);
     expect(await daftarUsaha(db)).toHaveLength(1);
   });
 
   it('menahan keputusan atas kiriman yang sudah diperbarui pemilik', async () => {
-    const id = await kirimPendaftaran(db, isi);
-    await kirimUlang(db, id, { ...isi, alamat: 'RT 01/RW 01' });
+    const id = await kirimPendaftaran(db, PEMILIK, isi);
+    await kirimUlang(db, id, PEMILIK, { ...isi, alamat: 'RT 01/RW 01' });
     await expect(putuskan(db, A, id, setuju)).rejects.toThrow(Bentrok);
   });
 
-  it('memberi tautan perbaikan yang berhenti berlaku setelah disetujui', async () => {
-    const id = await kirimPendaftaran(db, isi);
-    const minta = (await putuskan(db, A, id, { ...setuju, keputusan: 'minta_perbaikan', catatan: 'Foto buram' }))!;
-    expect(await bacaTautan(db, minta.token!)).toEqual({ usahaId: null, pengajuanId: id });
-    const baru = (await tautanPerbaikan(db, A, id))!;
-    expect(await bacaTautan(db, minta.token!)).toBeNull();
-    await kirimUlang(db, id, isi);
+  it('hanya membuka pendaftaran untuk akun pengirimnya, sampai diputuskan (T-09)', async () => {
+    const id = await kirimPendaftaran(db, PEMILIK, isi);
+    await putuskan(db, A, id, { ...setuju, keputusan: 'minta_perbaikan', catatan: 'Foto buram' });
+    expect(await pendaftaranSaya(db, 'lain@contoh.id', id)).toBeNull();
+    expect((await pendaftaranSaya(db, PEMILIK, id))!.catatan).toBe('Foto buram');
+    await kirimUlang(db, id, PEMILIK, isi);
     expect((await bacaPengajuan(db, id))!.status).toBe('menunggu');
     await putuskan(db, A, id, { ...setuju, putaran: 2 });
-    expect(await bacaTautan(db, baru.token)).toBeNull();
+    expect(await pendaftaranSaya(db, PEMILIK, id)).toBeNull();
+    expect(await semuaPendaftaranSaya(db, PEMILIK)).toEqual([]);
+  });
+
+  it('tidak menghubungkan akun yang sudah dihapus pemiliknya', async () => {
+    await mulaiSesi(db, { googleId: 'g9', email: PEMILIK, nama: 'Pemilik' });
+    const { id: penggunaId } = (await db.prepare('SELECT id FROM pengguna').first<{ id: string }>())!;
+    const id = await kirimPendaftaran(db, PEMILIK, isi);
+    await hapusAkun(db, { id: penggunaId, email: PEMILIK, nama: 'Pemilik' });
+    expect((await bacaPengajuan(db, id))!.email).toBeNull();
+    await putuskan(db, A, id, setuju);
+    expect(await daftarUsaha(db)).toHaveLength(1);
+    expect(await usahaSaya(db, PEMILIK)).toEqual([]);
   });
 
   it('menolak tanpa menayangkan dan menyimpan alasannya', async () => {
-    const id = await kirimPendaftaran(db, isi);
+    const id = await kirimPendaftaran(db, PEMILIK, isi);
     await putuskan(db, A, id, { ...setuju, keputusan: 'tolak', catatan: 'Data ganda' });
     expect(await daftarUsaha(db)).toEqual([]);
     expect((await daftarPengajuan(db, ['ditolak']))[0].catatan).toBe('Data ganda');
@@ -123,7 +138,7 @@ describe('pengajuan', () => {
     const id = await tambah();
     const { slug } = (await bacaUsaha(db, id))!;
     const produk = [{ ...isi.produk[0], harga: 99_000 }];
-    await kirimPerubahan(db, id, 1, { ...isi, produk });
+    await kirimPerubahan(db, id, PEMILIK, 1, { ...isi, produk });
     expect((await profilUsaha(db, slug))!.produk[0].harga).toBe(isi.produk[0].harga);
     const terbuka = (await pengajuanTerbuka(db, id))!;
     await putuskan(db, A, terbuka.id, { ...setuju, versi: 1 });
@@ -132,15 +147,15 @@ describe('pengajuan', () => {
 
   it('hanya menyimpan satu perubahan terbuka per usaha', async () => {
     const id = await tambah();
-    await kirimPerubahan(db, id, 1, { ...isi, alamat: 'Satu' });
-    await kirimPerubahan(db, id, 1, { ...isi, alamat: 'Dua' });
+    await kirimPerubahan(db, id, PEMILIK, 1, { ...isi, alamat: 'Satu' });
+    await kirimPerubahan(db, id, PEMILIK, 1, { ...isi, alamat: 'Dua' });
     const menunggu = await daftarPengajuan(db, ['menunggu']);
     expect(menunggu.map((p) => [p.isi.alamat, p.putaran])).toEqual([['Dua', 2]]);
   });
 
   it('tidak menghapus perubahan admin yang terjadi di tengah pemeriksaan', async () => {
     const id = await tambah();
-    await kirimPerubahan(db, id, 1, { ...isi, alamat: 'Dari pemilik' });
+    await kirimPerubahan(db, id, PEMILIK, 1, { ...isi, alamat: 'Dari pemilik' });
     await ubahUsaha(db, B, id, 1, { ...isi, deskripsi: 'Dari admin' }, null);
     const { id: pengajuan } = (await pengajuanTerbuka(db, id))!;
     await expect(putuskan(db, A, pengajuan, { ...setuju, versi: 1 })).rejects.toThrow(Bentrok);
@@ -149,18 +164,15 @@ describe('pengajuan', () => {
   });
 });
 
-describe('tautan khusus', () => {
-  it('hanya menyimpan hash, dan berhenti berlaku saat dicabut atau diganti (T-09)', async () => {
-    const id = await tambah();
-    const lama = (await buatTautanUsaha(db, A, id))!.token;
-    const { hash } = (await db.prepare('SELECT hash FROM tautan_ubah').first<{ hash: string }>())!;
-    expect(hash).toBe(await sha256(lama));
-    const baru = (await buatTautanUsaha(db, A, id))!.token;
-    expect(await bacaTautan(db, lama)).toBeNull();
-    expect((await bacaTautan(db, baru))?.usahaId).toBe(id);
-    await cabutTautanUsaha(db, A, id);
-    expect(await bacaTautan(db, baru)).toBeNull();
-    expect(await bacaTautan(db, "' OR 1=1 --")).toBeNull();
+describe('akun pemilik', () => {
+  it('dihubungkan admin saat menambah usaha atau setelahnya, lalu bisa dilepas', async () => {
+    const id = await tambahUsaha(db, A, isi, { persetujuanPada: WAKTU, catatanAdmin: null, emailPemilik: PEMILIK });
+    expect(await milikSaya(db, PEMILIK, id)).toBe(true);
+    await expect(ubahAkunUsaha(db, A, id, PEMILIK, true)).rejects.toThrow(Bentrok);
+    await ubahAkunUsaha(db, A, id, 'anak@contoh.id', true);
+    expect(await akunUsaha(db, id)).toHaveLength(2);
+    await ubahAkunUsaha(db, A, id, PEMILIK, false);
+    expect(await milikSaya(db, PEMILIK, id)).toBe(false);
   });
 });
 

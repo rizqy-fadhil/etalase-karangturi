@@ -8,7 +8,6 @@ erDiagram
   USAHA ||--o{ FOTO : memiliki
   PRODUK ||--o| FOTO : "foto produk"
   USAHA ||--o{ PENGAJUAN : diperbarui
-  USAHA ||--o| TAUTAN_UBAH : memiliki
   ADMIN ||--o{ PENGAJUAN : memutuskan
   ADMIN ||--o{ RIWAYAT : melakukan
   USAHA ||--o{ RIWAYAT : dicatat
@@ -44,16 +43,15 @@ erDiagram
 | produk | usaha, nama, harga, satuan, urutan | Minimal 1 per usaha; harga boleh kosong |
 | foto | jenis, isi besar, isi kecil | Disimpan sebagai teks base64, karena BLOB dari D1 lebih mahal dibaca Worker (sekitar 8 ms dibanding 0,3 ms untuk 300 KB di laptop) |
 | usaha_foto | usaha, foto, urutan | Paling banyak 3 foto per usaha. Foto produk menempel di tabel produk |
-| pengajuan | jenis, usaha, isi, dasar, status, putaran, catatan, pemutus | Jenis: pendaftaran atau perubahan. `dasar` menyimpan data saat perubahan dibuat |
+| pengajuan | jenis, usaha, email pengirim, isi, dasar, status, putaran, catatan, pemutus | Jenis: pendaftaran atau perubahan. `dasar` menyimpan data saat perubahan dibuat. Email dikosongkan bila akunnya dihapus |
 | pengajuan_foto | pengajuan, foto | Menjaga foto yang masih diperiksa |
-| tautan_ubah | usaha atau pengajuan, hash token, dicabut_pada | Token asli hanya terlihat saat dibuat |
 | admin | email, nama, aktif | Minimal dua admin aktif |
 | pengguna | ID Google, email, nama | Semua akun yang pernah masuk, admin maupun bukan |
 | sesi | pengguna, hash token, berakhir_pada | Dihapus saat keluar. Izin admin diperiksa ulang di setiap permintaan |
 | tersimpan | pengguna, usaha | Paling banyak 200 per akun. Tanpa akun, daftar hanya ada di HP |
-| usaha_akun | usaha, email | Dihubungkan admin, supaya pemilik dapat mengajukan perubahan lewat akunnya |
+| usaha_akun | usaha, email | Akun pemilik. Terisi saat pendaftaran disetujui, atau dihubungkan admin |
 | riwayat | pelaku, tindakan, usaha, sebelum, sesudah, waktu | Hanya ditambah, tidak diubah |
-| batas_kiriman | hash alamat jaringan, jumlah, berakhir_pada | Hash berganti setiap jendela waktu |
+| batas_kiriman | hash akun atau alamat jaringan, jumlah, berakhir_pada | Hash berganti setiap jendela waktu |
 | penjaga | syarat | Selalu kosong. Membatalkan transaksi bila data sudah berubah |
 
 ## Status
@@ -72,7 +70,7 @@ stateDiagram-v2
 
 - Status di atas milik **pengajuan**. Usaha sendiri hanya punya status `tayang` atau `disembunyikan`.
 - Usaha dibuat ketika pendaftaran pertama disetujui, atau ketika admin menambahkannya langsung.
-- Untuk pendaftaran baru, tautan khusus dibuat saat admin meminta perbaikan atau menyetujui. Pengajuan yang belum punya usaha memakai tautan yang terikat ke pengajuannya.
+- Pendaftaran yang belum disetujui hanya dapat dibuka akun pengirimnya. Setelah disetujui, akun itu menjadi akun pemilik usaha.
 - Hanya satu pengajuan perubahan yang terbuka untuk setiap usaha. Kiriman berikutnya memperbarui pengajuan itu.
 
 ## Status buka
