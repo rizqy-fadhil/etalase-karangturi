@@ -1,6 +1,6 @@
 # Persiapan lokal
 
-Status: dicoba di Linux dengan Node.js 22.24 pada 30 Desember 2026. Belum dicoba di laptop Windows Fadhil dan Mirza.
+Status: dicoba di Linux dengan Node.js 22.24 pada 30 Desember 2026. `npm install` dan `npm run dev` juga berhasil di laptop Windows Fadhil pada hari yang sama. Belum dicoba di laptop Mirza.
 
 ## Menjalankan aplikasi
 
@@ -39,6 +39,15 @@ Akun Cloudflare belum diperlukan. Aplikasi dan database D1 berjalan di laptop.
 | `production` | `etalase-karangturi` | Mati |
 
 Nama Worker dan database diatur di `cloudflare.config.ts`. Belum ada variabel rahasia. Nanti nilainya ditulis di `.dev.vars` yang tidak ikut di-commit.
+
+## Masalah umum
+
+| Pesan | Penyebab dan cara mengatasi |
+| --- | --- |
+| `Could not read package.json` | Branch yang aktif belum memuat kerangka aplikasi. Pindah ke branch yang benar, lalu ulangi `npm install`. |
+| `package-lock.json would be overwritten by checkout` | `npm install` pernah dijalankan di branch tanpa kerangka. Hapus `package-lock.json` itu, lalu pindah branch lagi. |
+| `6 vulnerabilities` | Berasal dari paket bawaan Astro. Jangan jalankan `npm audit fix --force` karena akan menurunkan versi Astro. |
+| `allow-scripts` untuk `workerd` | Peringatan npm. Aplikasi tetap berjalan tanpa menyetujuinya. |
 
 ## Mengulang database lokal
 
