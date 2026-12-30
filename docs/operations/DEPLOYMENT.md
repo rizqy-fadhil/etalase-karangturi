@@ -1,6 +1,6 @@
 # Penayangan
 
-Status: belum ada lingkungan yang aktif. Build produksi berhasil diuji tanpa mengunggah (`npx cf deploy --mode production --dry-run`), ukurannya 214 KB setelah dikompresi. Langkah di bawah belum dicoba di akun Cloudflare.
+Status: website uji aktif sejak 30 Desember 2026 dan hanya berisi data contoh. Website asli belum ditayangkan. Setelah tayang, pastikan halaman umum memberi `Cf-Cache-Status: HIT` pada pembukaan kedua, sedangkan `/masuk`, `/akun`, dan `/admin` tidak pernah `HIT`.
 
 ## Kepemilikan akun
 
