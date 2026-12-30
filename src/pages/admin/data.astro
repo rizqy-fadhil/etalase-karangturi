@@ -1,0 +1,82 @@
+---
+import KotakInfo from '../../components/KotakInfo.astro';
+import Admin from '../../layouts/Admin.astro';
+---
+
+<Admin judul="Data dan cadangan" kembali="/admin/akun" aktif="/admin/akun">
+  <section class="kartu">
+    <h2>Unduh data</h2>
+    <p>Spreadsheet berisi semua usaha dan produk. Bisa dibuka di Google Sheets atau Excel, dan bisa diimpor lagi.</p>
+    <a class="tombol" href="/api/admin/ekspor/usaha.csv" download>Unduh spreadsheet</a>
+    <p>Cadangan lengkap juga memuat foto, pengajuan, admin, dan riwayat. Dipakai untuk memulihkan website.</p>
+    <button class="tombol garis" type="button" data-cadangan>Unduh cadangan lengkap</button>
+    <p class="kecil" role="status" data-kemajuan-cadangan hidden></p>
+    <KotakInfo>Kedua berkas memuat data pribadi pemilik usaha. Simpan di Google Drive proyek, jangan dibagikan.</KotakInfo>
+  </section>
+
+  <section class="kartu">
+    <h2>Impor dari spreadsheet</h2>
+    <ol class="langkah">
+      <li>Isi data memakai <a href="/api/admin/ekspor/templat.csv" download>templat ini</a>. Satu baris untuk satu produk.</li>
+      <li>Di Google Sheets, pilih File, Download, lalu Comma Separated Values (.csv).</li>
+      <li>Pilih berkasnya di bawah. Tidak ada yang tersimpan sebelum Anda memeriksa pratinjaunya.</li>
+    </ol>
+    <div class="isian">
+      <label for="berkas">Berkas CSV</label>
+      <input id="berkas" type="file" accept=".csv,text/csv" data-berkas />
+    </div>
+    <p class="galat" role="alert" data-galat-impor hidden></p>
+  </section>
+
+  <section class="kartu" data-pratinjau hidden>
+    <h2 tabindex="-1">Pratinjau</h2>
+    <p data-ringkasan></p>
+    <ul data-daftar></ul>
+    <button class="tombol" type="button" data-simpan-impor></button>
+    <p class="kecil">Usaha baru dari spreadsheet belum tampil di website sampai fotonya ditambahkan dan ditayangkan.</p>
+  </section>
+  <template data-contoh>
+    <li>
+      <p><strong></strong> <span class="lencana"></span></p>
+      <p class="kecil" data-baris></p>
+      <ul></ul>
+    </li>
+  </template>
+</Admin>
+
+<script>
+  import { pasangCadangan } from '../../lib/klien/cadangan';
+  import { pasangImpor } from '../../lib/klien/impor';
+  pasangCadangan();
+  pasangImpor();
+</script>
+
+<style>
+  .langkah {
+    display: grid;
+    gap: 6px;
+    padding-left: 20px;
+    list-style: decimal;
+  }
+
+  [data-daftar] {
+    display: grid;
+    gap: 12px;
+  }
+
+  [data-daftar] li,
+  [data-pratinjau] :global(li) {
+    border-top: 1px solid var(--netral-200);
+    padding-top: 10px;
+  }
+
+  [data-pratinjau] :global(li li) {
+    padding: 0;
+    border: 0;
+    font-size: 0.875rem;
+  }
+
+  h2 {
+    outline: 0;
+  }
+</style>

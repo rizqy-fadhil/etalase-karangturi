@@ -1,0 +1,14 @@
+---
+import { buatQr } from '../lib/qr';
+
+interface Props {
+  teks: string;
+}
+
+const { sisi, jalur } = buatQr(Astro.props.teks);
+---
+
+<svg viewBox={`0 0 ${sisi} ${sisi}`} role="img" aria-label="Kode QR" shape-rendering="crispEdges">
+  <path fill="#fff" d={`M0 0h${sisi}v${sisi}H0z`}></path>
+  <path d={jalur}></path>
+</svg>

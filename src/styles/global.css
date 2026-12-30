@@ -288,6 +288,25 @@ button {
   font-size: 1rem;
 }
 
+.isian input[type='file'] {
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed #84939b;
+  border-radius: 12px;
+}
+
+.isian input::file-selector-button {
+  min-height: 44px;
+  margin-right: 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primer-100);
+  color: var(--primer-700);
+  font: inherit;
+  font-weight: 700;
+}
+
 .isian [aria-invalid='true'] {
   border-color: var(--bahaya-600) !important;
 }
@@ -335,6 +354,7 @@ button {
   outline: 3px solid var(--primer-600);
   outline-offset: 2px;
 }
+
 
 .lebar {
   width: 100%;

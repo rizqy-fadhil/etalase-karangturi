@@ -17,13 +17,15 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local --dir database/migrations",
     "build:uji": "astro build --mode uji",
-    "db:seed": "node database/seed/contoh.mjs"
+    "db:seed": "node database/seed/contoh.mjs",
+    "db:pulihkan": "node database/pulihkan.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
     "@lucide/astro": "^1.97.0",
-    "astro": "^7.5.5"
+    "astro": "^7.5.5",
+    "uqr": "^0.1.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

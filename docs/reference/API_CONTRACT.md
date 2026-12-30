@@ -18,6 +18,9 @@ Alamat dapat berubah sampai issue terkait selesai, kecuali alamat profil usaha y
 | `/admin/pengajuan` | Antrean dan pemeriksaan | Admin |
 | `/admin/umkm`, `/admin/umkm/tambah`, `/admin/umkm/{id}`, `/admin/umkm/{id}/ubah` | Daftar, tambah, dan ubah usaha | Admin |
 | `/admin/riwayat` | Riwayat | Admin |
+| `/admin/data` | Impor, ekspor, dan cadangan | Admin |
+| `/admin/qr` dan `/admin/cetak` | QR, stiker A6, dan poster A3 | Admin |
+| `/admin/panduan` | Panduan pengurus siap cetak | Admin |
 | `/admin/akun` dan `/admin/kelola` | Akun dan kelola admin | Admin |
 
 ## Endpoint
@@ -37,9 +40,11 @@ Alamat dapat berubah sampai issue terkait selesai, kecuali alamat profil usaha y
 | `POST` dan `DELETE /api/admin/usaha/{id}/tautan` | Buat ulang atau cabut tautan khusus | Admin |
 | `POST /api/admin/pengajuan/{id}/tautan` | Buat ulang tautan perbaikan pendaftaran | Admin |
 | `POST /api/admin/admin` dan `POST /api/admin/admin/{id}/keluarkan` | Kelola admin | Admin |
-| `POST /api/admin/impor?pratinjau=1` | Memeriksa atau menjalankan impor | Admin |
-| `GET /api/admin/ekspor` | Mengunduh spreadsheet | Admin |
-| `GET /api/admin/usaha/{id}/qr` | Mengunduh QR usaha | Admin |
+| `POST /api/admin/impor?pratinjau=1` | Memeriksa isi spreadsheet tanpa menyimpan | Admin |
+| `POST /api/admin/impor` | Menyimpan satu usaha dari spreadsheet | Admin |
+| `GET /api/admin/ekspor/usaha.csv` dan `templat.csv` | Mengunduh spreadsheet dan templatnya | Admin |
+| `GET /api/admin/cadangan?tabel=&setelah=` | Membaca cadangan lengkap sedikit demi sedikit | Admin |
+| `GET /api/admin/qr.svg?usaha=` | Mengunduh QR beranda atau QR usaha | Admin |
 
 ## Bentuk galat
 
