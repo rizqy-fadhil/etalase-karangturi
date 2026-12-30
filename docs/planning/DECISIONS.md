@@ -1,0 +1,64 @@
+# Keputusan, usulan, dan risiko
+
+Baseline 30 Desember 2026, Asia/Jakarta. `Disepakati` berarti sudah diputuskan Fadhil. `Usulan` adalah rancangan yang masih bisa diganti. `Menunggu` membutuhkan jawaban pihak lain.
+
+## Keputusan proyek
+
+| ID | Keputusan | Status | Dampak |
+| --- | --- | --- | --- |
+| D-01 | Website punya tiga tampilan: pengunjung, mitra UMKM, dan admin | Disepakati | Menggantikan ide awal yang hanya memakai spreadsheet |
+| D-02 | Mitra mendaftar lewat formulir tanpa login, dan semua data disetujui admin | Disepakati | Perlu antrean pengajuan dan tautan khusus |
+| D-03 | Peran admin diserahkan ke Karang Taruna setelah KKN | Disepakati | Pergantian admin dan panduan harus mudah |
+| D-04 | Login tetap ada tetapi opsional | Disepakati | Semua fitur publik wajib berjalan tanpa akun |
+| D-05 | Navigasi bawah, banner geser, dan palet warna sendiri yang lebih dewasa | Disepakati | Mengikuti design system di Figma |
+| D-06 | Logo kelompok KKN dan lambang Kabupaten Gresik tampil di website | Disepakati | Pemakaian lambang tetap dikonfirmasi, lihat W-03 |
+| D-07 | Repository berada di akun pribadi Fadhil | Disepakati | Pemindahan setelah KKN diputuskan di OPS-03 |
+| D-08 | Commit memakai identitas anggota tim, tanpa atribusi alat bantu | Disepakati | Berlaku seterusnya, lihat [panduan kontribusi](../../CONTRIBUTING.md) |
+
+## Usulan teknis
+
+| ID | Usulan | Alasan singkat | Dibuktikan di |
+| --- | --- | --- | --- |
+| A-01 | **Astro, Cloudflare Workers, dan D1. Usulan, menunggu persetujuan** | Ringan di HP murah, gratis, dan tidak berhenti saat lama tidak dibuka | ENV-01 |
+| A-02 | Foto dikecilkan di HP lalu disimpan di database, disajikan dengan cache | Tidak perlu layanan penyimpanan terpisah | ENV-01, DATA-02 |
+| A-03 | Paling banyak 3 foto usaha dan 1 foto per produk; tanpa foto memakai ikon | Hemat kuota dan tidak menyesatkan pembeli | DATA-02, UI-04 |
+| A-04 | Tautan khusus memakai token acak, database hanya menyimpan hash | Kebocoran database tidak membuka akses ubah data | MIT-02 |
+| A-05 | Usaha disembunyikan, bukan dihapus | Kesalahan pengurus bisa dibatalkan | ADM-02 |
+| A-06 | Login Google dengan daftar email admin | Tidak ada kata sandi yang harus dikelola | AUTH-01 |
+| A-07 | Satu QR beranda untuk stiker bersama dan satu QR per usaha | Stiker tetap berlaku walau daftar usaha berubah | QR-01 |
+| A-08 | Akun layanan dimiliki akun Google proyek | Serah terima tidak bergantung pada satu mahasiswa | ENV-02, OPS-03 |
+
+### Pilihan teknologi untuk A-01
+
+| Pilihan | Kelebihan | Kekurangan |
+| --- | --- | --- |
+| **Astro + Cloudflare Workers + D1** (disarankan) | Halaman sangat ringan, database tidak berhenti karena jarang dipakai | Batas CPU 10 ms per permintaan perlu diuji |
+| Next.js + Cloudflare Workers + D1 | Anggota yang sudah mengenal React lebih cepat menyesuaikan | JavaScript di HP lebih banyak dan batas CPU lebih mudah tercapai |
+| Next.js + Vercel + Supabase | Alat lengkap dan banyak contoh | Proyek gratis Supabase berhenti setelah satu minggu tanpa aktivitas |
+
+Dokumen referensi ditulis agar tetap berlaku pada ketiganya. Bagian yang khusus Cloudflare diberi tanda.
+
+## Menunggu jawaban
+
+| ID | Pertanyaan | Ditanyakan ke | Batas |
+| --- | --- | --- | --- |
+| W-01 | Teknologi mana yang dipakai | Fadhil | 31 Desember |
+| W-02 | Peluncuran 23 atau 24 Januari | Koordinator UMKM | Sebelum materi cetak dibuat |
+| W-03 | Izin memakai lambang Kabupaten Gresik | Kasi Ekonomi kelurahan | Sebelum peluncuran |
+| W-04 | Siapa minimal dua calon pengurus | Koordinator UMKM dan Karang Taruna | 18 Januari |
+| W-05 | Memakai alamat gratis atau membeli domain | Fadhil dan Mirza | Sebelum QR dicetak |
+| W-06 | Username GitHub Mirza dan Lintang | Fadhil | Sprint 1 |
+
+## Risiko
+
+| Risiko | Dampak | Penanganan |
+| --- | --- | --- |
+| Batas layanan gratis tidak cukup | Halaman gagal dibuka | Uji di ENV-01 sebelum fitur dibuat; pakai cache; siapkan pilihan pengganti |
+| Sprint 1 hanya sepuluh hari | Prototipe tidak lengkap | Ikuti [urutan pemotongan](SPRINT_PLAN.md#urutan-bila-waktu-kurang) |
+| Pemilik usaha sulit mengisi formulir | Sedikit pendaftar | Tim membantu saat kunjungan; admin dapat memasukkan data langsung |
+| Data cepat usang | Pembeli kecewa | Tautan khusus, tanggal pembaruan, dan pengecekan berkala oleh pengurus |
+| Pengurus berganti | Website tidak terurus | Minimal dua admin, panduan singkat, dan akun milik proyek |
+| Alamat website berubah setelah QR dicetak | QR tidak berfungsi | W-05 diputuskan sebelum cetak |
+| Tautan khusus tersebar | Orang lain mengajukan perubahan | Perubahan tetap diperiksa admin, dan tautan dapat dicabut |
+
+[Indeks planning](README.md) · [Beranda dokumentasi](../README.md)
