@@ -9,7 +9,7 @@ import { tulisLalu } from '../../../lib/waktu';
 
 const TAB: { nama: string; ke: string; status: StatusPengajuan[]; kosong: string }[] = [
   { nama: 'Menunggu', ke: '', status: ['menunggu'], kosong: 'Tidak ada yang perlu diperiksa' },
-  { nama: 'Perlu perbaikan', ke: 'perbaikan', status: ['perlu_perbaikan'], kosong: 'Tidak ada yang sedang diperbaiki' },
+  { nama: 'Perbaikan', ke: 'perbaikan', status: ['perlu_perbaikan'], kosong: 'Tidak ada yang sedang diperbaiki' },
   { nama: 'Selesai', ke: 'selesai', status: ['disetujui', 'ditolak'], kosong: 'Belum ada pengajuan selesai' },
 ];
 const LENCANA: Record<StatusPengajuan, { teks: string; warna: string }> = {

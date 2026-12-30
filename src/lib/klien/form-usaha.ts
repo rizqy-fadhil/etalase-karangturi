@@ -288,6 +288,7 @@ export function pasangFormUsaha(form: HTMLFormElement) {
       bagian.hidden = berlangkah && Number(bagian.dataset.langkah) !== ke;
     }
     tombolKirim.textContent = berlangkah && ke < 3 ? 'Lanjut' : tombolKirim.dataset.teksKirim!;
+    form.dataset.kini = String(ke);
     document.dispatchEvent(new CustomEvent('langkah', { detail: ke }));
     kabarUmum('');
     window.scrollTo(0, 0);
