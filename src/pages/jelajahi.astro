@@ -1,0 +1,114 @@
+---
+import { env } from 'cloudflare:workers';
+import { Search } from '@lucide/astro';
+import KartuUsaha from '../components/KartuUsaha.astro';
+import KolomCari from '../components/KolomCari.astro';
+import Kosong from '../components/Kosong.astro';
+import Publik from '../layouts/Publik.astro';
+import { daftarUsaha } from '../lib/data/publik';
+import { KATEGORI } from '../lib/konstanta';
+
+const cari = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 60);
+const kategori = KATEGORI.find((k) => k === Astro.url.searchParams.get('kategori'));
+const usaha = await daftarUsaha(env.DB, { cari, kategori });
+
+const alamat = (pilihan?: string) => {
+  const isi = new URLSearchParams();
+  if (cari) isi.set('q', cari);
+  if (pilihan) isi.set('kategori', pilihan);
+  return isi.size ? `/jelajahi?${isi}` : '/jelajahi';
+};
+const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
+---
+
+<Publik
+  judul={judul}
+  deskripsi={kategori
+    ? `Daftar usaha ${kategori.toLowerCase()} di Kelurahan Karangturi, Gresik, lengkap dengan harga dan nomor WhatsApp penjual.`
+    : 'Semua usaha warga Kelurahan Karangturi, Gresik, lengkap dengan harga, jam buka, dan nomor WhatsApp penjual.'}
+  kanonik={cari ? undefined : alamat(kategori)}
+  aktif="/jelajahi"
+>
+  <header>
+    <div>
+      <h1>Jelajahi usaha</h1>
+      <KolomCari nilai={cari}>
+        {kategori && <input type="hidden" name="kategori" value={kategori} />}
+      </KolomCari>
+      <nav aria-label="Kategori">
+        <a class="pil" href={alamat()} aria-current={kategori ? undefined : 'true'}>Semua</a>
+        {
+          KATEGORI.map((k) => (
+            <a class="pil" href={alamat(k)} aria-current={k === kategori ? 'true' : undefined}>
+              {k}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </header>
+
+  <div class="isi">
+    {
+      usaha.length ? (
+        <>
+          <h2>{usaha.length} usaha</h2>
+          <ul class="kisi">
+            {usaha.map((u, i) => (
+              <li>
+                <KartuUsaha usaha={u} utama={i < 4} />
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : cari ? (
+        <Kosong judul="Belum ada usaha yang cocok">
+          <Search slot="ikon" size={44} aria-hidden="true" />
+          <p>
+            Tidak ada hasil untuk "{cari}"{kategori && ` di ${kategori}`}. Coba kata yang lebih umum,
+            misalnya "nasi" atau "makanan".
+          </p>
+          <a class="tombol lembut" href="/jelajahi">
+            Lihat semua usaha
+          </a>
+        </Kosong>
+      ) : (
+        <Kosong judul={kategori ? `Belum ada usaha ${kategori}` : 'Belum ada usaha'}>
+          <Search slot="ikon" size={44} aria-hidden="true" />
+          <p>Punya usaha di Karangturi? Daftarnya gratis dan tidak perlu akun.</p>
+          <a class="tombol lembut" href={kategori ? '/jelajahi' : '/daftar'}>
+            {kategori ? 'Lihat semua usaha' : 'Daftarkan usaha'}
+          </a>
+        </Kosong>
+      )
+    }
+  </div>
+</Publik>
+
+<style>
+  header {
+    padding: 20px 16px 14px;
+    background: var(--netral-0);
+  }
+
+  header > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    max-width: 992px;
+    margin: 0 auto;
+  }
+
+  nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: -4px -16px;
+    padding: 4px 16px;
+    scrollbar-width: none;
+  }
+
+  nav .pil {
+    flex: none;
+  }
+</style>

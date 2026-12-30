@@ -1,0 +1,80 @@
+---
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import Publik from '../layouts/Publik.astro';
+---
+
+<Publik
+  judul="Tentang Etalase"
+  deskripsi="Etalase Karangturi adalah katalog usaha warga Kelurahan Karangturi, Gresik, yang dibuat mahasiswa KKN BBK 9 Universitas Airlangga."
+  kanonik="/tentang"
+  aktif="/akun"
+>
+  <KepalaHalaman judul="Tentang Etalase" kembali="/akun" />
+  <div class="isi isi-sempit">
+    <div class="logo">
+      <img src="/images/logo/logo-bbk9-karangturi.png" alt="Logo KKN BBK 9 Karangturi" width="657" height="339" />
+      <img src="/images/logo/lambang-kabupaten-gresik.png" alt="Lambang Kabupaten Gresik" width="407" height="384" />
+    </div>
+    <h2>Etalase Karangturi</h2>
+    <p class="redup">
+      Katalog usaha warga Kelurahan Karangturi, Gresik. Dibuat oleh mahasiswa KKN BBK 9 Universitas
+      Airlangga supaya usaha di sekitar lebih mudah ditemukan.
+    </p>
+    <section class="kartu" id="bantuan">
+      <h3>Apakah berbayar?</h3>
+      <p>Tidak. Mendaftar dan melihat usaha gratis.</p>
+      <h3>Bagaimana cara membeli?</h3>
+      <p>Hubungi penjual lewat WhatsApp. Pembayaran langsung ke penjual, bukan lewat website ini.</p>
+      <h3>Siapa yang mengelola?</h3>
+      <p>Pengurus memeriksa setiap data sebelum tampil.</p>
+      <h3>Bagaimana mengubah data usaha saya?</h3>
+      <p>
+        Buka tautan khusus yang dikirim pengurus lewat WhatsApp. Kalau tautannya hilang, minta
+        tautan baru ke pengurus.
+      </p>
+      <h3>Data apa yang disimpan?</h3>
+      <p>
+        Data usaha yang tampil sudah disetujui pemiliknya. Nama pemilik hanya dapat dilihat
+        pengurus. Pemilik dapat meminta usahanya disembunyikan atau datanya dihapus.
+      </p>
+    </section>
+    <a class="tombol" href="/daftar">Daftarkan usaha</a>
+  </div>
+</Publik>
+
+<style>
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo img {
+    width: auto;
+    height: 64px;
+  }
+
+  .isi > h2 {
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.3077;
+  }
+
+  h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .kartu {
+    gap: 4px;
+  }
+
+  .kartu h3:not(:first-child) {
+    margin-top: 12px;
+  }
+
+  .redup,
+  .kartu p {
+    color: var(--teks-redup);
+  }
+</style>
