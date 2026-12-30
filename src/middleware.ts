@@ -53,6 +53,8 @@ export const onRequest = defineMiddleware(async (konteks, lanjut) => {
     // Alamat ini memuat token, jadi tidak boleh ikut terkirim ke situs lain.
     hasil.headers.set('referrer-policy', 'no-referrer');
   }
+  // Website uji berisi data contoh, jadi tidak boleh muncul di Google.
+  if (url.hostname.includes('-uji.')) hasil.headers.set('x-robots-tag', 'noindex');
   if (!hasil.headers.has('cache-control')) {
     const pribadi = api || token || ['/admin', '/ubah', '/akun', '/masuk'].some((a) => diBawah(jalur, a));
     hasil.headers.set('cache-control', pribadi ? 'private, no-store' : 'public, max-age=60');
