@@ -1,23 +1,40 @@
 ---
-import { Heart, House, Plus, Search, Store, User } from '@lucide/astro';
+import {
+  ClipboardCheck,
+  Heart,
+  History,
+  House,
+  Plus,
+  Search,
+  Store,
+  User,
+} from '@lucide/astro';
 
 interface Props {
   aktif?: string;
   sembunyiDiHp?: boolean;
+  admin?: boolean;
 }
 
-const { aktif, sembunyiDiHp } = Astro.props;
-const menu = [
+const { aktif, sembunyiDiHp, admin } = Astro.props;
+const MENU = [
   { ke: '/', nama: 'Beranda', ikon: House },
   { ke: '/jelajahi', nama: 'Jelajahi', ikon: Search },
   { ke: '/daftar', nama: 'Daftar Usaha', ikon: Plus, utama: true },
   { ke: '/tersimpan', nama: 'Tersimpan', ikon: Heart },
   { ke: '/akun', nama: 'Akun', ikon: User },
 ];
+const MENU_ADMIN: typeof MENU = [
+  { ke: '/admin/pengajuan', nama: 'Pengajuan', ikon: ClipboardCheck },
+  { ke: '/admin/umkm', nama: 'UMKM', ikon: Store },
+  { ke: '/admin/riwayat', nama: 'Riwayat', ikon: History },
+  { ke: '/admin/akun', nama: 'Akun', ikon: User },
+];
+const menu = admin ? MENU_ADMIN : MENU;
 ---
 
-<nav aria-label="Menu utama" class:list={[{ 'sembunyi-hp': sembunyiDiHp }]}>
-  <a class="merek" href="/"><Store size={24} aria-hidden="true" /> Etalase Karangturi</a>
+<nav aria-label={admin ? 'Menu pengurus' : 'Menu utama'} class:list={[{ 'sembunyi-hp': sembunyiDiHp }]}>
+  <a class="merek" href="/"><Store size={24} aria-hidden="true" /> Etalase Karangturi{admin && ', pengurus'}</a>
   <ul>
     {
       menu.map(({ ke, nama, ikon: Ikon, utama }) => (
@@ -50,7 +67,8 @@ const menu = [
 
   ul {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     max-width: 560px;
     margin: 0 auto;
   }

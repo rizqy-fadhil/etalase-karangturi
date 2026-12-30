@@ -1,0 +1,103 @@
+---
+import type { IsiUsaha } from '../lib/usaha/tipe';
+import { tautanWhatsapp } from '../lib/format';
+import { alamatFoto } from '../lib/foto';
+import { KOLOM, URUTAN_KOLOM } from '../lib/usaha/beda';
+import DaftarProduk from './DaftarProduk.astro';
+
+/** Semua isian usaha, termasuk yang tidak tampil di website. Hanya untuk admin. */
+interface Props {
+  isi: IsiUsaha;
+  tanpaFoto?: boolean;
+}
+
+const { isi, tanpaFoto } = Astro.props;
+const produk = tanpaFoto ? isi.produk.map((p) => ({ ...p, fotoId: null })) : isi.produk;
+---
+
+{
+  !tanpaFoto && (
+    <div class="foto">
+      {isi.foto.map((id, i) => (
+        <a href={alamatFoto(id, 'besar')} target="_blank" rel="noopener">
+          <img src={alamatFoto(id)} alt={`Foto usaha ${i + 1}`} />
+        </a>
+      ))}
+    </div>
+  )
+}
+<section class="kartu">
+  <h2>Data usaha</h2>
+  <dl>
+    {
+      URUTAN_KOLOM.map((nama) => {
+        const nilai = KOLOM[nama].tulis(isi);
+        return (
+          <div>
+            <dt class="kecil">{KOLOM[nama].judul}</dt>
+            {nama === 'whatsapp' ? (
+              <dd>
+                <a href={tautanWhatsapp(isi.whatsapp, '')} target="_blank" rel="noopener">
+                  {nilai}
+                </a>
+              </dd>
+            ) : nama === 'titikMaps' && nilai ? (
+              <dd>
+                <a href={nilai} target="_blank" rel="noopener noreferrer">
+                  Buka di Google Maps
+                </a>
+              </dd>
+            ) : (
+              <dd class:list={[{ kosong: !nilai }]}>{nilai ?? 'Tidak diisi'}</dd>
+            )}
+          </div>
+        );
+      })
+    }
+  </dl>
+</section>
+<section class="kartu">
+  <h2>Produk dan harga, {isi.produk.length} produk</h2>
+  <DaftarProduk produk={produk} kategori={isi.kategori} />
+</section>
+
+<style>
+  .foto {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .foto a {
+    flex: 1 0 200px;
+    max-width: 100%;
+  }
+
+  .foto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  dl {
+    display: grid;
+    gap: 12px;
+  }
+
+  dd {
+    font-weight: 500;
+    white-space: pre-line;
+  }
+
+  dd.kosong {
+    color: var(--teks-redup);
+    font-weight: 400;
+  }
+
+  @media (min-width: 768px) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

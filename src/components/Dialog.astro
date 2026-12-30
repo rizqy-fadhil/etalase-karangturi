@@ -1,0 +1,46 @@
+---
+interface Props {
+  id: string;
+  judul: string;
+}
+
+const { id, judul } = Astro.props;
+---
+
+<dialog id={id} aria-labelledby={`${id}-judul`}>
+  <h2 id={`${id}-judul`}>{judul}</h2>
+  <slot />
+</dialog>
+
+<style>
+  dialog {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 20px;
+    border: 0;
+    border-radius: 20px;
+    color: var(--teks-utama);
+  }
+
+  dialog::backdrop {
+    background: rgb(8 54 74 / 55%);
+  }
+
+  h2 {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  dialog :global(form) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  dialog :global(.aksi-dialog) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+</style>

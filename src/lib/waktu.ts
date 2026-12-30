@@ -89,5 +89,15 @@ const tanggalJam = new Intl.DateTimeFormat('id-ID', {
   timeZone: 'Asia/Jakarta',
 });
 
+/** Misalnya "5 menit lalu", "2 jam lalu", "kemarin", lalu tanggal. */
+export function tulisLalu(iso: string, waktu = new Date()) {
+  const lewat = Math.floor((waktu.getTime() - Date.parse(iso)) / 60_000);
+  if (lewat < 1) return 'baru saja';
+  if (lewat < 60) return `${lewat} menit lalu`;
+  if (lewat < SEHARI) return `${Math.floor(lewat / 60)} jam lalu`;
+  if (lewat < 2 * SEHARI) return 'kemarin';
+  return tulisTanggal(iso);
+}
+
 export const tulisTanggal = (iso: string) => tanggal.format(new Date(iso));
 export const tulisWaktu = (iso: string) => `${tanggalJam.format(new Date(iso))} WIB`;

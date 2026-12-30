@@ -7,14 +7,15 @@ interface Props extends ComponentProps<typeof Dasar> {
   aktif?: string;
   /** Halaman dengan tombol tetap di bawah tidak memakai navigasi di HP. */
   tanpaNav?: boolean;
+  admin?: boolean;
 }
 
-const { aktif, tanpaNav, ...dasar } = Astro.props;
+const { aktif, tanpaNav, admin, ...dasar } = Astro.props;
 ---
 
 <Dasar {...dasar}>
   <a class="lewati" href="#utama">Langsung ke isi</a>
-  <NavBawah aktif={aktif} sembunyiDiHp={tanpaNav} />
+  <NavBawah aktif={aktif} sembunyiDiHp={tanpaNav} admin={admin} />
   <main id="utama" class:list={[{ nav: !tanpaNav }]}>
     <slot />
   </main>

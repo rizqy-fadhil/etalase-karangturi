@@ -1,0 +1,27 @@
+---
+import { ChevronRight } from '@lucide/astro';
+import type { Kategori } from '../lib/konstanta';
+import FotoAtauIkon from './FotoAtauIkon.astro';
+
+interface Props {
+  ke: string;
+  nama: string;
+  ket: string;
+  foto: string | null;
+  kategori: Kategori;
+  lencana?: { teks: string; warna: string };
+}
+
+const { ke, nama, ket, foto, kategori, lencana } = Astro.props;
+---
+
+<article class="baris">
+  <div class="foto"><FotoAtauIkon foto={foto} kategori={kategori} /></div>
+  <div class="teks">
+    <h2><a href={ke}>{nama}</a></h2>
+    <p class="kecil">{ket}</p>
+    {lencana && <span class={`lencana ${lencana.warna}`}>{lencana.teks}</span>}
+    <slot />
+  </div>
+  <span class="aksi"><ChevronRight size={20} aria-hidden="true" /></span>
+</article>

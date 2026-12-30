@@ -1,0 +1,37 @@
+---
+import { env } from 'cloudflare:workers';
+import FormUsaha from '../../../../components/FormUsaha.astro';
+import Isian from '../../../../components/Isian.astro';
+import TidakAda from '../../../../components/TidakAda.astro';
+import Admin from '../../../../layouts/Admin.astro';
+import { bacaUsaha } from '../../../../lib/data/usaha';
+
+const usaha = await bacaUsaha(env.DB, Astro.params.id!);
+if (!usaha) Astro.response.status = 404;
+---
+
+{
+  !usaha ? (
+    <TidakAda />
+  ) : (
+    <Admin judul={`Ubah ${usaha.isi.nama}`} kembali={`/admin/umkm/${usaha.id}`} tanpaNav>
+      <FormUsaha
+        api={`/api/admin/usaha/${usaha.id}`}
+        metode="PUT"
+        isi={usaha.isi}
+        versi={usaha.versi}
+        tombol="Simpan perubahan"
+        lalu="/admin/umkm/{id}?kabar=tersimpan"
+      >
+        <Isian
+          nama="catatanAdmin"
+          label="Catatan pengurus (opsional)"
+          value={usaha.catatanAdmin}
+          baris={2}
+          maxlength={500}
+          ket="Tidak tampil di website."
+        />
+      </FormUsaha>
+    </Admin>
+  )
+}

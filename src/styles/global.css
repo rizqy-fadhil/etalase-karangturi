@@ -259,6 +259,87 @@ button {
   color: var(--bahaya-600);
 }
 
+/* Kolom isian */
+.isian {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.isian > label,
+.isian > legend {
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.isian > legend {
+  margin-bottom: 6px;
+}
+
+.isian :is(input, textarea, select):not([type='checkbox'], [type='radio'], [type='file']) {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #84939b;
+  border-radius: 12px;
+  background: var(--netral-0);
+  /* Di bawah 16 px, iPhone memperbesar halaman saat kolom ditekan. */
+  font-size: 1rem;
+}
+
+.isian [aria-invalid='true'] {
+  border-color: var(--bahaya-600) !important;
+}
+
+.isian .galat,
+.galat {
+  color: var(--bahaya-600);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.centang {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+}
+
+.centang input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--primer-700);
+}
+
+.deretan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pil input {
+  position: absolute;
+  opacity: 0;
+}
+
+.pil:has(input) {
+  position: relative;
+  cursor: pointer;
+}
+
+.pil:has(input:focus-visible) {
+  outline: 3px solid var(--primer-600);
+  outline-offset: 2px;
+}
+
+.lebar {
+  width: 100%;
+}
+
 /* Kisi kartu usaha: dua kolom di HP, bertambah di layar lebar. */
 .kisi {
   display: grid;

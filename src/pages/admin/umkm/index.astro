@@ -1,0 +1,68 @@
+---
+import { env } from 'cloudflare:workers';
+import { Search } from '@lucide/astro';
+import BarisTaut from '../../../components/BarisTaut.astro';
+import Kosong from '../../../components/Kosong.astro';
+import Admin from '../../../layouts/Admin.astro';
+import { daftarUsahaAdmin } from '../../../lib/data/usaha';
+
+const cari = Astro.url.searchParams.get('q')?.slice(0, 60) ?? '';
+const usaha = await daftarUsahaAdmin(env.DB, cari);
+---
+
+<Admin judul="UMKM" ket={cari ? `${usaha.length} usaha cocok` : `${usaha.length} usaha terdaftar`} aktif="/admin/umkm">
+  <form slot="kepala" role="search">
+    <Search size={20} aria-hidden="true" />
+    <input type="search" name="q" value={cari} placeholder="Cari nama usaha atau pemilik" aria-label="Cari nama usaha atau pemilik" enterkeyhint="search" />
+  </form>
+  <a class="tombol lembut" href="/admin/umkm/tambah">Tambah UMKM</a>
+  <div>
+    {
+      usaha.map((u) => (
+        <BarisTaut
+          ke={`/admin/umkm/${u.id}`}
+          nama={u.nama}
+          ket={`${u.kategori}, ${u.alamat}`}
+          foto={u.foto}
+          kategori={u.kategori}
+          lencana={u.status === 'tayang' ? { teks: 'Tayang', warna: 'hijau' } : { teks: 'Disembunyikan', warna: 'abu' }}
+        />
+      ))
+    }
+  </div>
+  {!usaha.length && (
+    <Kosong judul={cari ? 'Belum ada usaha yang cocok' : 'Belum ada usaha'}>
+      <p>{cari ? 'Coba kata yang lebih pendek.' : 'Tambahkan usaha pertama, atau tunggu pendaftaran masuk.'}</p>
+    </Kosong>
+  )}
+</Admin>
+
+<style>
+  form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    margin-top: 12px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--netral-0);
+    color: var(--teks-redup);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--teks-utama);
+    font-size: 1rem;
+  }
+
+  form:focus-within {
+    outline: 3px solid var(--aksen-500);
+    outline-offset: 2px;
+  }
+</style>
