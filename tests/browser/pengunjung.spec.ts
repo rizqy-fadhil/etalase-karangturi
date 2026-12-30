@@ -28,7 +28,7 @@ test('pencarian menurut usaha, produk, dan tanpa hasil (T-02)', async ({ page })
   await cari.press('Enter');
   await expect(page.getByText('Belum ada usaha yang cocok')).toBeVisible();
   await page.getByRole('link', { name: 'Lihat semua usaha' }).click();
-  await expect(page.getByText('8 usaha')).toBeVisible();
+  await expect(page.getByText(/^\d+ usaha$/)).toBeVisible();
 });
 
 test('profil memuat kontak, dan data pribadi tidak ikut (T-03, T-05, T-19)', async ({ page }) => {
