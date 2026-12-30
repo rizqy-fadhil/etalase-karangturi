@@ -28,8 +28,7 @@ Alamat dapat berubah sampai issue terkait selesai, kecuali alamat profil usaha y
 | `GET /foto/{id}/{besar\|kecil}` | Menyajikan foto dengan cache | Umum, hanya usaha tayang |
 | `GET /tersimpan/daftar?slug=` | Potongan halaman berisi usaha tersimpan | Umum |
 | `POST /api/pengajuan` | Mengirim pendaftaran | Umum, dibatasi |
-| `GET /api/ubah/{token}` | Mengambil data usaha sendiri | Tautan khusus |
-| `POST /api/ubah/{token}` | Mengirim perubahan | Tautan khusus |
+| `POST /api/ubah/{token}` | Mengirim perubahan atau perbaikan pendaftaran | Tautan khusus, dibatasi |
 | `GET /api/masuk/google` dan `GET /api/masuk/google/kembali` | Login Google | Umum |
 | `POST /api/keluar` | Mengakhiri sesi | Sesi aktif |
 | `POST /api/admin/pengajuan/{id}/keputusan` | Setujui, minta perbaikan, atau tolak | Admin |
