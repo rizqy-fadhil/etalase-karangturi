@@ -1,0 +1,62 @@
+---
+import { env } from 'cloudflare:workers';
+import BarisTaut from '../../../components/BarisTaut.astro';
+import Kosong from '../../../components/Kosong.astro';
+import Admin from '../../../layouts/Admin.astro';
+import { daftarPengajuan, jumlahPengajuan, type StatusPengajuan } from '../../../lib/data/pengajuan';
+import { bedaIsi } from '../../../lib/usaha/beda';
+import { tulisLalu } from '../../../lib/waktu';
+
+const TAB: { nama: string; ke: string; status: StatusPengajuan[]; kosong: string }[] = [
+  { nama: 'Menunggu', ke: '', status: ['menunggu'], kosong: 'Tidak ada yang perlu diperiksa' },
+  { nama: 'Perlu perbaikan', ke: 'perbaikan', status: ['perlu_perbaikan'], kosong: 'Tidak ada yang sedang diperbaiki' },
+  { nama: 'Selesai', ke: 'selesai', status: ['disetujui', 'ditolak'], kosong: 'Belum ada pengajuan selesai' },
+];
+const LENCANA: Record<StatusPengajuan, { teks: string; warna: string }> = {
+  menunggu: { teks: 'Menunggu', warna: 'kuning' },
+  perlu_perbaikan: { teks: 'Perlu perbaikan', warna: 'biru' },
+  disetujui: { teks: 'Disetujui', warna: 'hijau' },
+  ditolak: { teks: 'Ditolak', warna: 'merah' },
+};
+
+const tab = TAB.find(({ ke }) => ke === Astro.url.searchParams.get('status')) ?? TAB[0];
+const [daftar, jumlah] = await Promise.all([daftarPengajuan(env.DB, tab.status), jumlahPengajuan(env.DB)]);
+const selesai = tab.ke === 'selesai';
+
+const jenis = (p: (typeof daftar)[number]) => {
+  if (p.jenis === 'pendaftaran') return 'Pendaftaran baru';
+  const beda = bedaIsi(p.dasar!, p.isi);
+  return beda.length === 1 ? `Ubah ${beda[0].judul.toLowerCase()}` : `Ubah ${beda.length} isian`;
+};
+---
+
+<Admin judul="Pengajuan" ket={`${jumlah('menunggu')} menunggu diperiksa`} aktif="/admin/pengajuan">
+  <nav class="deretan" aria-label="Status pengajuan">
+    {
+      TAB.map(({ nama, ke, status }) => (
+        <a class="pil" href={ke ? `?status=${ke}` : '/admin/pengajuan'} aria-current={ke === tab.ke ? 'page' : undefined}>
+          {nama} {ke !== 'selesai' && `(${jumlah(status[0])})`}
+        </a>
+      ))
+    }
+  </nav>
+  <div>
+    {
+      daftar.map((p) => (
+        <BarisTaut
+          ke={`/admin/pengajuan/${p.id}`}
+          nama={p.isi.nama}
+          ket={`${jenis(p)}, ${tulisLalu(selesai ? p.diputuskanPada! : p.dikirimPada)}`}
+          foto={selesai ? null : p.isi.foto[0]}
+          kategori={p.isi.kategori}
+          lencana={p.status === 'menunggu' && p.jenis === 'perubahan' ? { teks: 'Perubahan', warna: 'biru' } : LENCANA[p.status]}
+        />
+      ))
+    }
+  </div>
+  {!daftar.length && (
+    <Kosong judul={tab.kosong}>
+      {!selesai && <p>Pendaftaran dan perubahan dari pemilik usaha muncul di sini.</p>}
+    </Kosong>
+  )}
+</Admin>

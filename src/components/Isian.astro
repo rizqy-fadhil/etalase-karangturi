@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'input'> {
+  nama: string;
+  label: string;
+  ket?: string;
+  baris?: number;
+}
+
+const { nama, id = `isian-${nama}`, label, ket, baris, value, ...lain } = Astro.props;
+const jelas = [ket && `${id}-ket`, `${id}-galat`].filter(Boolean).join(' ');
+---
+
+<div class="isian">
+  <label for={id}>{label}</label>
+  {
+    baris ? (
+      <textarea id={id} name={nama} rows={baris} maxlength={lain.maxlength} aria-describedby={jelas}>{value}</textarea>
+    ) : (
+      <input id={id} name={nama} value={value} aria-describedby={jelas} autocomplete="off" {...lain} />
+    )
+  }
+  {ket && <p class="kecil" id={`${id}-ket`}>{ket}</p>}
+  <p class="galat" id={`${id}-galat`} data-galat={nama} hidden></p>
+</div>

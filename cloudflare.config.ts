@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => {
       compatibilityDate: '2026-12-01',
       env: {
         DB: bindings.d1(mode === 'development' ? { id: DB_LOKAL } : { name: nama }),
+        GOOGLE_CLIENT_ID: bindings.secret(),
+        GOOGLE_CLIENT_SECRET: bindings.secret(),
       },
       observability: { enabled: true },
     },

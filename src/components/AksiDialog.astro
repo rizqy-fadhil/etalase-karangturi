@@ -1,0 +1,30 @@
+---
+import Dialog from './Dialog.astro';
+
+/** Dialog berisi satu tindakan ke API. Isian di dalam slot dikirim sebagai JSON. */
+interface Props {
+  id: string;
+  judul: string;
+  api: string;
+  metode?: 'POST' | 'DELETE';
+  /** Isian tetap yang ikut dikirim. */
+  isi?: Record<string, unknown>;
+  tombol: string;
+  bahaya?: boolean;
+  /** Halaman yang dibuka setelah berhasil. Tanpa ini, halaman dimuat ulang. */
+  lalu?: string;
+}
+
+const { id, judul, api, metode = 'POST', isi, tombol, bahaya, lalu } = Astro.props;
+---
+
+<Dialog id={id} judul={judul}>
+  <form data-api={api} data-metode={metode} data-isi={isi && JSON.stringify(isi)} data-lalu={lalu} novalidate>
+    <slot />
+    <p class="galat" role="alert" data-galat-umum hidden></p>
+    <div class="aksi-dialog">
+      <button class="tombol garis" type="button" data-tutup>Batal</button>
+      <button class:list={['tombol', { bahaya }]} type="submit">{tombol}</button>
+    </div>
+  </form>
+</Dialog>

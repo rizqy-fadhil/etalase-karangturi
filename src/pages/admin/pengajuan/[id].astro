@@ -1,0 +1,184 @@
+---
+import { env } from 'cloudflare:workers';
+import AksiDialog from '../../../components/AksiDialog.astro';
+import DaftarBeda from '../../../components/DaftarBeda.astro';
+import DataUsaha from '../../../components/DataUsaha.astro';
+import Isian from '../../../components/Isian.astro';
+import KotakInfo from '../../../components/KotakInfo.astro';
+import TidakAda from '../../../components/TidakAda.astro';
+import Admin from '../../../layouts/Admin.astro';
+import { bacaPengajuan } from '../../../lib/data/pengajuan';
+import { bacaUsaha } from '../../../lib/data/usaha';
+import { bedaIsi, gabungIsi } from '../../../lib/usaha/beda';
+import { tulisWaktu } from '../../../lib/waktu';
+
+const pengajuan = await bacaPengajuan(env.DB, Astro.params.id!);
+if (!pengajuan) Astro.response.status = 404;
+const usaha = pengajuan?.usahaId ? await bacaUsaha(env.DB, pengajuan.usahaId) : null;
+const perubahan = pengajuan?.jenis === 'perubahan';
+const terbuka = pengajuan?.status === 'menunggu' || pengajuan?.status === 'perlu_perbaikan';
+const menunggu = pengajuan?.status === 'menunggu';
+
+// Selama terbuka, dibandingkan dengan data yang tayang sekarang, bukan data saat perubahan dibuat.
+const hasil = perubahan && usaha && terbuka ? gabungIsi(usaha.isi, pengajuan.dasar!, pengajuan.isi) : pengajuan?.isi;
+const beda = perubahan && usaha ? bedaIsi(terbuka ? usaha.isi : pengajuan.dasar!, hasil!) : [];
+const api = `/api/admin/pengajuan/${pengajuan?.id}/keputusan`;
+const lihat = { putaran: pengajuan?.putaran, versi: usaha?.versi };
+const setujui = perubahan ? 'Setujui perubahan' : 'Setujui dan tayangkan';
+const lalu = '/admin/pengajuan';
+const STATUS = {
+  menunggu: 'Menunggu diperiksa',
+  perlu_perbaikan: 'Menunggu perbaikan dari pemilik',
+  disetujui: 'Disetujui',
+  ditolak: 'Ditolak',
+};
+---
+
+{
+  !pengajuan ? (
+    <TidakAda />
+  ) : (
+    <Admin judul={perubahan ? 'Periksa perubahan' : 'Periksa pendaftaran'} kembali={lalu} tanpaNav={menunggu}>
+      <div>
+        <h2 class="nama">{pengajuan.isi.nama}</h2>
+        <p class="kecil">
+          {STATUS[pengajuan.status]}. Dikirim {tulisWaktu(pengajuan.dikirimPada)}
+          {pengajuan.putaran > 1 && `, kiriman ke-${pengajuan.putaran}`}.
+        </p>
+      </div>
+      {pengajuan.catatan && (
+        <KotakInfo>
+          <p class="catatan">Catatan pengurus sebelumnya: {pengajuan.catatan}</p>
+        </KotakInfo>
+      )}
+      {pengajuan.status === 'perlu_perbaikan' && !perubahan && (
+        <button class="tombol lembut" type="button" data-buka="tautan-perbaikan">
+          Buat ulang tautan perbaikan
+        </button>
+      )}
+      {usaha && !menunggu && (
+        <a class="tombol lembut" href={`/admin/umkm/${usaha.id}`}>
+          Buka data usaha
+        </a>
+      )}
+      {perubahan ? (
+        <>
+          <p>
+            {beda.length
+              ? `${beda.length} isian berubah.${terbuka ? ' Data lama masih tampil di website.' : ''}`
+              : 'Tidak ada isian yang berbeda dari data sekarang.'}
+          </p>
+          <DaftarBeda beda={beda} tanpaFoto={!terbuka} />
+          <details>
+            <summary>Lihat semua data setelah diubah</summary>
+            <div class="semua">
+              <DataUsaha isi={hasil!} tanpaFoto={!terbuka} />
+            </div>
+          </details>
+        </>
+      ) : (
+        <DataUsaha isi={pengajuan.isi} tanpaFoto={!terbuka} />
+      )}
+
+      <Fragment slot="bawah">
+        {menunggu && (
+          <div class="putusan">
+            <div>
+              <button class="tombol" type="button" data-buka="setujui">
+                {setujui}
+              </button>
+              <button class="tombol garis" type="button" data-buka="minta-perbaikan">
+                Minta perbaikan
+              </button>
+              <button class="tombol bahaya" type="button" data-buka="tolak">
+                Tolak
+              </button>
+            </div>
+          </div>
+        )}
+        <AksiDialog id="setujui" judul={`${setujui}?`} api={api} isi={{ ...lihat, keputusan: 'setujui' }} tombol="Setujui" lalu={lalu}>
+          <p>
+            {perubahan
+              ? 'Data baru langsung menggantikan data lama di website.'
+              : 'Pastikan nomor WhatsApp, harga, dan fotonya sudah benar. Usaha langsung tampil di website.'}
+          </p>
+        </AksiDialog>
+        <AksiDialog
+          id="minta-perbaikan"
+          judul="Minta perbaikan"
+          api={api}
+          isi={{ ...lihat, keputusan: 'minta_perbaikan' }}
+          tombol="Simpan"
+          lalu={lalu}
+        >
+          <Isian nama="catatan" label="Apa yang perlu diperbaiki?" baris={3} maxlength={500} ket="Catatan ini dikirim ke pemilik usaha." />
+        </AksiDialog>
+        <AksiDialog id="tolak" judul="Tolak pengajuan?" api={api} isi={{ ...lihat, keputusan: 'tolak' }} tombol="Tolak" bahaya lalu={lalu}>
+          <Isian nama="catatan" id="alasan" label="Alasan" baris={3} maxlength={500} ket="Alasan ini dikirim ke pemilik usaha." />
+        </AksiDialog>
+        <AksiDialog
+          id="tautan-perbaikan"
+          judul="Buat ulang tautan perbaikan?"
+          api={`/api/admin/pengajuan/${pengajuan.id}/tautan`}
+          tombol="Buat tautan"
+        >
+          <p>Tautan sebelumnya langsung tidak berlaku.</p>
+        </AksiDialog>
+      </Fragment>
+    </Admin>
+  )
+}
+
+<style>
+  .nama {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .catatan {
+    white-space: pre-line;
+  }
+
+  summary {
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--primer-700);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .semua {
+    display: grid;
+    gap: 16px;
+  }
+
+  .putusan {
+    position: sticky;
+    bottom: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--netral-0);
+    box-shadow: 0 -2px 12px rgb(23 36 43 / 8%);
+  }
+
+  .putusan > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 768px;
+    margin: 0 auto;
+  }
+
+  .putusan .tombol:first-child {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .putusan > div {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .putusan .tombol:first-child {
+      grid-column: auto;
+    }
+  }
+</style>

@@ -16,6 +16,7 @@ test-results/
 .dev.vars
 .secrets*
 .dev.vars.*
+!.dev.vars.example
 
 # Data warga dan cadangan, jangan pernah di-commit
 data-asli/

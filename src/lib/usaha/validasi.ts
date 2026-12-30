@@ -167,3 +167,9 @@ export function bacaHarga(nilai: string): number | null | undefined {
   if (!/^(\d+|\d{1,3}(\.\d{3})+)$/.test(bersih)) return undefined;
   return Number(bersih.replaceAll('.', ''));
 }
+
+/** Daftar foto usaha dan foto produk, untuk diperiksa ke database. */
+export const fotoIsi = (isi: IsiUsaha): [usaha: string[], produk: string[]] => [
+  isi.foto,
+  isi.produk.flatMap((produk) => produk.fotoId ?? []),
+];

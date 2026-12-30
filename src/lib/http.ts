@@ -1,4 +1,5 @@
 import type { APIContext } from 'astro';
+import { Bentrok } from './data/umum';
 
 const STATUS = {
   ISIAN_TIDAK_SAH: 400,
@@ -35,3 +36,21 @@ export const objek = (nilai: unknown): Record<string, unknown> =>
 /** Alamat jaringan pengirim. Di Cloudflare, header ini tidak bisa dipalsukan pengunjung. */
 export const alamatPengirim = (konteks: Pick<APIContext, 'request'>) =>
   konteks.request.headers.get('cf-connecting-ip') ?? 'lokal';
+
+export const teksIsian = (nilai: unknown, batas: number) =>
+  typeof nilai === 'string' ? nilai.trim().slice(0, batas) || null : null;
+
+export const isianSalah = (kolom: Record<string, string>) =>
+  galat('ISIAN_TIDAK_SAH', 'Periksa lagi isian yang ditandai.', kolom);
+
+/** Mengubah Bentrok menjadi jawaban 409. Galat lain diteruskan. */
+export async function aman(kerja: () => Promise<Response>) {
+  try {
+    return await kerja();
+  } catch (sebab) {
+    if (sebab instanceof Bentrok) {
+      return galat('SUDAH_BERUBAH', 'Data ini baru saja diubah atau diputuskan orang lain. Muat ulang halaman.');
+    }
+    throw sebab;
+  }
+}

@@ -1,0 +1,88 @@
+---
+import { Store } from '@lucide/astro';
+import Pesan from '../components/Pesan.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { tujuanAman } from '../lib/google';
+
+const PESAN: Record<string, string> = {
+  gagal: 'Belum berhasil masuk. Coba lagi.',
+  'belum-siap': 'Login Google belum disiapkan. Semua fitur lain tetap bisa dipakai.',
+};
+const ke = tujuanAman(Astro.url.searchParams.get('ke'), Astro.url.origin);
+if (Astro.locals.pengguna) return Astro.redirect(ke);
+
+const pesan = PESAN[Astro.url.searchParams.get('pesan') ?? ''];
+const pengembangan = import.meta.env.DEV && Astro.url.hostname === 'localhost';
+---
+
+<Dasar judul="Masuk">
+  <main>
+    <Store size={48} aria-hidden="true" />
+    <h1>Masuk ke Etalase</h1>
+    <p class="redup">
+      Satu akun untuk pengunjung, mitra UMKM, dan pengurus. Tidak ada kata sandi yang perlu diingat.
+    </p>
+    {pesan && <Pesan jenis="galat">{pesan}</Pesan>}
+    <a class="tombol" href={`/api/masuk/google?ke=${encodeURIComponent(ke)}`}>Lanjut dengan Google</a>
+    <a class="tombol garis" href="/">Lanjut tanpa masuk</a>
+    {
+      pengembangan && (
+        <form class="kartu" method="post" action="/api/masuk/lokal">
+          <input type="hidden" name="ke" value={ke} />
+          <div class="isian">
+            <label for="email">Masuk untuk pengembangan (hanya muncul di laptop)</label>
+            <select id="email" name="email">
+              <option>admin1@contoh.id</option>
+              <option>admin2@contoh.id</option>
+              <option>warga@contoh.id</option>
+            </select>
+          </div>
+          <button class="tombol lembut" type="submit">Masuk dengan akun contoh</button>
+        </form>
+      )
+    }
+    <footer>
+      <p class="kecil">Program KKN di Kelurahan Karangturi, Kabupaten Gresik</p>
+      <img src="/images/logo/logo-bbk9-karangturi.png" alt="Logo KKN BBK 9 Karangturi" width="657" height="339" />
+      <img src="/images/logo/lambang-kabupaten-gresik.png" alt="Lambang Kabupaten Gresik" width="407" height="384" />
+    </footer>
+  </main>
+</Dasar>
+
+<style>
+  main {
+    display: grid;
+    align-content: center;
+    gap: 14px;
+    max-width: 440px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  main > :global(svg) {
+    color: var(--primer-600);
+  }
+
+  .redup {
+    margin-bottom: 8px;
+    color: var(--teks-redup);
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 32px;
+  }
+
+  footer p {
+    width: 100%;
+  }
+
+  footer img {
+    width: auto;
+    height: 48px;
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import { env } from 'cloudflare:workers';
+import DaftarBeda from '../../components/DaftarBeda.astro';
+import Kosong from '../../components/Kosong.astro';
+import Admin from '../../layouts/Admin.astro';
+import { bacaRiwayat, TINDAKAN, type BarisRiwayat } from '../../lib/data/riwayat';
+import { bedaIsi } from '../../lib/usaha/beda';
+import { tulisWaktu } from '../../lib/waktu';
+
+const cari = Astro.url.searchParams;
+const usahaId = cari.get('usaha') ?? undefined;
+const { baris, masihAda } = await bacaRiwayat(env.DB, { usahaId, sebelumId: Number(cari.get('sebelum')) || undefined });
+
+const beda = ({ sebelum, sesudah }: BarisRiwayat) =>
+  sebelum && sesudah && 'nama' in sebelum && 'nama' in sesudah ? bedaIsi(sebelum, sesudah) : [];
+const teks = ({ sebelum, sesudah }: BarisRiwayat) => {
+  const isi = sesudah ?? sebelum;
+  return isi && 'teks' in isi ? isi.teks : null;
+};
+const lagi = new URLSearchParams({ ...(usahaId && { usaha: usahaId }), sebelum: String(baris.at(-1)?.id) });
+---
+
+<Admin
+  judul={usahaId ? `Riwayat ${baris[0]?.judul ?? 'usaha'}` : 'Riwayat'}
+  ket="Semua tindakan pengurus, terbaru lebih dulu"
+  kembali={usahaId && `/admin/umkm/${usahaId}`}
+  aktif="/admin/riwayat"
+>
+  <ol>
+    {
+      baris.map((catatan) => {
+        const isi = beda(catatan);
+        return (
+          <li class="kartu">
+            <h2>
+              {TINDAKAN[catatan.tindakan]}:{' '}
+              {catatan.usahaId ? <a href={`/admin/umkm/${catatan.usahaId}`}>{catatan.judul}</a> : catatan.judul}
+            </h2>
+            <p class="kecil">
+              {catatan.pelaku}, {tulisWaktu(catatan.waktu)}
+            </p>
+            {teks(catatan) && <p class="teks">{teks(catatan)}</p>}
+            {isi.length > 0 && (
+              <details>
+                <summary>{isi.length} isian berubah</summary>
+                <DaftarBeda beda={isi} tanpaFoto />
+              </details>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+  {!baris.length && (
+    <Kosong judul="Belum ada riwayat">
+      <p>Setiap perubahan oleh pengurus tercatat di sini.</p>
+    </Kosong>
+  )}
+  {masihAda && (
+    <a class="tombol lembut" href={`?${lagi}`}>
+      Lihat yang lebih lama
+    </a>
+  )}
+</Admin>
+
+<style>
+  ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .kartu {
+    gap: 6px;
+  }
+
+  h2 {
+    font-size: 0.9375rem;
+  }
+
+  .teks {
+    white-space: pre-line;
+  }
+
+  summary {
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--primer-700);
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

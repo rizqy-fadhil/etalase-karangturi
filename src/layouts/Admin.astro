@@ -1,0 +1,78 @@
+---
+import type { ComponentProps } from 'astro/types';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import SiapKirim from '../components/SiapKirim.astro';
+import Publik from './Publik.astro';
+
+interface Props extends Pick<ComponentProps<typeof Publik>, 'aktif' | 'tanpaNav'> {
+  judul: string;
+  ket?: string;
+  /** Alamat tombol kembali. Tanpa ini, judul tampil besar seperti halaman menu. */
+  kembali?: string;
+}
+
+const { judul, ket, kembali, ...lain } = Astro.props;
+---
+
+<Publik judul={judul} admin {...lain}>
+  {
+    kembali ? (
+      <KepalaHalaman judul={judul} kembali={kembali} />
+    ) : (
+      <header>
+        <div>
+          <h1>{judul}</h1>
+          {ket && <p>{ket}</p>}
+          <slot name="kepala" />
+        </div>
+      </header>
+    )
+  }
+  <div class="isi sedang">
+    <slot />
+  </div>
+  <slot name="bawah" />
+  <SiapKirim />
+  <p class="kabar" role="status" data-kabar hidden></p>
+</Publik>
+
+<script>
+  import { pasangAdmin } from '../lib/klien/admin';
+  pasangAdmin();
+</script>
+
+<style>
+  header {
+    padding: 20px 16px;
+    background: var(--primer-700);
+    color: var(--netral-0);
+  }
+
+  header > div {
+    max-width: 768px;
+    margin: 0 auto;
+  }
+
+  header p {
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .sedang {
+    max-width: 800px;
+  }
+
+  .kabar {
+    position: fixed;
+    inset: auto 16px calc(96px + env(safe-area-inset-bottom));
+    z-index: 30;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--teks-utama);
+    color: var(--netral-0);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+</style>

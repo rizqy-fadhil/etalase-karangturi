@@ -1,0 +1,131 @@
+---
+import { env } from 'cloudflare:workers';
+import AksiDialog from '../../../../components/AksiDialog.astro';
+import DataUsaha from '../../../../components/DataUsaha.astro';
+import KotakInfo from '../../../../components/KotakInfo.astro';
+import TidakAda from '../../../../components/TidakAda.astro';
+import Admin from '../../../../layouts/Admin.astro';
+import { pengajuanTerbuka } from '../../../../lib/data/pengajuan';
+import { tautanAktif } from '../../../../lib/data/tautan';
+import { bacaUsaha } from '../../../../lib/data/usaha';
+import { tulisTanggal, tulisWaktu } from '../../../../lib/waktu';
+
+const id = Astro.params.id!;
+const [usaha, tautan, terbuka] = await Promise.all([
+  bacaUsaha(env.DB, id),
+  tautanAktif(env.DB, id),
+  pengajuanTerbuka(env.DB, id),
+]);
+if (!usaha) Astro.response.status = 404;
+const tayang = usaha?.status === 'tayang';
+const api = `/api/admin/usaha/${id}`;
+---
+
+{
+  !usaha ? (
+    <TidakAda />
+  ) : (
+    <Admin judul={usaha.isi.nama} kembali="/admin/umkm" aktif="/admin/umkm">
+      {terbuka && (
+        <KotakInfo>
+          Ada perubahan yang belum selesai diperiksa.{' '}
+          <a href={`/admin/pengajuan/${terbuka.id}`}>Buka pengajuan</a>
+        </KotakInfo>
+      )}
+      <section class="kartu">
+        <p>
+          <span class={`lencana ${tayang ? 'hijau' : ''}`}>{tayang ? 'Tayang' : 'Disembunyikan'}</span>
+        </p>
+        <p class="kecil">
+          Diubah {tulisWaktu(usaha.diubahPada)}. Pemilik menyetujui penayangan pada{' '}
+          {tulisTanggal(usaha.persetujuanPada)}.
+        </p>
+        {usaha.catatanAdmin && <p class="catatan">Catatan pengurus: {usaha.catatanAdmin}</p>}
+        <a class="tombol" href={`/admin/umkm/${id}/ubah`}>
+          Ubah data
+        </a>
+        <div class="dua">
+          {tayang && (
+            <a class="tombol garis" href={`/usaha/${usaha.slug}`}>
+              Lihat halaman
+            </a>
+          )}
+          <button class="tombol garis" type="button" data-buka="ubah-status">
+            {tayang ? 'Sembunyikan' : 'Tayangkan lagi'}
+          </button>
+          <a class="tombol garis" href={`/admin/riwayat?usaha=${id}`}>
+            Riwayat
+          </a>
+        </div>
+      </section>
+
+      <section class="kartu">
+        <h2>Tautan khusus pemilik</h2>
+        <p>
+          {tautan
+            ? `Aktif sejak ${tulisTanggal(tautan)}. Pemilik memakainya untuk mengajukan perubahan tanpa akun.`
+            : 'Belum ada tautan yang aktif. Buat tautan supaya pemilik bisa mengajukan perubahan tanpa akun.'}
+        </p>
+        <div class="dua">
+          <button class="tombol lembut" type="button" data-buka="buat-tautan">
+            {tautan ? 'Buat tautan baru' : 'Buat tautan'}
+          </button>
+          {tautan && (
+            <button class="tombol garis" type="button" data-buka="cabut-tautan">
+              Cabut tautan
+            </button>
+          )}
+        </div>
+      </section>
+
+      <DataUsaha isi={usaha.isi} />
+
+      <AksiDialog
+        id="ubah-status"
+        judul={tayang ? 'Sembunyikan usaha ini?' : 'Tayangkan usaha ini?'}
+        api={`${api}/status`}
+        isi={{ status: tayang ? 'disembunyikan' : 'tayang' }}
+        tombol={tayang ? 'Sembunyikan' : 'Tayangkan'}
+      >
+        <p>
+          {tayang
+            ? 'Halamannya tidak bisa dibuka pengunjung. Datanya tetap tersimpan dan bisa ditayangkan lagi.'
+            : 'Halaman usaha langsung bisa dibuka pengunjung.'}
+        </p>
+      </AksiDialog>
+      <AksiDialog id="buat-tautan" judul="Buat tautan khusus?" api={`${api}/tautan`} tombol="Buat tautan">
+        <p>
+          {tautan
+            ? 'Tautan lama langsung tidak berlaku. Kirim tautan baru ke pemilik lewat WhatsApp.'
+            : 'Tautan dikirim ke pemilik lewat WhatsApp.'}
+        </p>
+      </AksiDialog>
+      <AksiDialog
+        id="cabut-tautan"
+        judul="Cabut tautan khusus?"
+        api={`${api}/tautan`}
+        metode="DELETE"
+        tombol="Cabut"
+        bahaya
+      >
+        <p>Pemilik tidak bisa mengajukan perubahan sampai Anda membuat tautan baru.</p>
+      </AksiDialog>
+    </Admin>
+  )
+}
+
+<style>
+  .dua {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+  }
+
+  .dua .tombol {
+    padding-inline: 10px;
+  }
+
+  .catatan {
+    white-space: pre-line;
+  }
+</style>

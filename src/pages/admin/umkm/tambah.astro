@@ -1,0 +1,17 @@
+---
+import FormUsaha from '../../../components/FormUsaha.astro';
+import Isian from '../../../components/Isian.astro';
+import Admin from '../../../layouts/Admin.astro';
+---
+
+<Admin judul="Tambah UMKM" kembali="/admin/umkm" tanpaNav>
+  <FormUsaha
+    api="/api/admin/usaha"
+    tombol="Simpan dan tayangkan"
+    draf="etalase:tambah-umkm"
+    lalu="/admin/umkm/{id}"
+    setuju="Pemilik sudah diberi tahu data yang tampil dan menyetujui penayangannya."
+  >
+    <Isian nama="catatanAdmin" label="Catatan pengurus (opsional)" baris={2} maxlength={500} ket="Tidak tampil di website." />
+  </FormUsaha>
+</Admin>

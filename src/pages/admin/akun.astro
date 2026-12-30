@@ -1,0 +1,24 @@
+---
+import { Globe, LogOut, Users } from '@lucide/astro';
+import DaftarMenu from '../../components/DaftarMenu.astro';
+import Admin from '../../layouts/Admin.astro';
+
+const { nama, email } = Astro.locals.admin!;
+const menu = [
+  { ke: '/admin/kelola', nama: 'Kelola admin', ket: 'Tambah atau keluarkan pengurus', ikon: Users },
+  { ke: '/', nama: 'Buka website', ikon: Globe },
+];
+---
+
+<Admin judul={nama} ket={email} aktif="/admin/akun">
+  <DaftarMenu menu={menu}>
+    <li>
+      <form method="post" action="/api/keluar">
+        <button type="submit">
+          <LogOut size={22} aria-hidden="true" />
+          <span><strong>Keluar</strong></span>
+        </button>
+      </form>
+    </li>
+  </DaftarMenu>
+</Admin>

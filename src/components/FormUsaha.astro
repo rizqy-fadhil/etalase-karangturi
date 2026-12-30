@@ -1,0 +1,474 @@
+---
+import { Camera, Plus, X } from '@lucide/astro';
+import { BATAS, HARI, KATEGORI, METODE_BAYAR, URUTAN_HARI } from '../lib/konstanta';
+import type { IsiUsaha } from '../lib/usaha/tipe';
+import { rupiah, tulisWhatsapp } from '../lib/format';
+import { sama } from '../lib/usaha/beda';
+import Isian from './Isian.astro';
+
+/** Satu formulir untuk pendaftaran, ubah data mitra, dan panel admin. */
+interface Props {
+  api: string;
+  metode?: 'POST' | 'PUT';
+  isi?: IsiUsaha;
+  /** Versi data yang sedang diubah, supaya perubahan orang lain tidak tertimpa. */
+  versi?: number;
+  tombol: string;
+  /** Membagi formulir menjadi tiga langkah. */
+  berlangkah?: boolean;
+  /** Nama simpanan di HP, supaya isian tidak hilang. */
+  draf?: string;
+  /** Halaman setelah berhasil. `{id}` diganti ID dari server. Tanpa ini, bagian `selesai` tampil. */
+  lalu?: string;
+  setuju?: string;
+}
+
+const { api, metode = 'POST', isi, versi, tombol, berlangkah, draf, lalu, setuju } = Astro.props;
+const jam = isi?.jamBuka;
+const terisi = jam?.find(Boolean);
+const seragam = jam?.every((rentang) => !rentang || sama(rentang, terisi));
+const caraJam = !terisi ? 'kosong' : seragam ? 'sama' : 'beda';
+const awal = {
+  foto: isi?.foto ?? [],
+  produk: isi?.produk.map((p) => ({ ...p, harga: p.harga === null ? '' : rupiah(p.harga) })) ?? [],
+};
+---
+
+<form
+  class="form-usaha"
+  data-form-usaha
+  data-api={api}
+  data-metode={metode}
+  data-versi={versi}
+  data-draf={draf}
+  data-lalu={lalu}
+  data-berlangkah={berlangkah}
+  novalidate
+>
+  <script is:inline type="application/json" data-awal set:html={JSON.stringify(awal).replaceAll('<', '\\u003c')} />
+  <noscript><p class="galat">Aktifkan JavaScript di browser untuk mengisi formulir ini.</p></noscript>
+  <p class="dipulihkan kecil" data-dipulihkan hidden>
+    Isian Anda sebelumnya masih ada.
+    <button type="button" data-kosongkan>Mulai dari awal</button>
+  </p>
+
+  <section data-langkah="1">
+    <slot name="info" />
+    <Isian nama="nama" label="Nama usaha" value={isi?.nama} maxlength={BATAS.nama} />
+    <Isian
+      nama="namaPemilik"
+      label="Nama pemilik"
+      value={isi?.namaPemilik}
+      maxlength={BATAS.nama}
+      ket="Hanya untuk pengurus, tidak tampil di website."
+    />
+    <fieldset class="isian" aria-describedby="isian-kategori-galat">
+      <legend>Kategori</legend>
+      <div class="deretan">
+        {
+          KATEGORI.map((nama) => (
+            <label class="pil">
+              <input type="radio" name="kategori" value={nama} checked={isi?.kategori === nama} />
+              {nama}
+            </label>
+          ))
+        }
+      </div>
+      <p class="galat" id="isian-kategori-galat" data-galat="kategori" hidden></p>
+    </fieldset>
+    <Isian
+      nama="whatsapp"
+      label="Nomor WhatsApp"
+      type="tel"
+      inputmode="tel"
+      value={isi && tulisWhatsapp(isi.whatsapp)}
+      placeholder="0812 3456 7890"
+      ket="Pembeli menghubungi nomor ini."
+    />
+    <Isian
+      nama="alamat"
+      label="Alamat"
+      value={isi?.alamat}
+      maxlength={BATAS.alamat}
+      placeholder="RT 01/RW 01, Karangturi"
+      ket="Boleh RT/RW saja kalau tidak ingin alamat lengkap tampil."
+    />
+    <Isian
+      nama="deskripsi"
+      label="Deskripsi singkat (opsional)"
+      value={isi?.deskripsi ?? ''}
+      maxlength={BATAS.deskripsi}
+      baris={3}
+    />
+
+    <fieldset class="isian">
+      <legend>Jam buka (opsional)</legend>
+      <div class="deretan">
+        {
+          (
+            [
+              ['kosong', 'Tidak diisi'],
+              ['sama', 'Jam sama'],
+              ['beda', 'Beda per hari'],
+            ] as const
+          ).map(([nilai, teks]) => (
+            <label class="pil">
+              <input type="radio" name="caraJam" value={nilai} checked={caraJam === nilai} />
+              {teks}
+            </label>
+          ))
+        }
+      </div>
+      <div class="jam" data-jam="sama" hidden={caraJam !== 'sama'}>
+        <div class="deretan">
+          {
+            URUTAN_HARI.map((hari) => (
+              <label class="pil">
+                <input type="checkbox" name="hari" value={hari} checked={!terisi || Boolean(jam?.[hari])} />
+                {HARI[hari]}
+              </label>
+            ))
+          }
+        </div>
+        <div class="rentang">
+          <label>Buka <input type="time" name="buka" value={terisi?.[0] ?? '08:00'} /></label>
+          <label>Tutup <input type="time" name="tutup" value={terisi?.[1] ?? '17:00'} /></label>
+        </div>
+      </div>
+      <div class="jam" data-jam="beda" hidden={caraJam !== 'beda'}>
+        {
+          URUTAN_HARI.map((hari) => (
+            <div class="hari">
+              <label class="centang">
+                <input type="checkbox" name={`buka-${hari}-ya`} checked={Boolean(jam?.[hari])} />
+                {HARI[hari]}
+              </label>
+              <input type="time" name={`buka-${hari}`} value={jam?.[hari]?.[0] ?? '08:00'} aria-label={`${HARI[hari]} buka`} />
+              <input type="time" name={`tutup-${hari}`} value={jam?.[hari]?.[1] ?? '17:00'} aria-label={`${HARI[hari]} tutup`} />
+            </div>
+          ))
+        }
+      </div>
+      <p class="kecil" data-ket-jam hidden={caraJam === 'kosong'}>
+        Buka 24 jam? Isi jam buka dan tutup dengan 00.00.
+      </p>
+      <p class="galat" data-galat="jamBuka" id="isian-jam-galat" hidden></p>
+    </fieldset>
+
+    <fieldset class="isian">
+      <legend>Metode bayar (opsional)</legend>
+      <div class="deretan">
+        {
+          METODE_BAYAR.map((nama) => (
+            <label class="pil">
+              <input type="checkbox" name="metodeBayar" value={nama} checked={isi?.metodeBayar.includes(nama)} />
+              {nama}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <Isian
+      nama="titikMaps"
+      label="Titik Google Maps (opsional)"
+      type="url"
+      inputmode="url"
+      value={isi?.titikMaps}
+      ket="Buka lokasi di Google Maps, tekan Bagikan, lalu tempel tautannya di sini."
+    />
+    <Isian nama="instagram" label="Instagram (opsional)" value={isi?.instagram} placeholder="nama.akun" autocapitalize="none" />
+    <Isian nama="tiktok" label="TikTok (opsional)" value={isi?.tiktok} placeholder="nama.akun" autocapitalize="none" />
+  </section>
+
+  <section data-langkah="2" hidden={berlangkah}>
+    <h2 class="judul-bagian">Produk dan harga</h2>
+    <ol data-daftar-produk></ol>
+    <p class="galat" id="isian-produk-galat" data-galat="produk" tabindex="-1" hidden></p>
+    <button class="tombol lembut" type="button" data-tambah-produk>
+      <Plus size={20} aria-hidden="true" /> Tambah produk
+    </button>
+    <template data-contoh-produk>
+      <li class="kartu produk">
+        <div class="atas">
+          <h3 data-nomor></h3>
+          <button class="buang" type="button" data-buang-produk><X size={20} aria-hidden="true" /></button>
+        </div>
+        <div class="isian">
+          <label>Nama produk</label>
+          <input data-isi="nama" maxlength={BATAS.namaProduk} autocomplete="off" />
+          <p class="galat" hidden></p>
+        </div>
+        <div class="dua">
+          <div class="isian">
+            <label>Harga</label>
+            <input data-isi="harga" inputmode="numeric" placeholder="Rp15.000" autocomplete="off" />
+            <p class="galat" hidden></p>
+          </div>
+          <div class="isian">
+            <label>Satuan (opsional)</label>
+            <input data-isi="satuan" maxlength={BATAS.satuan} placeholder="bungkus" autocomplete="off" />
+            <p class="galat" hidden></p>
+          </div>
+        </div>
+        <div class="foto-produk">
+          <label class="pilih">
+            <span class="gambar"><Camera size={22} aria-hidden="true" /><img alt="" hidden /></span>
+            <span><strong data-teks-foto>Tambah foto produk</strong><small class="kecil">Opsional, 1 foto per produk</small></span>
+            <input type="file" accept="image/*" data-foto-produk />
+          </label>
+          <button class="buang" type="button" data-buang-foto hidden><X size={20} aria-hidden="true" /></button>
+        </div>
+        <p class="galat" data-galat-foto role="alert" hidden></p>
+      </li>
+    </template>
+  </section>
+
+  <section data-langkah="3" hidden={berlangkah}>
+    <h2 class="judul-bagian">Foto usaha</h2>
+    <ul class="foto-usaha" data-daftar-foto></ul>
+    <template data-contoh-foto>
+      <li>
+        <img alt="Foto usaha" />
+        <button class="buang" type="button" aria-label="Hapus foto ini"><X size={20} aria-hidden="true" /></button>
+      </li>
+    </template>
+    <label class="kartu pilih" data-tambah-foto>
+      <Camera size={24} aria-hidden="true" />
+      <span>
+        <strong data-teks-foto>Tambah foto usaha</strong>
+        <small class="kecil">Paling banyak {BATAS.fotoUsaha} foto. Foto pertama menjadi foto utama.</small>
+      </span>
+      <input type="file" accept="image/*" multiple data-foto-usaha aria-describedby="isian-foto-galat" />
+    </label>
+    <p class="galat" id="isian-foto-galat" data-galat="foto" role="alert" hidden></p>
+    <slot />
+    {
+      setuju && (
+        <div>
+          <label class="centang">
+            <input type="checkbox" name="setuju" aria-describedby="isian-setuju-galat" />
+            <span>{setuju}</span>
+          </label>
+          <p class="galat" id="isian-setuju-galat" data-galat="setuju" hidden />
+        </div>
+      )
+    }
+  </section>
+
+  <div class="kirim">
+    <p class="galat" role="alert" data-galat-umum hidden></p>
+    <button class="tombol lebar" type="submit" data-teks-kirim={tombol}>{berlangkah ? 'Lanjut' : tombol}</button>
+  </div>
+</form>
+
+<script>
+  import { pasangFormUsaha } from '../lib/klien/form-usaha';
+  document.querySelectorAll<HTMLFormElement>('[data-form-usaha]').forEach(pasangFormUsaha);
+</script>
+
+<style>
+  .form-usaha,
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .form-usaha {
+    padding-bottom: 88px;
+  }
+
+  h3 {
+    font-size: 0.9375rem;
+  }
+
+  .judul-bagian {
+    margin-top: 4px;
+  }
+
+  .jam {
+    display: grid;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .rentang,
+  .dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .rentang label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .hari {
+    display: grid;
+    grid-template-columns: minmax(92px, 1fr) 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hari:not(:has(input:checked)) input[type='time'] {
+    opacity: 0.4;
+  }
+
+  .hari .centang {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .isian .hari input[type='time'],
+  .isian .rentang input[type='time'] {
+    padding: 8px;
+  }
+
+  .dipulihkan {
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--primer-100);
+  }
+
+  .dipulihkan button {
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--primer-700);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -8px -8px -8px 0;
+  }
+
+  .buang {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--teks-redup);
+  }
+
+  .foto-produk {
+    display: flex;
+    align-items: center;
+  }
+
+  .pilih {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .pilih strong {
+    display: block;
+    color: var(--primer-700);
+    font-weight: 600;
+  }
+
+  .pilih input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .pilih:has(input:focus-visible) {
+    border-radius: 12px;
+    outline: 3px solid var(--primer-600);
+    outline-offset: 2px;
+  }
+
+  .pilih > :global(svg) {
+    flex: none;
+    color: var(--primer-600);
+  }
+
+  .gambar {
+    display: grid;
+    flex: none;
+    overflow: hidden;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: var(--primer-100);
+    color: var(--primer-600);
+  }
+
+  .gambar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gambar:has(img:not([hidden])) > :global(svg) {
+    display: none;
+  }
+
+  .foto-usaha {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .foto-usaha:empty {
+    display: none;
+  }
+
+  .foto-usaha li {
+    position: relative;
+  }
+
+  .foto-usaha img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+
+  .foto-usaha .buang {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    border-radius: 999px;
+    background: var(--netral-0);
+    color: var(--teks-utama);
+  }
+
+  .kirim {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 11;
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--netral-0);
+    box-shadow: 0 -2px 12px rgb(23 36 43 / 8%);
+  }
+
+  .kirim > * {
+    max-width: 608px;
+  }
+</style>

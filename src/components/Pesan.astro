@@ -1,0 +1,28 @@
+---
+interface Props {
+  jenis?: 'galat' | 'berhasil';
+}
+
+const { jenis = 'berhasil' } = Astro.props;
+---
+
+<p class:list={['pesan', jenis]} role={jenis === 'galat' ? 'alert' : 'status'}><slot /></p>
+
+<style>
+  .pesan {
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .berhasil {
+    background: var(--daun-100);
+    color: var(--daun-800);
+  }
+
+  .pesan.galat {
+    background: var(--bahaya-100);
+    color: var(--bahaya-600);
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import type { Beda } from '../lib/usaha/beda';
+import { alamatFoto } from '../lib/foto';
+
+interface Props {
+  beda: Beda[];
+  tanpaFoto?: boolean;
+}
+
+const { beda, tanpaFoto } = Astro.props;
+---
+
+<ul>
+  {
+    beda.map(({ judul, sebelum, sesudah, foto }) => (
+      <li class="kartu">
+        <h3>{judul}</h3>
+        <div class="banding">
+          {(['sebelum', 'sesudah'] as const).map((sisi) => (
+            <>
+              {sisi === 'sesudah' && <ArrowRight size={20} aria-hidden="true" />}
+              <div class={sisi}>
+                <p class="kecil">{sisi === 'sebelum' ? 'Sebelum' : 'Sesudah'}</p>
+                {foto && !tanpaFoto && foto[sisi].length ? (
+                  <div class="deretan">
+                    {foto[sisi].map((id) => (
+                      <a href={alamatFoto(id, 'besar')} target="_blank" rel="noopener">
+                        <img src={alamatFoto(id)} alt={`${judul}, ${sisi}`} width="64" height="64" />
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <p class="nilai">{(sisi === 'sebelum' ? sebelum : sesudah) ?? 'Tidak ada'}</p>
+                )}
+              </div>
+            </>
+          ))}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .banding {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sebelum,
+  .sesudah {
+    align-self: stretch;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--netral-50);
+  }
+
+  .sesudah {
+    background: var(--daun-100);
+  }
+
+  .nilai {
+    font-weight: 600;
+    white-space: pre-line;
+  }
+
+  .sesudah .nilai,
+  .sesudah .kecil {
+    color: var(--daun-800);
+  }
+
+  img {
+    object-fit: cover;
+    border-radius: 8px;
+  }
+</style>
