@@ -1,0 +1,65 @@
+# Kontrak halaman dan API
+
+Status: rancangan awal. Alamat dapat berubah sampai issue terkait selesai, kecuali alamat profil usaha yang harus tetap setelah QR dicetak.
+
+## Halaman
+
+| Alamat | Halaman | Akses |
+| --- | --- | --- |
+| `/` | Beranda | Umum |
+| `/jelajahi?q=&kategori=` | Jelajahi dan pencarian | Umum |
+| `/usaha/{slug}` | Profil usaha | Umum |
+| `/usaha/{slug}/menu` | Semua menu | Umum |
+| `/tersimpan` | Tersimpan | Umum, data di HP |
+| `/akun` dan `/masuk` | Akun dan masuk | Umum |
+| `/tentang` | Tentang | Umum |
+| `/daftar` | Pendaftaran 3 langkah | Umum |
+| `/ubah/{token}` | Ubah data usaha | Pemegang tautan khusus |
+| `/admin/pengajuan` | Antrean dan pemeriksaan | Admin |
+| `/admin/umkm` | Daftar, tambah, dan ubah usaha | Admin |
+| `/admin/riwayat` | Riwayat | Admin |
+| `/admin/kelola` | Kelola admin | Admin |
+
+## Endpoint
+
+| Metode dan alamat | Fungsi | Akses |
+| --- | --- | --- |
+| `GET /foto/{id}` | Menyajikan foto dengan cache | Umum, hanya usaha tayang |
+| `POST /api/pengajuan` | Mengirim pendaftaran | Umum, dibatasi |
+| `GET /api/ubah/{token}` | Mengambil data usaha sendiri | Tautan khusus |
+| `POST /api/ubah/{token}` | Mengirim perubahan | Tautan khusus |
+| `GET /api/masuk/google` dan `GET /api/masuk/google/kembali` | Login Google | Umum |
+| `POST /api/keluar` | Mengakhiri sesi | Sesi aktif |
+| `POST /api/admin/pengajuan/{id}/keputusan` | Setujui, minta perbaikan, atau tolak | Admin |
+| `POST /api/admin/usaha` dan `PUT /api/admin/usaha/{id}` | Tambah dan ubah usaha | Admin |
+| `POST /api/admin/usaha/{id}/status` | Tayangkan atau sembunyikan | Admin |
+| `POST /api/admin/usaha/{id}/tautan` | Buat ulang atau cabut tautan khusus | Admin |
+| `POST /api/admin/admin` dan `POST /api/admin/admin/{id}/keluarkan` | Kelola admin | Admin |
+| `POST /api/admin/impor?pratinjau=1` | Memeriksa atau menjalankan impor | Admin |
+| `GET /api/admin/ekspor` | Mengunduh spreadsheet | Admin |
+| `GET /api/admin/usaha/{id}/qr` | Mengunduh QR usaha | Admin |
+
+## Bentuk galat
+
+```json
+{
+  "galat": {
+    "kode": "ISIAN_TIDAK_SAH",
+    "pesan": "Periksa lagi isian yang ditandai.",
+    "kolom": { "whatsapp": "Nomor WhatsApp belum lengkap." }
+  }
+}
+```
+
+| Kode | Status HTTP | Arti |
+| --- | ---: | --- |
+| `ISIAN_TIDAK_SAH` | 400 | Ada kolom yang salah |
+| `BELUM_MASUK` | 401 | Sesi tidak ada atau berakhir |
+| `TIDAK_BERHAK` | 403 | Akun tidak punya izin |
+| `TIDAK_DITEMUKAN` | 404 | Data atau tautan tidak berlaku |
+| `SUDAH_DIPUTUSKAN` | 409 | Pengajuan sudah diputuskan admin lain |
+| `TERLALU_SERING` | 429 | Kiriman dibatasi sementara |
+
+Galat server tidak menampilkan detail teknis ke pengguna.
+
+[Indeks reference](README.md) · [Beranda dokumentasi](../README.md)

@@ -1,0 +1,86 @@
+# Arsitektur
+
+Status: rancangan. Pilihan teknologi adalah usulan A-01 yang masih menunggu persetujuan, lihat [keputusan](../planning/DECISIONS.md).
+
+## Gambaran sistem
+
+```mermaid
+flowchart TB
+  P["HP pengunjung"] --> W
+  M["HP mitra UMKM"] --> W
+  A["HP admin"] --> W
+  subgraph C["Cloudflare (usulan)"]
+    W["Aplikasi Astro di Workers"]
+    K["Cache halaman dan foto"]
+    D[("Database D1")]
+    W <--> K
+    W <--> D
+  end
+  A -. "masuk" .-> G["Google"]
+  P -. "pesan" .-> WA["WhatsApp"]
+  P -. "arah" .-> GM["Google Maps"]
+```
+
+Pesan dan pembayaran terjadi langsung antara pembeli dan penjual. Website hanya menyediakan tautannya.
+
+## Bagian aplikasi
+
+| Bagian | Tugas | Aturan |
+| --- | --- | --- |
+| Halaman publik | Beranda, Jelajahi, Profil, Tersimpan, Tentang | Dirender di server, JavaScript seperlunya, hanya membaca usaha tayang |
+| Formulir mitra | Pendaftaran dan perubahan lewat tautan khusus | Hanya membuat pengajuan, tidak pernah mengubah data tayang |
+| Panel admin | Pengajuan, UMKM, Riwayat, Akun | Setiap permintaan memeriksa sesi di server |
+| Lapisan data | Satu-satunya bagian yang membaca dan menulis database | Memisahkan fungsi data publik dan data admin |
+| Foto | Mengecilkan di HP, memeriksa di server, menyajikan dengan cache | Alamat foto berubah bila isinya berubah |
+
+## Alur pengajuan
+
+```mermaid
+sequenceDiagram
+  participant M as Mitra
+  participant W as Website
+  participant D as Database
+  participant A as Admin
+  M->>W: Kirim pendaftaran
+  W->>D: Simpan pengajuan berstatus menunggu
+  W-->>M: Layar Pendaftaran terkirim
+  A->>W: Periksa dan setujui
+  W->>D: Simpan usaha, produk, foto, dan riwayat dalam satu transaksi
+  W-->>A: Pesan WhatsApp siap kirim berisi tautan khusus
+  A->>M: Kirim lewat WhatsApp
+```
+
+## Batas yang memengaruhi rancangan
+
+- **CPU 10 ms per permintaan** pada paket gratis Workers. Pengecilan foto dilakukan di HP, dan pencarian dijaga sederhana.
+- **500 MB per database D1.** Untuk 75 usaha dengan 3 foto usaha dan 10 foto produk, kebutuhan foto sekitar 145 MB.
+- **100.000 permintaan per hari.** Halaman dan foto publik memakai cache agar jauh dari batas.
+
+Angka pertama harus dibuktikan di ENV-01 sebelum fitur lain bergantung padanya.
+
+## Lingkungan
+
+| Lingkungan | Database | Kegunaan |
+| --- | --- | --- |
+| Lokal | Database lokal dengan data contoh | Pengembangan |
+| Uji | Database uji | Pratinjau dan pengujian |
+| Produksi | Database produksi | Data asli, hanya admin yang mengubah |
+
+Data produksi tidak disalin ke lingkungan lain.
+
+## Rencana struktur kode
+
+```text
+src/
+├── components/     # Komponen tampilan
+├── layouts/        # Kerangka halaman pengunjung, mitra, dan admin
+├── lib/            # Data, login, foto, validasi, dan aturan jam buka
+├── pages/          # Halaman dan endpoint
+└── styles/         # Token desain
+database/
+├── migrations/     # Perubahan skema berurutan
+└── seed/           # Data contoh fiktif
+tests/              # Unit, integrasi, dan browser
+```
+
+[Indeks reference](README.md) · [Beranda dokumentasi](../README.md)
