@@ -125,7 +125,7 @@ function periksaAkun(kunci: 'instagram' | 'tiktok', nilai: string, galat: Galat)
     .replace(new RegExp(`^(https?://)?(www\\.)?${kunci}\\.com/`, 'i'), '')
     .replace(/[/?].*$/, '')
     .replace(/^@/, '');
-  if (/^[a-z0-9._]{1,30}$/i.test(akun)) return akun.toLowerCase();
+  if (/^(?=.*[a-z0-9_])[a-z0-9._]{1,30}$/i.test(akun)) return akun.toLowerCase();
   galat[kunci] = 'Isi nama akun saja, misalnya krawu.pojok.';
   return null;
 }

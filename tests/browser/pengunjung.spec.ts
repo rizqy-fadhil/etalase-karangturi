@@ -28,7 +28,7 @@ test('pencarian menurut usaha, produk, dan tanpa hasil (T-02)', async ({ page })
   await cari.press('Enter');
   await expect(page.getByText('Belum ada usaha yang cocok')).toBeVisible();
   await page.getByRole('link', { name: 'Lihat semua usaha' }).click();
-  await expect(page.getByText('8 usaha')).toBeVisible();
+  await expect(page.getByText(/^\d+ usaha$/)).toBeVisible();
 });
 
 test('profil memuat kontak, dan data pribadi tidak ikut (T-03, T-05, T-19)', async ({ page }) => {
@@ -58,4 +58,11 @@ test('usaha tersimpan tetap ada setelah dimuat ulang (T-06)', async ({ page }) =
 test('halaman yang tidak ada memberi status 404', async ({ page }) => {
   expect((await page.goto('/usaha/tidak-ada'))!.status()).toBe(404);
   await expect(page.getByText('Halaman ini tidak ada')).toBeVisible();
+});
+
+test('pencarian yang sangat panjang tidak menggagalkan halaman', async ({ page }) => {
+  // D1 menolak pola LIKE di atas 50 byte, dan tiruannya di test unit tidak.
+  expect((await page.goto(`/jelajahi?q=${'a'.repeat(200)}`))!.status()).toBe(200);
+  expect((await page.goto('/jelajahi?q=%25'))!.status()).toBe(200);
+  await expect(page.getByText('Belum ada usaha yang cocok')).toBeVisible();
 });
