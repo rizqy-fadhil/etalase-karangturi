@@ -1,6 +1,6 @@
 # Privasi dan keamanan
 
-Status: aturan yang harus dipenuhi. Pemeriksaannya dilakukan di SEC-01.
+Status: diperiksa di lingkungan lokal pada 30 Desember 2026, lihat [hasil pemeriksaan](#hasil-pemeriksaan-sec-01). Perlu diulang di lingkungan sebenarnya sebelum peluncuran.
 
 ## Data pribadi
 
@@ -9,6 +9,7 @@ Status: aturan yang harus dipenuhi. Pemeriksaannya dilakukan di SEC-01.
 - Nama pemilik, catatan admin, dan waktu persetujuan hanya dapat dilihat admin.
 - Alamat boleh ditulis sampai RT/RW saja.
 - Pemilik dapat meminta usahanya disembunyikan atau datanya dihapus. Panel admin hanya menyembunyikan. Penghapusan permanen dilakukan pengelola teknis dan dicatat.
+- Akun Google bersifat opsional. Yang disimpan hanya ID Google, nama, email, dan daftar tersimpan. Pengguna dapat menghapusnya sendiri di menu Akun. Riwayat admin tetap mencatat email yang pernah dihubungkan ke usaha.
 
 ## Aturan repository
 
@@ -37,6 +38,18 @@ Aturan yang sama berlaku untuk issue, pull request, dan screenshot. Bila terlanj
 | Formulir publik | Kolom jebakan, serta paling banyak 20 kiriman dan 300 foto per jam dari satu jaringan. Alamat jaringan hanya disimpan sebagai hash yang berganti setiap jam. Admin tidak dibatasi |
 | Foto | Foto usaha yang disembunyikan tidak dapat dibuka. Foto yang belum disetujui hanya dapat dibuka lewat ID acaknya |
 | Ekspor | Hanya admin; sel yang diawali tanda rumus diamankan |
+
+## Hasil pemeriksaan SEC-01
+
+| Yang diperiksa | Hasil |
+| --- | --- |
+| Semua halaman dan endpoint admin, tanpa sesi dan dengan sesi pengunjung | Ditolak. Daftarnya diambil dari isi folder, jadi endpoint baru ikut diperiksa |
+| Nama pemilik di halaman publik | Tidak ditemukan |
+| Kode HTML dan JavaScript di semua isian teks | Tampil sebagai teks, tidak pernah berjalan |
+| Tautan `javascript:`, nomor, akun, dan ID foto yang salah | Ditolak server |
+| Content Security Policy pada build produksi | Tidak ada pelanggaran di 22 halaman. Satu font yang tadinya terblokir sudah diperbaiki |
+| Riwayat Git | Pencarian pola secret, nomor HP, dan email hanya menemukan data contoh |
+| Log | Kode aplikasi tidak menulis isian atau token ke log. Log per permintaan di Cloudflare dimatikan karena alamat `/ubah` memuat token. **Perlu dicek lagi** di dasbor setelah website tayang |
 
 ## Melaporkan masalah
 

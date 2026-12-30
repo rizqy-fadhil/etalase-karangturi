@@ -12,6 +12,8 @@ erDiagram
   ADMIN ||--o{ PENGAJUAN : memutuskan
   ADMIN ||--o{ RIWAYAT : melakukan
   USAHA ||--o{ RIWAYAT : dicatat
+  PENGGUNA ||--o{ TERSIMPAN : menyimpan
+  USAHA ||--o{ USAHA_AKUN : dihubungkan
 ```
 
 ## Kolom usaha
@@ -48,6 +50,8 @@ erDiagram
 | admin | email, nama, aktif | Minimal dua admin aktif |
 | pengguna | ID Google, email, nama | Semua akun yang pernah masuk, admin maupun bukan |
 | sesi | pengguna, hash token, berakhir_pada | Dihapus saat keluar. Izin admin diperiksa ulang di setiap permintaan |
+| tersimpan | pengguna, usaha | Paling banyak 200 per akun. Tanpa akun, daftar hanya ada di HP |
+| usaha_akun | usaha, email | Dihubungkan admin, supaya pemilik dapat mengajukan perubahan lewat akunnya |
 | riwayat | pelaku, tindakan, usaha, sebelum, sesudah, waktu | Hanya ditambah, tidak diubah |
 | batas_kiriman | hash alamat jaringan, jumlah, berakhir_pada | Hash berganti setiap jendela waktu |
 | penjaga | syarat | Selalu kosong. Membatalkan transaksi bila data sudah berubah |
