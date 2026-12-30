@@ -1,0 +1,81 @@
+---
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import Publik from '../layouts/Publik.astro';
+---
+
+<Publik
+  judul="Kebijakan privasi"
+  deskripsi="Data yang disimpan Etalase Karangturi, siapa yang bisa melihatnya, dan cara menghapusnya."
+  kanonik="/privasi"
+  aktif="/akun"
+>
+  <KepalaHalaman judul="Kebijakan privasi" kembali="/tentang" />
+  <div class="isi isi-sempit">
+    <p>
+      Etalase Karangturi adalah katalog usaha warga Kelurahan Karangturi, Gresik. Website ini dapat
+      dipakai tanpa akun, tidak memasang iklan, dan tidak menjual data Anda.
+    </p>
+    <section class="kartu">
+      <h2>Kalau Anda hanya melihat-lihat</h2>
+      <p>
+        Usaha yang Anda simpan tercatat di HP Anda sendiri. Kami tidak memasang pelacak pengunjung.
+        Saat Anda membuka WhatsApp, Google Maps, atau media sosial penjual, aturan layanan itu yang
+        berlaku.
+      </p>
+    </section>
+    <section class="kartu">
+      <h2>Kalau Anda mendaftarkan usaha</h2>
+      <p>
+        Nama usaha, foto, produk, harga, jam buka, alamat, nomor WhatsApp, dan media sosial tampil
+        untuk umum setelah Anda setuju dan pengurus memeriksanya. Nama pemilik dan catatan
+        pemeriksaan hanya dapat dilihat pengurus.
+      </p>
+      <p>Lokasi yang tersimpan di dalam berkas foto dihapus sebelum foto dikirim.</p>
+      <p>
+        Untuk mencegah kiriman robot, alamat jaringan Anda dicatat sebentar dalam bentuk kode yang
+        disamarkan.
+      </p>
+    </section>
+    <section class="kartu">
+      <h2>Kalau Anda masuk dengan Google</h2>
+      <p>
+        Kami menerima nama, email, dan nomor pengenal akun Google Anda. Data itu hanya dipakai untuk
+        mengenali Anda, membawa daftar tersimpan ke HP lain, dan membuka akses pengurus atau pemilik
+        usaha. Kami tidak bisa melihat kata sandi, Gmail, kontak, atau berkas Anda.
+      </p>
+      <p>Data dari Google tidak dibagikan ke pihak lain dan tidak dipakai untuk iklan.</p>
+    </section>
+    <section class="kartu">
+      <h2>Di mana data disimpan</h2>
+      <p>Data disimpan di layanan Cloudflare. Pengurus dapat mengunduh cadangannya.</p>
+    </section>
+    <section class="kartu">
+      <h2>Menghapus data</h2>
+      <p>
+        Akun Google dapat Anda hapus sendiri lewat menu <a href="/akun">Akun</a>, lalu Hapus akun.
+        Daftar tersimpan di akun ikut terhapus. Catatan perubahan milik pengurus tetap menyimpan
+        email yang pernah dihubungkan ke sebuah usaha.
+      </p>
+      <p>
+        Pemilik usaha dapat meminta pengurus menyembunyikan usahanya atau menghapus datanya.
+        Alamat email pengurus tampil di layar saat Anda masuk dengan Google.
+      </p>
+    </section>
+    <p class="kecil">Berlaku sejak 30 Desember 2026.</p>
+  </div>
+</Publik>
+
+<style>
+  .kartu {
+    gap: 8px;
+  }
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .kartu p {
+    color: var(--teks-redup);
+  }
+</style>

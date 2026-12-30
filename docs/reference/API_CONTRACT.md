@@ -14,6 +14,7 @@ Alamat profil usaha tidak boleh berubah setelah QR dicetak.
 | `/akun` dan `/masuk` | Akun dan masuk | Umum |
 | `/akun/usaha/{id}` | Ubah data usaha sendiri | Akun yang dihubungkan admin |
 | `/tentang` | Tentang | Umum |
+| `/privasi` | Kebijakan privasi | Umum |
 | `/daftar` | Pendaftaran 3 langkah | Umum |
 | `/ubah/{token}` | Ubah data usaha | Pemegang tautan khusus |
 | `/admin/pengajuan` | Antrean dan pemeriksaan | Admin |

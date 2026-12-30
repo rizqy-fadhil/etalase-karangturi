@@ -35,7 +35,7 @@ Kerjakan untuk `uji` dulu. Ulangi untuk `production` setelah berhasil, dengan na
    npx cf d1 migrations apply <ID database> --dir database/migrations
    ```
 
-4. Di [Google Cloud Console](https://console.cloud.google.com/auth/clients) dengan akun proyek, buat OAuth client jenis **Web application**. Isi alamat kembali `https://<alamat website>/api/masuk/google/kembali`. Di layar persetujuan, pilih pengguna **External** lalu terbitkan aplikasinya, supaya pengurus tidak dibatasi daftar penguji.
+4. Di [Google Cloud Console](https://console.cloud.google.com/auth/clients) dengan akun proyek, buat OAuth client jenis **Web application**. Isi alamat kembali `https://<alamat website>/api/masuk/google/kembali`. Di layar persetujuan, pilih pengguna **External** lalu terbitkan aplikasinya, supaya pengurus tidak dibatasi daftar penguji. Sebelum menerbitkan, isi halaman utama, `https://<alamat website>/privasi`, dan domain `<subdomain akun>.workers.dev` di bagian Branding. Kosongkan logo, karena logo membuat Google meminta verifikasi.
 5. Salin `.dev.vars.example` menjadi `.dev.vars.uji`, isi dua nilainya, lalu tayangkan. Berkas itu tidak ikut di-commit:
 
    ```sh
