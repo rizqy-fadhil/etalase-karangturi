@@ -1,28 +1,76 @@
 import { describe, expect, it } from 'vitest';
-import { BATAS_FOTO_USAHA, periksaFoto } from '../src/lib/foto';
+import { ambilFoto, fotoDikenal, simpanFoto } from '../src/lib/data/foto';
+import { periksaFoto } from '../src/lib/foto';
+import { dbUji, idFoto, isiFoto, WAKTU } from './bantuan/db';
 
-const berkas = (tanda: number[], ukuran = 64) => {
+const jpeg = (penanda = 0xe0, ukuran = 64) => {
   const isi = new Uint8Array(ukuran);
-  isi.set(tanda);
+  isi.set([0xff, 0xd8, 0xff, penanda, 0, 16]);
+  isi.set([0xff, 0xda], 20);
   return isi;
 };
-const JPEG = [0xff, 0xd8, 0xff];
-const WEBP = [0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50];
+const webp = (potongan: string) => {
+  const isi = new Uint8Array(40);
+  isi.set(new TextEncoder().encode('RIFF'));
+  isi.set(new TextEncoder().encode('WEBP'), 8);
+  isi.set(new TextEncoder().encode(potongan), 12);
+  isi[16] = 4;
+  return isi;
+};
 
 describe('periksaFoto', () => {
   it('mengenali JPEG dan WebP dari isinya', () => {
-    expect(periksaFoto(berkas(JPEG))).toEqual({ sah: true, jenis: 'image/jpeg' });
-    expect(periksaFoto(berkas(WEBP))).toEqual({ sah: true, jenis: 'image/webp' });
+    expect(periksaFoto(jpeg(), 1000)).toEqual({ sah: true, jenis: 'image/jpeg' });
+    expect(periksaFoto(webp('VP8 '), 1000)).toEqual({ sah: true, jenis: 'image/webp' });
   });
-
   it('menerima tepat di batas dan menolak satu byte di atasnya', () => {
-    expect(periksaFoto(berkas(JPEG, BATAS_FOTO_USAHA)).sah).toBe(true);
-    expect(periksaFoto(berkas(JPEG, BATAS_FOTO_USAHA + 1)).sah).toBe(false);
+    expect(periksaFoto(jpeg(0xe0, 100), 100).sah).toBe(true);
+    expect(periksaFoto(jpeg(0xe0, 101), 100).sah).toBe(false);
+  });
+  it('menolak foto yang masih memuat metadata lokasi', () => {
+    expect(periksaFoto(jpeg(0xe1), 1000).sah).toBe(false);
+    expect(periksaFoto(webp('EXIF'), 1000).sah).toBe(false);
+  });
+  it('menolak HTML, SVG, dan berkas kosong', () => {
+    for (const isi of ['<script>', '<svg onload=alert(1)>', '']) {
+      expect(periksaFoto(new TextEncoder().encode(isi), 1000).sah).toBe(false);
+    }
+  });
+});
+
+describe('penyimpanan foto', () => {
+  it('hanya memberikan foto usaha tayang ke umum', async () => {
+    const db = dbUji();
+    const id = await isiFoto(db, idFoto(1));
+    expect(await ambilFoto(db, id, 'kecil', false)).toBeNull();
+    expect(await ambilFoto(db, id, 'kecil', true)).toMatchObject({ isi: 'BBBB', umum: 0 });
+
+    await db.prepare(`INSERT INTO usaha (id, slug, nama, kategori, alamat, whatsapp, nama_pemilik, persetujuan_pada, status, dibuat_pada, diubah_pada)
+      VALUES ('u', 'u', 'U', 'Jasa', 'RT 1', '628000000001', 'P', ?, 'tayang', ?, ?)`).bind(WAKTU, WAKTU, WAKTU).run();
+    await db.prepare("INSERT INTO usaha_foto VALUES ('u', ?, 0)").bind(id).run();
+    expect(await ambilFoto(db, id, 'besar', false)).toMatchObject({ isi: 'AAAA', umum: 1 });
+
+    await db.prepare("UPDATE usaha SET status = 'disembunyikan'").run();
+    expect(await ambilFoto(db, id, 'besar', false)).toBeNull();
   });
 
-  it('menolak HTML, RIFF yang bukan WebP, dan berkas kosong', () => {
-    expect(periksaFoto(new TextEncoder().encode('<script>')).sah).toBe(false);
-    expect(periksaFoto(berkas(WEBP.slice(0, 4))).sah).toBe(false);
-    expect(periksaFoto(new Uint8Array()).sah).toBe(false);
+  it('membersihkan foto lama yang tidak dipakai saja', async () => {
+    const db = dbUji();
+    const lama = await isiFoto(db, idFoto(1));
+    await db.prepare("UPDATE foto SET dibuat_pada = '2026-01-01T00:00:00.000Z'").run();
+    const baru = await isiFoto(db, idFoto(2));
+    const id = await simpanFoto(db, { jenis: 'image/jpeg', untuk: 'usaha', besar: 'AAAA', kecil: 'AAAA' });
+    const { results } = await db.prepare('SELECT id FROM foto').all<{ id: string }>();
+    expect(results.map((f) => f.id).sort()).toEqual([baru, id].sort());
+    expect(results.map((f) => f.id)).not.toContain(lama);
+  });
+
+  it('menolak ID foto yang tidak ada dan foto produk sebagai foto usaha', async () => {
+    const db = dbUji();
+    await isiFoto(db, idFoto(1));
+    await isiFoto(db, idFoto(2), 'produk');
+    expect(await fotoDikenal(db, [idFoto(1)], [idFoto(2)])).toBe(true);
+    expect(await fotoDikenal(db, [idFoto(2)], [])).toBe(false);
+    expect(await fotoDikenal(db, [idFoto(3)], [])).toBe(false);
   });
 });
