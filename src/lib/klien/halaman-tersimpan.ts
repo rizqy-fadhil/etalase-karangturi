@@ -1,8 +1,9 @@
-import { bacaTersimpan, pasangTombolSimpan } from './tersimpan';
+import { bacaTersimpan, pasangTombolSimpan, selaraskan } from './tersimpan';
 
 const bagian = (nama: string) => document.querySelector<HTMLElement>(`[data-${nama}]`)!;
 
 export async function muatTersimpan() {
+  await selaraskan();
   const slug = bacaTersimpan();
   const daftar = bagian('daftar');
   bagian('kosong').hidden = slug.length > 0;

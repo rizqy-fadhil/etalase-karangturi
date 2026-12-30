@@ -23,7 +23,7 @@ Proyek ini bagian dari KKN BBK 9 Universitas Airlangga, 9 sampai 29 Januari 2027
 
 ## Status
 
-Per 30 Desember 2026, desain di Figma dan dokumen perencanaan sudah tersedia. Kerangka aplikasi memakai Astro, Cloudflare Workers, dan D1. Halaman dan fitur belum dibuat.
+Per 30 Desember 2026, desain di Figma dan dokumen perencanaan sudah tersedia. Semua halaman pengunjung, mitra, dan admin sudah dibuat dan lulus pengujian lokal. Yang belum: penayangan di Cloudflare, login Google sungguhan, uji di HP, dan data usaha asli.
 
 ## Mulai dari mana
 

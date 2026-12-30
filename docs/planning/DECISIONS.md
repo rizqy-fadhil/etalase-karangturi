@@ -38,7 +38,9 @@ Fadhil memilih baris pertama pada 30 Desember 2026. Perbandingan disimpan sebaga
 | Next.js + Cloudflare Workers + D1 | Anggota yang sudah mengenal React lebih cepat menyesuaikan | JavaScript di HP lebih banyak dan batas CPU lebih mudah tercapai |
 | Next.js + Vercel + Supabase | Alat lengkap dan banyak contoh | Proyek gratis Supabase berhenti setelah satu minggu tanpa aktivitas |
 
-Bila percobaan di layanan sebenarnya gagal, pilihan lain dibuka kembali sebelum fitur dibuat.
+Bila percobaan di layanan sebenarnya gagal, pilihan lain dibuka kembali sebelum peluncuran.
+
+Usulan A-02 sampai A-07 sudah diterapkan di kode dan lulus pengujian lokal. Statusnya tetap usulan sampai disetujui Fadhil lewat review.
 
 ## Menunggu jawaban
 
@@ -54,7 +56,7 @@ Bila percobaan di layanan sebenarnya gagal, pilihan lain dibuka kembali sebelum 
 
 | Risiko | Dampak | Penanganan |
 | --- | --- | --- |
-| Batas layanan gratis tidak cukup | Halaman gagal dibuka | Uji di ENV-01 sebelum fitur dibuat; pakai cache; siapkan pilihan pengganti |
+| Batas layanan gratis tidak cukup | Halaman gagal dibuka | Uji di ENV-01 sebelum peluncuran; pakai cache; siapkan pilihan pengganti |
 | Sprint 1 hanya sepuluh hari | Prototipe tidak lengkap | Ikuti [urutan pemotongan](SPRINT_PLAN.md#urutan-bila-waktu-kurang) |
 | Pemilik usaha sulit mengisi formulir | Sedikit pendaftar | Tim membantu saat kunjungan; admin dapat memasukkan data langsung |
 | Data cepat usang | Pembeli kecewa | Tautan khusus, tanggal pembaruan, dan pengecekan berkala oleh pengurus |

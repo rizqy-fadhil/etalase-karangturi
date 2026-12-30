@@ -89,15 +89,14 @@ export interface BarisUsahaAdmin {
 }
 
 export async function daftarUsahaAdmin(db: Db, cari = '') {
-  const pola = `%${cari.trim().replace(/[\\%_]/g, '\\$&')}%`;
   const { results } = await db
     .prepare(
       `SELECT id, nama, kategori, alamat, status,
         (SELECT foto_id FROM usaha_foto WHERE usaha_id = usaha.id ORDER BY urutan LIMIT 1) AS foto
-      FROM usaha WHERE nama LIKE ?1 ESCAPE '\\' OR nama_pemilik LIKE ?1 ESCAPE '\\'
+      FROM usaha WHERE instr(lower(nama), ?1) OR instr(lower(nama_pemilik), ?1) OR ?1 = ''
       ORDER BY nama COLLATE NOCASE`,
     )
-    .bind(pola)
+    .bind(cari.trim().toLowerCase())
     .all<BarisUsahaAdmin>();
   return results;
 }
@@ -180,7 +179,7 @@ export function perintahUbah(db: Db, id: string, versi: number, isi: IsiUsaha) {
 export async function denganSlug<T>(db: Db, nama: string, simpan: (slug: string) => Promise<T>) {
   const dasar = buatSlug(nama);
   const { results } = await db
-    .prepare("SELECT slug FROM usaha WHERE slug = ?1 OR slug GLOB ?1 || '-[0-9]*'")
+    .prepare('SELECT slug FROM usaha WHERE substr(slug, 1, length(?1)) = ?1')
     .bind(dasar)
     .all<{ slug: string }>();
   const dipakai = new Set(results.map((baris) => baris.slug));

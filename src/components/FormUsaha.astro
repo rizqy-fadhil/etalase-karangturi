@@ -288,6 +288,7 @@ const awal = {
 
   .jam {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     margin-top: 6px;
   }
@@ -295,7 +296,7 @@ const awal = {
   .rentang,
   .dua {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(8em, 100%), 1fr));
     gap: 12px;
   }
 
@@ -306,7 +307,7 @@ const awal = {
 
   .hari {
     display: grid;
-    grid-template-columns: minmax(92px, 1fr) 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(7.5em, 100%), 1fr));
     align-items: center;
     gap: 8px;
   }
@@ -315,7 +316,9 @@ const awal = {
     opacity: 0.4;
   }
 
+  /* Baris sendiri, supaya jam dengan AM dan PM tetap terbaca utuh di HP. */
   .hari .centang {
+    grid-column: 1 / -1;
     align-items: center;
     gap: 8px;
   }

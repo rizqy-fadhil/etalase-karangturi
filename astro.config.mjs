@@ -18,6 +18,10 @@ export default defineConfig({
       ],
     },
   },
+  // CSP menolak font yang ditanam sebagai data URL, jadi font selalu menjadi berkas sendiri.
+  vite: {
+    build: { assetsInlineLimit: (berkas) => (berkas.endsWith('.woff2') ? false : undefined) },
+  },
   // Foto sudah dikecilkan di HP sebelum diunggah (DATA-02).
   adapter: cloudflare({ imageService: 'passthrough' }),
 });

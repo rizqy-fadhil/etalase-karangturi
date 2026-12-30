@@ -1,11 +1,14 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 
 /** Tiruan D1 di atas SQLite bawaan Node. Cukup untuk menguji kueri dan transaksi. */
 export function dbUji(): D1Database {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec('PRAGMA foreign_keys = ON');
-  sqlite.exec(readFileSync(new URL('../../database/migrations/0001_awal.sql', import.meta.url), 'utf8'));
+  const folder = new URL('../../database/migrations/', import.meta.url);
+  for (const nama of readdirSync(folder).filter((n) => n.endsWith('.sql')).sort()) {
+    sqlite.exec(readFileSync(new URL(nama, folder), 'utf8'));
+  }
 
   const siapkan = (sql: string, nilai: unknown[] = []) => {
     const jalankan = () => {

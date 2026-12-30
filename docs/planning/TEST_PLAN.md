@@ -1,6 +1,6 @@
 # Test plan
 
-Status: rencana. Belum ada test case yang dijalankan karena aplikasi belum dibuat.
+Status: sebagian besar test case sudah berjalan otomatis di lingkungan lokal. Hasil dan bagian yang belum diuji ada di [panduan pengujian](../guides/TESTING.md#hasil-pengujian-lokal).
 
 ## Lapisan pengujian
 

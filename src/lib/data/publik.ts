@@ -62,10 +62,11 @@ export async function daftarUsaha(db: Db, saring: { cari?: string; kategori?: Ka
   }
   // Setiap kata harus cocok dengan nama usaha, kategori, atau salah satu produknya.
   for (const kata of (saring.cari ?? '').split(/\s+/).filter(Boolean).slice(0, 5)) {
-    const pola = `%${kata.replace(/[\\%_]/g, '\\$&')}%`;
-    sql += ` AND (u.nama LIKE ? ESCAPE '\\' OR u.kategori LIKE ? ESCAPE '\\'
-      OR EXISTS (SELECT 1 FROM produk WHERE usaha_id = u.id AND nama LIKE ? ESCAPE '\\'))`;
-    nilai.push(pola, pola, pola);
+    // Bukan LIKE, karena D1 menolak pola LIKE yang lebih dari 50 byte.
+    const cari = kata.toLowerCase();
+    sql += ` AND (instr(lower(u.nama), ?) OR instr(lower(u.kategori), ?)
+      OR EXISTS (SELECT 1 FROM produk WHERE usaha_id = u.id AND instr(lower(nama), ?)))`;
+    nilai.push(cari, cari, cari);
   }
   const { results } = await db
     .prepare(`${sql} ORDER BY u.nama COLLATE NOCASE`)

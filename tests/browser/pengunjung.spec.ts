@@ -59,3 +59,10 @@ test('halaman yang tidak ada memberi status 404', async ({ page }) => {
   expect((await page.goto('/usaha/tidak-ada'))!.status()).toBe(404);
   await expect(page.getByText('Halaman ini tidak ada')).toBeVisible();
 });
+
+test('pencarian yang sangat panjang tidak menggagalkan halaman', async ({ page }) => {
+  // D1 menolak pola LIKE di atas 50 byte, dan tiruannya di test unit tidak.
+  expect((await page.goto(`/jelajahi?q=${'a'.repeat(200)}`))!.status()).toBe(200);
+  expect((await page.goto('/jelajahi?q=%25'))!.status()).toBe(200);
+  await expect(page.getByText('Belum ada usaha yang cocok')).toBeVisible();
+});

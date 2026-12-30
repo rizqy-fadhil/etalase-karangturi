@@ -24,6 +24,27 @@ Endpoint percobaannya sudah dihapus setelah diganti `POST /api/foto`. Dijalankan
 | Batas CPU 10 ms (T-20) | **Belum diuji**, perlu akun Cloudflare |
 | Login Google | **Belum diuji**, perlu akun Google Cloud |
 
+## Hasil pengujian lokal
+
+Dijalankan 30 Desember 2026 di Linux, Node.js 22.24, dan Chrome, dengan data contoh. Belum ada yang diuji di Cloudflare atau HP sungguhan.
+
+| Test case | Cara | Hasil |
+| --- | --- | --- |
+| T-01, T-02, T-03, T-06 | Browser otomatis | Lulus |
+| T-04 | Test unit | Lulus |
+| T-05 | Browser otomatis, hanya alamat tautannya | Lulus sebagian, belum dibuka dari HP |
+| T-08 sampai T-11 | Browser otomatis | Lulus |
+| T-12, T-13 | Browser otomatis dengan akun contoh | Lulus sebagian, belum dengan Google sungguhan |
+| T-14 sampai T-17 | Browser otomatis dan test unit | Lulus |
+| T-18 | Browser otomatis dan test unit, foto buatan 3000 x 2000 px | Lulus sebagian, belum dengan foto kamera HP |
+| T-19 | Browser otomatis | Lulus |
+| T-22 | Pemeriksaan HTML dan sitemap | Lulus sebagian, belum diperiksa alat Google |
+| T-23 | QR di PDF A6 dan A3 dibaca program | Lulus sebagian, belum dicetak dan dipindai HP |
+| T-24 | Dipulihkan ke database lokal kedua | Lulus, isi tabel sama |
+| T-25 | Skrip untuk kontras, label, fokus, dan teks 200% pada 18 halaman di 360 px | Lulus, belum dengan pembaca layar |
+| T-26, T-27 | Browser otomatis | Lulus |
+| T-07, T-20, T-21, T-28 | - | **Belum diuji**, perlu website tayang, HP, atau calon pengurus |
+
 ## Menguji di HP
 
 - Pakai jaringan seluler, bukan hanya WiFi.
