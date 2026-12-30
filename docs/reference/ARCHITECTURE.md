@@ -52,11 +52,17 @@ sequenceDiagram
 
 ## Batas yang memengaruhi rancangan
 
-- **CPU 10 ms per permintaan** pada paket gratis Workers. Pengecilan foto dilakukan di HP, dan pencarian dijaga sederhana.
+- **CPU 10 ms per permintaan** pada paket gratis Workers. Pengecilan foto dilakukan di HP, dan halaman umum disajikan dari Workers Cache tanpa memakai CPU.
 - **500 MB per database D1.** Untuk 75 usaha dengan 3 foto usaha dan 10 foto produk, kebutuhan foto sekitar 145 MB.
-- **100.000 permintaan per hari.** Halaman dan foto publik memakai cache agar jauh dari batas.
+- **100.000 permintaan per hari.** Jawaban dari cache dan berkas statis tetap dihitung sebagai permintaan.
 
-Angka pertama harus dibuktikan di ENV-01 sebelum peluncuran.
+Aturan cache ada di `src/middleware.ts`:
+
+- Halaman umum segar 1 menit, lalu salinan lama boleh dipakai paling lama 5 menit sambil diperbarui. Foto tayang disimpan 1 jam.
+- Perubahan oleh pengurus langsung mengosongkan cache halaman umum dan foto.
+- Halaman umum tidak pernah membaca sesi. Halaman lain selalu `no-store`.
+
+Hasil ukur CPU ada di [TESTING](../guides/TESTING.md).
 
 ## Lingkungan
 

@@ -21,12 +21,12 @@ Endpoint percobaannya sudah dihapus setelah diganti `POST /api/foto`. Dijalankan
 | Simpan lalu baca foto 300 KB di D1 | Berhasil, isi berkas identik |
 | Foto 300 KB lebih 3 byte dan berkas yang bukan foto | Ditolak dengan status 400 |
 | Halaman awal | 719 byte HTML, tanpa JavaScript |
-| Batas CPU 10 ms (T-20) | **Belum diuji**, perlu akun Cloudflare |
-| Login Google | **Belum diuji**, perlu akun Google Cloud |
+| Batas CPU 10 ms (T-20) | Diukur di website uji, lihat di bawah |
+| Login Google | Pengalihan ke Google benar di website uji, login penuh **belum diuji** |
 
 ## Hasil pengujian lokal
 
-Dijalankan 30 Desember 2026 di Linux, Node.js 22.24, dan Chrome, dengan data contoh. Belum ada yang diuji di Cloudflare atau HP sungguhan.
+Dijalankan 30 Desember 2026 di Linux, Node.js 22.24, dan Chrome, dengan data contoh. Belum ada yang diuji di HP sungguhan.
 
 | Test case | Cara | Hasil |
 | --- | --- | --- |
@@ -43,7 +43,21 @@ Dijalankan 30 Desember 2026 di Linux, Node.js 22.24, dan Chrome, dengan data con
 | T-24 | Dipulihkan ke database lokal kedua | Lulus, isi tabel sama |
 | T-25 | Skrip untuk kontras, label, fokus, dan teks 200% pada 18 halaman di 360 px | Lulus, belum dengan pembaca layar |
 | T-26, T-27 | Browser otomatis | Lulus |
-| T-07, T-20, T-21, T-28 | - | **Belum diuji**, perlu website tayang, HP, atau calon pengurus |
+| T-20 | Website uji di Cloudflare | **Belum lulus**, lihat di bawah |
+| T-07, T-21, T-28 | - | **Belum diuji**, perlu website tayang, HP, atau calon pengurus |
+
+## Hasil ukur CPU di website uji
+
+Diukur 30 Desember 2026 dengan 8 usaha contoh, sebelum halaman umum memakai Workers Cache. Batas paket gratis 10 ms.
+
+| Halaman | Median | Persentil 95 | Lewat batas |
+| --- | --- | --- | --- |
+| Beranda | 8,4 ms | 29,6 ms | 10 dari 26 |
+| Pencarian | 5,8 ms | 32,8 ms | 4 dari 25 |
+| Profil usaha | 9,1 ms | 39,9 ms | 11 dari 25 |
+| Foto besar | 4,9 ms | 13,5 ms | 2 dari 26 |
+
+Semua permintaan tetap dijawab 200. Pengukuran setelah cache dipasang **belum dilakukan**.
 
 ## Menguji di HP
 
