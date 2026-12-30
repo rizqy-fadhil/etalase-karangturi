@@ -1,0 +1,33 @@
+# Dependensi dan hasil build
+node_modules/
+dist/
+.astro/
+.next/
+.wrangler/
+coverage/
+playwright-report/
+test-results/
+
+# Secret dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Data warga dan cadangan, jangan pernah di-commit
+data-asli/
+backup/
+*.sqlite
+*.db
+*.xlsx
+*.csv
+!database/seed/*.csv
+
+# Sistem dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
