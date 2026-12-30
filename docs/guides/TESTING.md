@@ -43,7 +43,7 @@ Dijalankan 30 Desember 2026 di Linux, Node.js 22.24, dan Chrome, dengan data con
 | T-24 | Dipulihkan ke database lokal kedua | Lulus, isi tabel sama |
 | T-25 | Skrip untuk kontras, label, fokus, dan teks 200% pada 18 halaman di 360 px | Lulus, belum dengan pembaca layar |
 | T-26, T-27 | Browser otomatis | Lulus |
-| T-20 | Website uji di Cloudflare | **Belum lulus**, lihat di bawah |
+| T-20 | Website uji di Cloudflare | Lulus sebagian untuk halaman umum, lihat di bawah |
 | T-07, T-21, T-28 | - | **Belum diuji**, perlu website tayang, HP, atau calon pengurus |
 
 ## Hasil ukur CPU di website uji
@@ -57,9 +57,11 @@ Diukur 30 Desember 2026 dengan 8 usaha contoh, sebelum halaman umum memakai Work
 | Profil usaha | 9,1 ms | 39,9 ms | 11 dari 25 |
 | Foto besar | 4,9 ms | 13,5 ms | 2 dari 26 |
 
-Setelah cache dipasang, 100 kunjungan ke empat halaman itu hanya menjalankan Worker 6 kali. Beranda dan pencarian memakai 4,5 sampai 7,8 ms, sedangkan profil usaha 11,1 dan 18,5 ms. Pencarian dengan 15 kata berbeda selalu menjalankan Worker, mediannya 18,0 ms dan 9 kali melewati batas. Karena itu pencarian dipindahkan ke HP pengunjung, dan perubahan ini **belum diukur**.
+Setelah cache dipasang, 100 kunjungan ke empat halaman itu hanya menjalankan Worker 6 kali. Beranda dan pencarian memakai 4,5 sampai 7,8 ms, sedangkan profil usaha 11,1 dan 18,5 ms. Pencarian dengan 15 kata berbeda selalu menjalankan Worker, mediannya 18,0 ms dan 9 kali melewati batas. Karena itu pencarian dipindahkan ke HP pengunjung.
 
-Semua permintaan pada kedua pengukuran dijawab 200, tanpa galat 1102.
+Setelah itu, 15 pencarian di Chrome tidak mengirim permintaan `?q=`. Dari 75 kunjungan ke Beranda, Jelajahi, dan profil usaha, Worker berjalan 5 kali dan 3 di antaranya melewati batas, yaitu 10,3, 11,2, dan 61,0 ms. Persentil 95 dari semua kunjungan berada di bawah batas karena sebagian besar dijawab cache. Halaman login dan admin tidak memakai cache dan **belum diukur**.
+
+Bila galat 1102 muncul saat dipakai, pilihannya paket berbayar Workers atau halaman statis. Semua permintaan pada ketiga pengukuran dijawab 200, tanpa galat 1102.
 
 ## Menguji di HP
 
