@@ -15,6 +15,8 @@ export const TINDAKAN = {
   cabut_tautan: 'Mencabut tautan khusus',
   tambah_admin: 'Menambahkan admin',
   keluarkan_admin: 'Mengeluarkan admin',
+  hubungkan_akun: 'Menghubungkan akun pemilik',
+  lepas_akun: 'Melepas akun pemilik',
   impor: 'Mengimpor data',
 } as const;
 export type Tindakan = keyof typeof TINDAKAN;

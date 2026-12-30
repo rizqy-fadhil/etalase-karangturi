@@ -1,20 +1,23 @@
 ---
 import { env } from 'cloudflare:workers';
 import AksiDialog from '../../../../components/AksiDialog.astro';
+import Isian from '../../../../components/Isian.astro';
 import DataUsaha from '../../../../components/DataUsaha.astro';
 import KotakInfo from '../../../../components/KotakInfo.astro';
 import TidakAda from '../../../../components/TidakAda.astro';
 import Admin from '../../../../layouts/Admin.astro';
+import { akunUsaha } from '../../../../lib/data/akun';
 import { pengajuanTerbuka } from '../../../../lib/data/pengajuan';
 import { tautanAktif } from '../../../../lib/data/tautan';
 import { bacaUsaha } from '../../../../lib/data/usaha';
 import { tulisTanggal, tulisWaktu } from '../../../../lib/waktu';
 
 const id = Astro.params.id!;
-const [usaha, tautan, terbuka] = await Promise.all([
+const [usaha, tautan, terbuka, akun] = await Promise.all([
   bacaUsaha(env.DB, id),
   tautanAktif(env.DB, id),
   pengajuanTerbuka(env.DB, id),
+  akunUsaha(env.DB, id),
 ]);
 if (!usaha) Astro.response.status = 404;
 const tayang = usaha?.status === 'tayang';
@@ -81,7 +84,40 @@ const api = `/api/admin/usaha/${id}`;
         </div>
       </section>
 
+      <section class="kartu">
+        <h2>Akun pemilik (opsional)</h2>
+        <p>Pemilik yang akunnya dihubungkan melihat usaha ini di menu Akun dan bisa mengajukan perubahan dari sana.</p>
+        {akun.map((email, i) => (
+          <div class="akun">
+            <span>{email}</span>
+            <button class="tombol garis" type="button" data-buka={`lepas-${i}`} aria-label={`Lepas ${email}`}>
+              Lepas
+            </button>
+          </div>
+        ))}
+        <button class="tombol lembut" type="button" data-buka="hubungkan-akun">
+          Hubungkan akun
+        </button>
+      </section>
+
       <DataUsaha isi={usaha.isi} />
+
+      <AksiDialog id="hubungkan-akun" judul="Hubungkan akun pemilik" api={`${api}/akun`} tombol="Hubungkan">
+        <Isian nama="email" label="Email akun Google pemilik" type="email" autocapitalize="none" />
+      </AksiDialog>
+      {akun.map((email, i) => (
+        <AksiDialog
+          id={`lepas-${i}`}
+          judul="Lepas akun ini?"
+          api={`${api}/akun`}
+          metode="DELETE"
+          isi={{ email }}
+          tombol="Lepas"
+          bahaya
+        >
+          <p>{email} tidak bisa lagi mengajukan perubahan dari menu Akun.</p>
+        </AksiDialog>
+      ))}
 
       <AksiDialog
         id="ubah-status"
@@ -126,6 +162,14 @@ const api = `/api/admin/usaha/${id}`;
 
   .dua .tombol {
     padding-inline: 10px;
+  }
+
+  .akun {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    overflow-wrap: anywhere;
   }
 
   .catatan {

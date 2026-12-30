@@ -54,3 +54,9 @@ export async function aman(kerja: () => Promise<Response>) {
     throw sebab;
   }
 }
+
+/** Mengembalikan email dengan huruf kecil, atau null bila bentuknya salah. */
+export function bacaEmail(nilai: unknown) {
+  const email = teksIsian(nilai, 254)?.toLowerCase();
+  return email && /^[^\s@()<>,]+@[^\s@()<>,]+\.[a-z]{2,}$/.test(email) ? email : null;
+}

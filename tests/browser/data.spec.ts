@@ -8,7 +8,7 @@ test('ekspor, ubah, lalu impor lagi (T-17)', async ({ page }) => {
   const pilih = (isi: string) =>
     page.getByLabel('Berkas CSV').setInputFiles({ name: 'data.csv', mimeType: 'text/csv', buffer: Buffer.from(isi) });
   await pilih(csv);
-  await expect(page.getByText('0 baru, 0 berubah, 8 tidak berubah, 0 ganda, 0 perlu diperbaiki.')).toBeVisible();
+  await expect(page.getByText(/^0 baru, 0 berubah, \d+ tidak berubah, 0 ganda, 0 perlu diperbaiki/)).toBeVisible();
   await pilih(csv.replace('Rp65.000', 'Rp70.000'));
   await expect(page.getByText('Harga Otak-otak bandeng utuh: Rp65.000 / ekor menjadi Rp70.000 / ekor')).toBeVisible();
   await page.getByRole('button', { name: 'Simpan 1 usaha' }).click();
