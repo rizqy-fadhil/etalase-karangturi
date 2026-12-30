@@ -1,0 +1,13 @@
+{
+  "name": "Etalase Karangturi",
+  "short_name": "Etalase",
+  "lang": "id",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F3F6F8",
+  "theme_color": "#0E4F6B",
+  "icons": [
+    { "src": "/ikon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

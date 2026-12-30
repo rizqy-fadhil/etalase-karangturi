@@ -1,0 +1,48 @@
+---
+import { ChevronLeft } from '@lucide/astro';
+
+interface Props {
+  judul: string;
+  kembali: string;
+}
+
+const { judul, kembali } = Astro.props;
+---
+
+<header>
+  <div>
+    <a href={kembali} aria-label="Kembali"><ChevronLeft size={24} aria-hidden="true" /></a>
+    <h1>{judul}</h1>
+  </div>
+  <slot />
+</header>
+
+<style>
+  header {
+    padding: 4px 16px 8px 4px;
+    background: var(--netral-0);
+  }
+
+  div {
+    display: flex;
+    align-items: center;
+    max-width: 1008px;
+    margin: 0 auto;
+  }
+
+  a {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    color: var(--teks-utama);
+  }
+
+  h1 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+</style>

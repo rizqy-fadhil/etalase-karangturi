@@ -1,0 +1,49 @@
+---
+import type { ComponentProps } from 'astro/types';
+import NavBawah from '../components/NavBawah.astro';
+import Dasar from './Dasar.astro';
+
+interface Props extends ComponentProps<typeof Dasar> {
+  aktif?: string;
+  /** Halaman dengan tombol tetap di bawah tidak memakai navigasi di HP. */
+  tanpaNav?: boolean;
+}
+
+const { aktif, tanpaNav, ...dasar } = Astro.props;
+---
+
+<Dasar {...dasar}>
+  <a class="lewati" href="#utama">Langsung ke isi</a>
+  <NavBawah aktif={aktif} sembunyiDiHp={tanpaNav} />
+  <main id="utama" class:list={[{ nav: !tanpaNav }]}>
+    <slot />
+  </main>
+</Dasar>
+
+<style>
+  .lewati {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 20;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--netral-0);
+    font-weight: 700;
+    transform: translateY(-200%);
+  }
+
+  .lewati:focus {
+    transform: none;
+  }
+
+  main.nav {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    main.nav {
+      padding-bottom: 32px;
+    }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import { Search } from '@lucide/astro';
+
+interface Props {
+  nilai?: string;
+  aksi?: string;
+  label?: string;
+}
+
+const { nilai = '', aksi = '/jelajahi', label = 'Cari usaha atau produk' } = Astro.props;
+---
+
+<form action={aksi} role="search">
+  <Search size={20} aria-hidden="true" />
+  <input
+    type="search"
+    name="q"
+    value={nilai}
+    placeholder={label}
+    aria-label={label}
+    maxlength="60"
+    enterkeyhint="search"
+    autocomplete="off"
+  />
+  <slot />
+</form>
+
+<style>
+  form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 0 18px;
+    border: 1px solid var(--netral-200);
+    border-radius: 999px;
+    background: var(--netral-0);
+    color: var(--teks-redup);
+  }
+
+  form:focus-within {
+    outline: 3px solid var(--primer-600);
+    outline-offset: 2px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--teks-utama);
+    font-size: 1rem;
+  }
+
+  input::placeholder {
+    color: var(--teks-redup);
+    font-size: 0.9375rem;
+    opacity: 1;
+  }
+</style>

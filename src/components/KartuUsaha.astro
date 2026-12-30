@@ -1,0 +1,103 @@
+---
+import type { RingkasanUsaha } from '../lib/data/publik';
+import { rupiah } from '../lib/format';
+import { statusBuka } from '../lib/waktu';
+import FotoAtauIkon from './FotoAtauIkon.astro';
+
+interface Props {
+  usaha: RingkasanUsaha;
+  utama?: boolean;
+}
+
+const { usaha, utama } = Astro.props;
+const status = statusBuka(usaha.jamBuka);
+---
+
+<article>
+  <div class="foto">
+    <FotoAtauIkon foto={usaha.foto} kategori={usaha.kategori} utama={utama} ikon={36} />
+    {
+      status && (
+        <span class:list={['status', { buka: status.buka }]}>{status.buka ? 'Buka' : 'Tutup'}</span>
+      )
+    }
+  </div>
+  <div class="teks">
+    <h3><a href={`/usaha/${usaha.slug}`}>{usaha.nama}</a></h3>
+    <p class="kecil">{usaha.kategori}</p>
+    {usaha.hargaMulai !== null && <p class="harga">Mulai {rupiah(usaha.hargaMulai)}</p>}
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    border-radius: 16px;
+    background: var(--netral-0);
+    box-shadow: 0 1px 4px rgb(23 36 43 / 8%);
+  }
+
+  .foto {
+    position: relative;
+    aspect-ratio: 174 / 122;
+  }
+
+  .status {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: var(--netral-0);
+    color: var(--teks-redup);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3846;
+  }
+
+  .status.buka {
+    color: var(--daun-800);
+  }
+
+  .teks {
+    display: grid;
+    gap: 2px;
+    padding: 12px;
+  }
+
+  h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4667;
+  }
+
+  h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Seluruh kartu dapat ditekan lewat tautan nama usaha. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+
+  h3 a:focus-visible {
+    outline: 0;
+  }
+
+  h3 a:focus-visible::after {
+    outline: 3px solid var(--primer-600);
+    outline-offset: -3px;
+  }
+
+  .harga {
+    color: var(--primer-700);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+</style>

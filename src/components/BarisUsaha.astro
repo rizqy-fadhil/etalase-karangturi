@@ -1,0 +1,22 @@
+---
+import type { Kategori } from '../lib/konstanta';
+import FotoAtauIkon from './FotoAtauIkon.astro';
+
+interface Props {
+  ke: string;
+  foto: string | null;
+  kategori: Kategori;
+  nama: string;
+}
+
+const { ke, foto, kategori, nama } = Astro.props;
+---
+
+<article class="baris">
+  <div class="foto"><FotoAtauIkon foto={foto} kategori={kategori} /></div>
+  <div class="teks">
+    <h2><a href={ke}>{nama}</a></h2>
+    <slot />
+  </div>
+  <div class="aksi"><slot name="aksi" /></div>
+</article>

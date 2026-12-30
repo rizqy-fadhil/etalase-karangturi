@@ -1,0 +1,20 @@
+---
+import { Heart } from '@lucide/astro';
+
+interface Props {
+  slug: string;
+  nama: string;
+}
+
+const { slug, nama } = Astro.props;
+---
+
+<button class="tombol-simpan" type="button" data-simpan={slug} aria-pressed="false" aria-label={`Simpan ${nama}`}>
+  <Heart size={22} aria-hidden="true" />
+</button>
+
+<script>
+  import { pasangTombolSimpan } from '../lib/klien/tersimpan';
+
+  pasangTombolSimpan();
+</script>
