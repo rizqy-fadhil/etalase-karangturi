@@ -1,0 +1,42 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* Nilai disalin dari docs/reference/DESIGN_GUIDELINES.md */
+:root {
+  --primer-50: #f0f6f9;
+  --primer-100: #dcebf1;
+  --primer-600: #16698a;
+  --primer-700: #0e4f6b;
+  --primer-900: #08364a;
+  --aksen-100: #fbf1d6;
+  --aksen-500: #e9b949;
+  --aksen-800: #6b4e09;
+  --daun-100: #e3f0e6;
+  --daun-600: #2f7a4f;
+  --daun-800: #256340;
+  --netral-0: #ffffff;
+  --netral-50: #f3f6f8;
+  --netral-200: #d3dce1;
+  --teks-utama: #17242b;
+  --teks-redup: #55646d;
+  --bahaya-100: #fbe9e7;
+  --bahaya-600: #b3372b;
+  --huruf: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--netral-50);
+  color: var(--teks-utama);
+  font: 400 0.9375rem/1.5333 var(--huruf);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

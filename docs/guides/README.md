@@ -2,8 +2,8 @@
 
 | Panduan | Untuk siapa | Status |
 | --- | --- | --- |
-| [Persiapan lokal](LOCAL_SETUP.md) | Pengembang | Kerangka, dilengkapi di ENV-01 |
-| [Pengujian](TESTING.md) | Pengembang | Kerangka, dilengkapi di ENV-01 |
+| [Persiapan lokal](LOCAL_SETUP.md) | Pengembang | Tersedia, sudah dicoba di Windows |
+| [Pengujian](TESTING.md) | Pengembang | Tersedia |
 | [Pendataan usaha](DATA_COLLECTION.md) | Tim lapangan | Siap ditinjau |
 | [Panduan pengurus](ADMIN_GUIDE.md) | Admin dan pengurus | Kerangka, dilengkapi di OPS-01 |
 

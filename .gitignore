@@ -4,6 +4,7 @@ dist/
 .astro/
 .next/
 .wrangler/
+.cloudflare/
 coverage/
 playwright-report/
 test-results/
@@ -13,6 +14,7 @@ test-results/
 .env.*
 !.env.example
 .dev.vars
+.secrets*
 .dev.vars.*
 
 # Data warga dan cadangan, jangan pernah di-commit

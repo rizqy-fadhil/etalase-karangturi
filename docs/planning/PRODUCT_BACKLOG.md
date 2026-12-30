@@ -1,6 +1,6 @@
 # Product backlog
 
-Status per 30 Desember 2026: 33 paket pekerjaan dalam empat sprint. Semua paket fitur belum dikerjakan. Penanggung jawab adalah usulan sampai disepakati Fadhil, Mirza, dan Lintang.
+Status per 30 Desember 2026: 33 paket pekerjaan dalam empat sprint. Kerangka aplikasi (ENV-01) sedang dikerjakan, paket fitur belum dimulai. Penanggung jawab adalah usulan sampai disepakati Fadhil, Mirza, dan Lintang.
 
 ## Prioritas dan ukuran
 
@@ -14,7 +14,7 @@ Status per 30 Desember 2026: 33 paket pekerjaan dalam empat sprint. Semua paket 
 | ID | Deliverable | Sprint | Prioritas / ukuran | Penanggung jawab | Dependensi | Status | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PLAN-01 | Baseline perencanaan dan alur kerja repository | 1 | P0 / M | Fadhil | - | In review | [#1](https://github.com/rizqy-fadhil/etalase-karangturi/issues/1) |
-| ENV-01 | Tetapkan teknologi, buat kerangka aplikasi, dan uji batas gratis | 1 | P0 / L | Fadhil | PLAN-01 | Ready | [#2](https://github.com/rizqy-fadhil/etalase-karangturi/issues/2) |
+| ENV-01 | Tetapkan teknologi, buat kerangka aplikasi, dan uji batas gratis | 1 | P0 / L | Fadhil | PLAN-01 | In progress | [#2](https://github.com/rizqy-fadhil/etalase-karangturi/issues/2) |
 | ENV-02 | Siapkan akun proyek dan penayangan otomatis | 1 | P0 / M | Fadhil | ENV-01 | Backlog | [#3](https://github.com/rizqy-fadhil/etalase-karangturi/issues/3) |
 | DATA-01 | Skema database, migrasi, dan data contoh | 1 | P0 / L | Mirza | ENV-01 | Backlog | [#4](https://github.com/rizqy-fadhil/etalase-karangturi/issues/4) |
 | DATA-02 | Unggah, kompresi, dan penyajian foto | 1 | P0 / M | Fadhil | ENV-01, DATA-01 | Backlog | [#5](https://github.com/rizqy-fadhil/etalase-karangturi/issues/5) |

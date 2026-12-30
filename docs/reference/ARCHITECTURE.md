@@ -1,6 +1,6 @@
 # Arsitektur
 
-Status: rancangan. Pilihan teknologi adalah usulan A-01 yang masih menunggu persetujuan, lihat [keputusan](../planning/DECISIONS.md).
+Status: rancangan. Teknologi sudah disepakati pada D-09, lihat [keputusan](../planning/DECISIONS.md). Yang sudah ada baru kerangka aplikasi.
 
 ## Gambaran sistem
 
@@ -9,7 +9,7 @@ flowchart TB
   P["HP pengunjung"] --> W
   M["HP mitra UMKM"] --> W
   A["HP admin"] --> W
-  subgraph C["Cloudflare (usulan)"]
+  subgraph C["Cloudflare"]
     W["Aplikasi Astro di Workers"]
     K["Cache halaman dan foto"]
     D[("Database D1")]
