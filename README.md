@@ -9,7 +9,7 @@
 *Pembeli menemukan usaha di sekitar dan langsung menghubungi penjualnya lewat WhatsApp*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0E4F6B?style=flat-square)](LICENSE)
-![Status](https://img.shields.io/badge/Status-Perencanaan-E9B949?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Kerangka%20aplikasi-E9B949?style=flat-square)
 [![Desain](https://img.shields.io/badge/Desain-Figma-16698A?style=flat-square&logo=figma&logoColor=white)](https://www.figma.com/design/xA1V6FtV4cqFZ3LAUgiECP)
 
 [Overview](#overview) •
@@ -31,7 +31,7 @@
   <img src="docs/assets/screenshots/admin-pengajuan.png" alt="Rancangan antrean admin" width="24%" />
 </p>
 
-<p align="center"><em>Rancangan di Figma dengan data fiktif. Aplikasi belum dibuat.</em></p>
+<p align="center"><em>Rancangan di Figma dengan data fiktif. Halamannya belum dibuat.</em></p>
 
 ## Overview
 
@@ -71,12 +71,16 @@ flowchart LR
 
 ## Quick Start
 
-Aplikasi belum dibuat, jadi belum ada perintah untuk menjalankannya. Kerangka aplikasi dikerjakan pada paket **ENV-01**, setelah [pilihan teknologi](docs/planning/DECISIONS.md#pilihan-teknologi-untuk-a-01) disetujui. Usulan saat ini adalah Astro, Cloudflare Workers, dan D1.
+Kerangka aplikasi memakai Astro, Cloudflare Workers, dan D1. Perlu [Node.js](https://nodejs.org/) 22.23.4 atau lebih baru.
 
 ```sh
 git clone https://github.com/rizqy-fadhil/etalase-karangturi.git
 cd etalase-karangturi
+npm install
+npm run dev
 ```
+
+Buka **http://localhost:4321**. Rinciannya ada di [persiapan lokal](docs/guides/LOCAL_SETUP.md).
 
 Mulai dari [Project Overview](docs/PROJECT_OVERVIEW.md), lalu ambil issue berlabel [`ready`](https://github.com/rizqy-fadhil/etalase-karangturi/labels/ready).
 
@@ -93,15 +97,19 @@ etalase-karangturi/
 │   ├── operations/      # Penayangan, cadangan, dan serah terima
 │   ├── planning/        # PRD, backlog, sprint, keputusan, dan test plan
 │   └── reference/       # Arsitektur, model data, API, desain, dan privasi
+├── database/            # Migrasi D1
 ├── public/images/
 │   ├── banner/          # Gambar banner beranda (contoh)
 │   ├── contoh/          # Foto produk contoh untuk pengembangan
 │   └── logo/            # Logo kelompok KKN dan lambang Kabupaten Gresik
+├── src/                 # Kode aplikasi Astro
+├── tests/               # Pengujian otomatis
+├── cloudflare.config.ts # Nama Worker dan database
 ├── CONTRIBUTING.md
 └── LICENSE
 ```
 
-Folder kode ditambahkan pada ENV-01 mengikuti [rencana struktur kode](docs/reference/ARCHITECTURE.md#rencana-struktur-kode).
+Isi folder kode bertambah mengikuti [rencana struktur kode](docs/reference/ARCHITECTURE.md#rencana-struktur-kode).
 
 ---
 

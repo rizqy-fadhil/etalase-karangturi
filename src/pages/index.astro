@@ -1,0 +1,49 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+---
+
+<Dasar
+  judul="Etalase Karangturi"
+  deskripsi="Katalog usaha warga Kelurahan Karangturi, Gresik."
+>
+  <main>
+    <h1>Etalase Karangturi</h1>
+    <p>Katalog usaha warga Kelurahan Karangturi, Gresik, sedang disiapkan.</p>
+    <img
+      src="/images/logo/logo-bbk9-karangturi.png"
+      alt="Logo KKN BBK 9 Karangturi"
+      width="657"
+      height="339"
+    />
+  </main>
+</Dasar>
+
+<style>
+  main {
+    display: grid;
+    gap: 16px;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 16px;
+  }
+
+  h1,
+  p {
+    margin: 0;
+  }
+
+  h1 {
+    color: var(--primer-700);
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.3077;
+  }
+
+  p {
+    color: var(--teks-redup);
+  }
+
+  img {
+    width: 124px;
+  }
+</style>
