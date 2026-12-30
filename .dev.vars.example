@@ -1,0 +1,4 @@
+# Salin menjadi .dev.vars, lalu isi untuk mencoba login Google di laptop.
+# Tanpa berkas itu, pakai tombol "Masuk untuk pengembangan" di halaman Masuk.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=

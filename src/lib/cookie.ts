@@ -17,3 +17,16 @@ export function lepasSesi(cookies: AstroCookies, url: URL) {
   cookies.delete(namaCookie(url), dasar(url));
   cookies.delete('masuk', dasar(url));
 }
+
+/** Titipan selama pengunjung berada di halaman login Google. */
+export const cookieGoogle = {
+  nama: 'masuk_google',
+  pilihan: (url: URL) =>
+    ({
+      path: '/api/masuk/google',
+      sameSite: 'lax',
+      secure: url.protocol === 'https:',
+      httpOnly: true,
+      maxAge: 600,
+    }) as const,
+};

@@ -1,0 +1,67 @@
+---
+import { ChevronRight, type LogOut } from '@lucide/astro';
+
+interface Props {
+  menu: { ke: string; nama: string; ket?: string; ikon: typeof LogOut }[];
+}
+
+const { menu } = Astro.props;
+---
+
+<ul class="kartu menu">
+  {
+    menu.map(({ ke, nama, ket, ikon: Ikon }) => (
+      <li>
+        <a href={ke}>
+          <Ikon size={22} aria-hidden="true" />
+          <span>
+            <strong>{nama}</strong>
+            {ket && <small class="kecil">{ket}</small>}
+          </span>
+          <ChevronRight size={20} aria-hidden="true" />
+        </a>
+      </li>
+    ))
+  }
+  <slot />
+</ul>
+
+<style is:global>
+  .menu.kartu {
+    gap: 0;
+    padding: 4px 16px;
+  }
+
+  .menu li:not(:last-child) {
+    border-bottom: 1px solid var(--netral-200);
+  }
+
+  .menu :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--teks-utama);
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .menu svg:first-child {
+    flex: none;
+    color: var(--primer-600);
+  }
+
+  .menu :is(a, button) > span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .menu strong {
+    display: block;
+    font-weight: 600;
+  }
+</style>
