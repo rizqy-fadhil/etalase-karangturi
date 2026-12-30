@@ -1,0 +1,32 @@
+---
+import { env } from 'cloudflare:workers';
+import DaftarProduk from '../../../components/DaftarProduk.astro';
+import KepalaHalaman from '../../../components/KepalaHalaman.astro';
+import TidakAda from '../../../components/TidakAda.astro';
+import Publik from '../../../layouts/Publik.astro';
+import { profilUsaha } from '../../../lib/data/publik';
+
+const usaha = await profilUsaha(env.DB, Astro.params.slug!);
+if (!usaha) Astro.response.status = 404;
+---
+
+{
+  !usaha ? (
+    <TidakAda />
+  ) : (
+    <Publik
+      judul={`Menu ${usaha.nama}`}
+      deskripsi={`Daftar ${usaha.produk.length} produk dan harga ${usaha.nama} di Karangturi, Gresik.`}
+      kanonik={`/usaha/${usaha.slug}/menu`}
+      aktif="/jelajahi"
+    >
+      <KepalaHalaman judul={`Menu ${usaha.nama}`} kembali={`/usaha/${usaha.slug}`} />
+      <div class="isi">
+        <h2>{usaha.produk.length} produk</h2>
+        <section class="kartu">
+          <DaftarProduk produk={usaha.produk} kategori={usaha.kategori} />
+        </section>
+      </div>
+    </Publik>
+  )
+}

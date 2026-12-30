@@ -1,0 +1,321 @@
+---
+import { env } from 'cloudflare:workers';
+import { AtSign, ChevronLeft, Clock, MapPin, Music2, Share2, Wallet } from '@lucide/astro';
+import DaftarProduk from '../../../components/DaftarProduk.astro';
+import FotoAtauIkon from '../../../components/FotoAtauIkon.astro';
+import TidakAda from '../../../components/TidakAda.astro';
+import TombolSimpan from '../../../components/TombolSimpan.astro';
+import Publik from '../../../layouts/Publik.astro';
+import { profilUsaha } from '../../../lib/data/publik';
+import { tautanWhatsapp } from '../../../lib/format';
+import { alamatFoto } from '../../../lib/foto';
+import { dataTerstruktur, deskripsiUsaha } from '../../../lib/usaha/seo';
+import { ringkasJam, statusBuka, tulisTanggal } from '../../../lib/waktu';
+
+const TAMPIL = 6;
+const usaha = await profilUsaha(env.DB, Astro.params.slug!);
+if (!usaha) Astro.response.status = 404;
+
+const status = usaha && statusBuka(usaha.jamBuka);
+const jam = usaha ? ringkasJam(usaha.jamBuka) : [];
+const gabung = new Intl.ListFormat('id-ID').format(usaha?.metodeBayar ?? []);
+const jalur = `/usaha/${usaha?.slug}`;
+---
+
+{
+  !usaha ? (
+    <TidakAda />
+  ) : (
+    <Publik
+      judul={usaha.nama}
+      deskripsi={deskripsiUsaha(usaha)}
+      kanonik={jalur}
+      gambar={usaha.foto[0] && alamatFoto(usaha.foto[0], 'besar')}
+      data={dataTerstruktur(usaha, Astro.url.origin)}
+      tanpaNav
+    >
+      <article>
+        <div class="gambar">
+          <div class="foto" tabindex={usaha.foto.length > 1 ? 0 : undefined}>
+            {usaha.foto.length ? (
+              usaha.foto.map((id, i) => (
+                <FotoAtauIkon
+                  foto={id}
+                  kategori={usaha.kategori}
+                  ukuran="besar"
+                  utama={i === 0}
+                  alt={`Foto ${usaha.nama}${usaha.foto.length > 1 ? ` ${i + 1}` : ''}`}
+                />
+              ))
+            ) : (
+              <FotoAtauIkon foto={null} kategori={usaha.kategori} ikon={72} />
+            )}
+          </div>
+          <div class="alat">
+            <a href="/jelajahi" data-kembali aria-label="Kembali">
+              <ChevronLeft size={24} aria-hidden="true" />
+            </a>
+            <TombolSimpan slug={usaha.slug} nama={usaha.nama} />
+            <button type="button" data-bagikan={usaha.nama} aria-label={`Bagikan ${usaha.nama}`}>
+              <Share2 size={22} aria-hidden="true" />
+            </button>
+          </div>
+          {usaha.foto.length > 1 && <p class="jumlah">{usaha.foto.length} foto</p>}
+        </div>
+
+        <div class="isi">
+          <section class="kartu utama">
+            <h1>{usaha.nama}</h1>
+            <p class="kecil">{usaha.kategori}</p>
+            {usaha.deskripsi && <p class="deskripsi">{usaha.deskripsi}</p>}
+            <ul class="fakta">
+              {status && (
+                <li>
+                  <Clock size={20} aria-hidden="true" />
+                  <details>
+                    <summary class:list={[{ buka: status.buka }]}>{status.teks}</summary>
+                    <dl>
+                      {jam.map((baris) => (
+                        <div>
+                          <dt>{baris.hari}</dt>
+                          <dd>{baris.jam}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </details>
+                </li>
+              )}
+              <li>
+                <MapPin size={20} aria-hidden="true" />
+                <span>{usaha.alamat}</span>
+              </li>
+              {gabung && (
+                <li>
+                  <Wallet size={20} aria-hidden="true" />
+                  <span>{gabung}</span>
+                </li>
+              )}
+              {usaha.instagram && (
+                <li>
+                  <AtSign size={20} aria-hidden="true" />
+                  <a href={`https://www.instagram.com/${usaha.instagram}/`} rel="nofollow noopener">
+                    Instagram {usaha.instagram}
+                  </a>
+                </li>
+              )}
+              {usaha.tiktok && (
+                <li>
+                  <Music2 size={20} aria-hidden="true" />
+                  <a href={`https://www.tiktok.com/@${usaha.tiktok}`} rel="nofollow noopener">
+                    TikTok {usaha.tiktok}
+                  </a>
+                </li>
+              )}
+            </ul>
+          </section>
+
+          <section class="kartu">
+            <h2>Produk dan harga</h2>
+            <DaftarProduk produk={usaha.produk.slice(0, TAMPIL)} kategori={usaha.kategori} />
+            {usaha.produk.length > TAMPIL && (
+              <a class="tombol lembut" href={`${jalur}/menu`}>
+                Lihat semua, {usaha.produk.length} produk
+              </a>
+            )}
+          </section>
+
+          <p class="kecil">
+            Data diperbarui {tulisTanggal(usaha.diubahPada)}. Harga dapat berubah, pastikan lagi ke
+            penjual.
+          </p>
+        </div>
+
+        <div class="pesan">
+          <div>
+            {usaha.titikMaps && (
+              <a class="tombol garis" href={usaha.titikMaps} target="_blank" rel="noopener">
+                Maps
+              </a>
+            )}
+            <a
+              class="tombol hijau"
+              target="_blank"
+              rel="noopener"
+              href={tautanWhatsapp(
+                usaha.whatsapp,
+                `Halo ${usaha.nama}, saya melihat usaha ini di Etalase Karangturi. Saya mau bertanya tentang produknya.`,
+              )}
+            >
+              Pesan lewat WhatsApp
+            </a>
+          </div>
+        </div>
+      </article>
+      <p class="kabar" role="status" data-kabar hidden />
+    </Publik>
+  )
+}
+
+<script>
+  import { pasangBagikan, pasangKembali } from '../../../lib/klien/halaman';
+
+  pasangBagikan();
+  pasangKembali();
+</script>
+
+<style>
+  article {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .gambar {
+    position: relative;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .foto {
+    display: flex;
+    overflow-x: auto;
+    height: min(64vw, 380px);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .foto > :global(*) {
+    flex: none;
+    width: 100%;
+    scroll-snap-align: center;
+  }
+
+  .alat {
+    position: absolute;
+    inset: 16px 16px auto;
+    display: flex;
+    gap: 8px;
+  }
+
+  .alat > a {
+    margin-right: auto;
+  }
+
+  .alat > a,
+  .alat > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--netral-0);
+    color: var(--teks-utama);
+  }
+
+  .alat > :global(*) {
+    box-shadow: 0 1px 6px rgb(23 36 43 / 20%);
+  }
+
+  .jumlah {
+    position: absolute;
+    right: 16px;
+    bottom: 40px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgb(23 36 43 / 75%);
+    color: var(--netral-0);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .utama {
+    position: relative;
+    margin-top: -44px;
+    gap: 8px;
+  }
+
+  .deskripsi {
+    color: var(--teks-redup);
+  }
+
+  .fakta {
+    display: grid;
+    gap: 4px;
+  }
+
+  .fakta li {
+    display: flex;
+    gap: 10px;
+    min-height: 32px;
+    padding: 4px 0;
+  }
+
+  .fakta li > :global(svg) {
+    flex: none;
+    margin-top: 1px;
+    color: var(--primer-600);
+  }
+
+  .fakta li > :global(:last-child) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  summary.buka {
+    color: var(--daun-800);
+    font-weight: 600;
+  }
+
+  dl {
+    display: grid;
+    gap: 4px;
+    padding: 8px 0;
+    font-size: 0.8125rem;
+  }
+
+  dl div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+
+  dt {
+    min-width: 128px;
+    color: var(--teks-redup);
+  }
+
+  .pesan {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--netral-0);
+    box-shadow: 0 -1px 6px rgb(23 36 43 / 10%);
+  }
+
+  .pesan > div {
+    display: flex;
+    gap: 10px;
+    max-width: 608px;
+    margin: 0 auto;
+  }
+
+  .pesan .hijau {
+    flex: 1;
+  }
+
+  .kabar {
+    position: fixed;
+    inset: auto 16px calc(96px + env(safe-area-inset-bottom));
+    z-index: 11;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--teks-utama);
+    color: var(--netral-0);
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import { env } from 'cloudflare:workers';
+import BarisUsaha from '../../components/BarisUsaha.astro';
+import TombolSimpan from '../../components/TombolSimpan.astro';
+import { usahaMenurutSlug } from '../../lib/data/publik';
+import { rupiah } from '../../lib/format';
+
+export const partial = true;
+
+const slug = (Astro.url.searchParams.get('slug') ?? '').split(',').filter(Boolean);
+const usaha = await usahaMenurutSlug(env.DB, slug);
+---
+
+{
+  usaha.map((u) => (
+    <BarisUsaha ke={`/usaha/${u.slug}`} foto={u.foto} kategori={u.kategori} nama={u.nama}>
+      <p class="kecil">
+        {u.kategori}, {u.alamat}
+      </p>
+      {u.hargaMulai !== null && <p class="harga">Mulai {rupiah(u.hargaMulai)}</p>}
+      <TombolSimpan slot="aksi" slug={u.slug} nama={u.nama} />
+    </BarisUsaha>
+  ))
+}
+{!usaha.length && <p class="kecil">Usaha yang disimpan sedang tidak ditampilkan.</p>}

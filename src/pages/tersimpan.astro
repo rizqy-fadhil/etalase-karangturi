@@ -1,0 +1,36 @@
+---
+import { Heart } from '@lucide/astro';
+import Kosong from '../components/Kosong.astro';
+import KotakInfo from '../components/KotakInfo.astro';
+import Publik from '../layouts/Publik.astro';
+---
+
+<Publik judul="Tersimpan" aktif="/tersimpan">
+  <div class="isi isi-sempit">
+    <h1>Tersimpan</h1>
+    <div data-daftar aria-live="polite"><p class="kecil">Memuat usaha yang disimpan.</p></div>
+    <div data-kosong hidden>
+      <Kosong judul="Belum ada yang disimpan">
+        <Heart slot="ikon" size={44} aria-hidden="true" />
+        <p>Tekan gambar hati di halaman usaha untuk menyimpannya di sini.</p>
+        <a class="tombol lembut" href="/jelajahi">Jelajahi usaha</a>
+      </Kosong>
+    </div>
+    <div data-gagal hidden>
+      <Kosong judul="Belum bisa dimuat">
+        <p>Periksa internet, lalu coba lagi. Usaha yang disimpan tidak hilang.</p>
+        <button class="tombol lembut" type="button" data-ulang>Coba lagi</button>
+      </Kosong>
+    </div>
+    <div data-info hidden>
+      <KotakInfo>Tersimpan di HP ini. Masuk kalau ingin membukanya di perangkat lain.</KotakInfo>
+    </div>
+    <noscript>Nyalakan JavaScript di browser untuk memakai halaman ini.</noscript>
+  </div>
+</Publik>
+
+<script>
+  import { muatTersimpan } from '../lib/klien/halaman-tersimpan';
+
+  void muatTersimpan();
+</script>
