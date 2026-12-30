@@ -39,11 +39,10 @@ describe('periksaFoto', () => {
 });
 
 describe('penyimpanan foto', () => {
-  it('hanya memberikan foto usaha tayang ke umum', async () => {
+  it('menutup foto usaha yang disembunyikan, dan membuka foto draf lewat ID acaknya', async () => {
     const db = dbUji();
     const id = await isiFoto(db, idFoto(1));
-    expect(await ambilFoto(db, id, 'kecil', false)).toBeNull();
-    expect(await ambilFoto(db, id, 'kecil', true)).toMatchObject({ isi: 'BBBB', umum: 0 });
+    expect(await ambilFoto(db, id, 'kecil', false)).toMatchObject({ isi: 'BBBB', umum: 0 });
 
     await db.prepare(`INSERT INTO usaha (id, slug, nama, kategori, alamat, whatsapp, nama_pemilik, persetujuan_pada, status, dibuat_pada, diubah_pada)
       VALUES ('u', 'u', 'U', 'Jasa', 'RT 1', '628000000001', 'P', ?, 'tayang', ?, ?)`).bind(WAKTU, WAKTU, WAKTU).run();
@@ -52,6 +51,7 @@ describe('penyimpanan foto', () => {
 
     await db.prepare("UPDATE usaha SET status = 'disembunyikan'").run();
     expect(await ambilFoto(db, id, 'besar', false)).toBeNull();
+    expect(await ambilFoto(db, id, 'besar', true)).toMatchObject({ umum: 0 });
   });
 
   it('membersihkan foto lama yang tidak dipakai saja', async () => {
