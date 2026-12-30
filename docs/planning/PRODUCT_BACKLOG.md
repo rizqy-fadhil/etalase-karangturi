@@ -13,39 +13,39 @@ Status per 30 Desember 2026: 33 paket pekerjaan dalam empat sprint. Semua paket 
 
 | ID | Deliverable | Sprint | Prioritas / ukuran | Penanggung jawab | Dependensi | Status | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PLAN-01 | Baseline perencanaan dan alur kerja repository | 1 | P0 / M | Fadhil | - | In review | Belum dibuat |
-| ENV-01 | Tetapkan teknologi, buat kerangka aplikasi, dan uji batas gratis | 1 | P0 / L | Fadhil | PLAN-01 | Ready | Belum dibuat |
-| ENV-02 | Siapkan akun proyek dan penayangan otomatis | 1 | P0 / M | Fadhil | ENV-01 | Backlog | Belum dibuat |
-| DATA-01 | Skema database, migrasi, dan data contoh | 1 | P0 / L | Mirza | ENV-01 | Backlog | Belum dibuat |
-| DATA-02 | Unggah, kompresi, dan penyajian foto | 1 | P0 / M | Fadhil | ENV-01, DATA-01 | Backlog | Belum dibuat |
-| UI-01 | Token desain, navigasi, dan komponen dasar | 1 | P0 / L | Mirza | ENV-01 | Backlog | Belum dibuat |
-| UI-02 | Halaman Beranda | 1 | P0 / M | Mirza | UI-01, DATA-01 | Backlog | Belum dibuat |
-| UI-03 | Halaman Jelajahi, pencarian, dan filter kategori | 1 | P0 / M | Mirza | UI-01, DATA-01 | Backlog | Belum dibuat |
-| UI-04 | Halaman Profil usaha dan Semua menu | 1 | P0 / L | Mirza | UI-01, DATA-01, DATA-02 | Backlog | Belum dibuat |
-| UI-05 | Halaman Tersimpan, Akun tamu, dan Tentang | 1 | P1 / M | Mirza | UI-01, UI-04 | Backlog | Belum dibuat |
-| AUTH-01 | Login Google untuk admin terdaftar | 1 | P0 / L | Fadhil | ENV-01, ENV-02, DATA-01 | Backlog | Belum dibuat |
-| ADM-01 | Daftar, tambah, dan ubah UMKM oleh admin | 1 | P0 / L | Fadhil | AUTH-01, DATA-02, UI-01 | Backlog | Belum dibuat |
-| ADM-02 | Sembunyikan usaha dan halaman Riwayat | 1 | P1 / M | Fadhil | ADM-01 | Backlog | Belum dibuat |
-| ADM-03 | Kelola admin | 1 | P1 / S | Fadhil | AUTH-01 | Backlog | Belum dibuat |
-| QA-01 | Uji di HP Android murah dan bekukan prototipe | 1 | P0 / M | Mirza | UI-02, UI-03, UI-04, UI-05, ADM-01 | Backlog | Belum dibuat |
-| COM-01 | Video perkenalan dan cuplikan prototipe | 1 | P1 / S | Mirza | QA-01 | Backlog | Belum dibuat |
-| BRAND-01 | Logo Etalase dan izin pemakaian lambang | 2 | P1 / S | Fadhil | PLAN-01 | Ready | Belum dibuat |
-| ADM-04 | Antrean pengajuan dan keputusan admin | 2 | P0 / L | Fadhil | ADM-02, DATA-01 | Backlog | Belum dibuat |
-| MIT-01 | Formulir pendaftaran mitra 3 langkah tanpa akun | 2 | P0 / L | Mirza | UI-01, DATA-02, ADM-04 | Backlog | Belum dibuat |
-| MIT-02 | Ubah data lewat tautan khusus | 2 | P0 / L | Fadhil | MIT-01, ADM-04 | Backlog | Belum dibuat |
-| MIT-03 | Penyaring spam pada formulir publik | 2 | P1 / S | Fadhil | MIT-01 | Backlog | Belum dibuat |
-| DATA-03 | Impor dan ekspor spreadsheet | 2 | P0 / M | Mirza | ADM-01 | Backlog | Belum dibuat |
-| DATA-04 | Pendataan lapangan dan foto 15 sampai 25 UMKM | 2 | P0 / L | Lintang | DATA-03 | Backlog | Belum dibuat |
-| DATA-05 | Pemeriksaan data asli sebelum tayang | 3 | P0 / M | Lintang | DATA-04, ADM-04 | Backlog | Belum dibuat |
-| SEO-01 | SEO lokal dan pratinjau tautan | 3 | P1 / M | Mirza | UI-04, ENV-02 | Backlog | Belum dibuat |
-| QR-01 | QR beranda dan QR per usaha | 3 | P0 / S | Mirza | UI-04, ENV-02 | Backlog | Belum dibuat |
-| SEC-01 | Pemeriksaan keamanan dan privasi | 3 | P0 / M | Fadhil | MIT-02, MIT-03, ADM-03, DATA-03 | Backlog | Belum dibuat |
-| OPS-01 | Panduan pengurus, cadangan, dan pemulihan | 3 | P0 / M | Mirza | ADM-04, DATA-03 | Backlog | Belum dibuat |
-| QA-02 | Uji menyeluruh dan gladi bersih | 3 | P0 / M | Fadhil | DATA-05, SEO-01, QR-01, SEC-01, OPS-01 | Backlog | Belum dibuat |
-| OPS-02 | Peluncuran dan serah terima | 3 | P0 / S | Fadhil | QA-02 | Backlog | Belum dibuat |
-| QA-03 | Evaluasi dan perbaikan setelah peluncuran | 4 | P1 / M | Lintang | OPS-02 | Backlog | Belum dibuat |
-| OPS-03 | Serah terima akun dan kepemilikan | 4 | P0 / S | Fadhil | OPS-02, OPS-01 | Backlog | Belum dibuat |
-| AUTH-02 | Login Google opsional untuk pengunjung dan mitra | 4 | P2 / L | Fadhil | AUTH-01, UI-05, MIT-02 | Backlog | Belum dibuat |
+| PLAN-01 | Baseline perencanaan dan alur kerja repository | 1 | P0 / M | Fadhil | - | In review | [#1](https://github.com/rizqy-fadhil/etalase-karangturi/issues/1) |
+| ENV-01 | Tetapkan teknologi, buat kerangka aplikasi, dan uji batas gratis | 1 | P0 / L | Fadhil | PLAN-01 | Ready | [#2](https://github.com/rizqy-fadhil/etalase-karangturi/issues/2) |
+| ENV-02 | Siapkan akun proyek dan penayangan otomatis | 1 | P0 / M | Fadhil | ENV-01 | Backlog | [#3](https://github.com/rizqy-fadhil/etalase-karangturi/issues/3) |
+| DATA-01 | Skema database, migrasi, dan data contoh | 1 | P0 / L | Mirza | ENV-01 | Backlog | [#4](https://github.com/rizqy-fadhil/etalase-karangturi/issues/4) |
+| DATA-02 | Unggah, kompresi, dan penyajian foto | 1 | P0 / M | Fadhil | ENV-01, DATA-01 | Backlog | [#5](https://github.com/rizqy-fadhil/etalase-karangturi/issues/5) |
+| UI-01 | Token desain, navigasi, dan komponen dasar | 1 | P0 / L | Mirza | ENV-01 | Backlog | [#6](https://github.com/rizqy-fadhil/etalase-karangturi/issues/6) |
+| UI-02 | Halaman Beranda | 1 | P0 / M | Mirza | UI-01, DATA-01 | Backlog | [#7](https://github.com/rizqy-fadhil/etalase-karangturi/issues/7) |
+| UI-03 | Halaman Jelajahi, pencarian, dan filter kategori | 1 | P0 / M | Mirza | UI-01, DATA-01 | Backlog | [#8](https://github.com/rizqy-fadhil/etalase-karangturi/issues/8) |
+| UI-04 | Halaman Profil usaha dan Semua menu | 1 | P0 / L | Mirza | UI-01, DATA-01, DATA-02 | Backlog | [#9](https://github.com/rizqy-fadhil/etalase-karangturi/issues/9) |
+| UI-05 | Halaman Tersimpan, Akun tamu, dan Tentang | 1 | P1 / M | Mirza | UI-01, UI-04 | Backlog | [#10](https://github.com/rizqy-fadhil/etalase-karangturi/issues/10) |
+| AUTH-01 | Login Google untuk admin terdaftar | 1 | P0 / L | Fadhil | ENV-01, ENV-02, DATA-01 | Backlog | [#11](https://github.com/rizqy-fadhil/etalase-karangturi/issues/11) |
+| ADM-01 | Daftar, tambah, dan ubah UMKM oleh admin | 1 | P0 / L | Fadhil | AUTH-01, DATA-02, UI-01 | Backlog | [#12](https://github.com/rizqy-fadhil/etalase-karangturi/issues/12) |
+| ADM-02 | Sembunyikan usaha dan halaman Riwayat | 1 | P1 / M | Fadhil | ADM-01 | Backlog | [#13](https://github.com/rizqy-fadhil/etalase-karangturi/issues/13) |
+| ADM-03 | Kelola admin | 1 | P1 / S | Fadhil | AUTH-01 | Backlog | [#14](https://github.com/rizqy-fadhil/etalase-karangturi/issues/14) |
+| QA-01 | Uji di HP Android murah dan bekukan prototipe | 1 | P0 / M | Mirza | UI-02, UI-03, UI-04, UI-05, ADM-01 | Backlog | [#15](https://github.com/rizqy-fadhil/etalase-karangturi/issues/15) |
+| COM-01 | Video perkenalan dan cuplikan prototipe | 1 | P1 / S | Mirza | QA-01 | Backlog | [#16](https://github.com/rizqy-fadhil/etalase-karangturi/issues/16) |
+| BRAND-01 | Logo Etalase dan izin pemakaian lambang | 2 | P1 / S | Fadhil | PLAN-01 | Ready | [#17](https://github.com/rizqy-fadhil/etalase-karangturi/issues/17) |
+| ADM-04 | Antrean pengajuan dan keputusan admin | 2 | P0 / L | Fadhil | ADM-02, DATA-01 | Backlog | [#18](https://github.com/rizqy-fadhil/etalase-karangturi/issues/18) |
+| MIT-01 | Formulir pendaftaran mitra 3 langkah tanpa akun | 2 | P0 / L | Mirza | UI-01, DATA-02, ADM-04 | Backlog | [#19](https://github.com/rizqy-fadhil/etalase-karangturi/issues/19) |
+| MIT-02 | Ubah data lewat tautan khusus | 2 | P0 / L | Fadhil | MIT-01, ADM-04 | Backlog | [#20](https://github.com/rizqy-fadhil/etalase-karangturi/issues/20) |
+| MIT-03 | Penyaring spam pada formulir publik | 2 | P1 / S | Fadhil | MIT-01 | Backlog | [#21](https://github.com/rizqy-fadhil/etalase-karangturi/issues/21) |
+| DATA-03 | Impor dan ekspor spreadsheet | 2 | P0 / M | Mirza | ADM-01 | Backlog | [#22](https://github.com/rizqy-fadhil/etalase-karangturi/issues/22) |
+| DATA-04 | Pendataan lapangan dan foto 15 sampai 25 UMKM | 2 | P0 / L | Lintang | DATA-03 | Backlog | [#23](https://github.com/rizqy-fadhil/etalase-karangturi/issues/23) |
+| DATA-05 | Pemeriksaan data asli sebelum tayang | 3 | P0 / M | Lintang | DATA-04, ADM-04 | Backlog | [#24](https://github.com/rizqy-fadhil/etalase-karangturi/issues/24) |
+| SEO-01 | SEO lokal dan pratinjau tautan | 3 | P1 / M | Mirza | UI-04, ENV-02 | Backlog | [#25](https://github.com/rizqy-fadhil/etalase-karangturi/issues/25) |
+| QR-01 | QR beranda dan QR per usaha | 3 | P0 / S | Mirza | UI-04, ENV-02 | Backlog | [#26](https://github.com/rizqy-fadhil/etalase-karangturi/issues/26) |
+| SEC-01 | Pemeriksaan keamanan dan privasi | 3 | P0 / M | Fadhil | MIT-02, MIT-03, ADM-03, DATA-03 | Backlog | [#27](https://github.com/rizqy-fadhil/etalase-karangturi/issues/27) |
+| OPS-01 | Panduan pengurus, cadangan, dan pemulihan | 3 | P0 / M | Mirza | ADM-04, DATA-03 | Backlog | [#28](https://github.com/rizqy-fadhil/etalase-karangturi/issues/28) |
+| QA-02 | Uji menyeluruh dan gladi bersih | 3 | P0 / M | Fadhil | DATA-05, SEO-01, QR-01, SEC-01, OPS-01 | Backlog | [#29](https://github.com/rizqy-fadhil/etalase-karangturi/issues/29) |
+| OPS-02 | Peluncuran dan serah terima | 3 | P0 / S | Fadhil | QA-02 | Backlog | [#30](https://github.com/rizqy-fadhil/etalase-karangturi/issues/30) |
+| QA-03 | Evaluasi dan perbaikan setelah peluncuran | 4 | P1 / M | Lintang | OPS-02 | Backlog | [#31](https://github.com/rizqy-fadhil/etalase-karangturi/issues/31) |
+| OPS-03 | Serah terima akun dan kepemilikan | 4 | P0 / S | Fadhil | OPS-02, OPS-01 | Backlog | [#32](https://github.com/rizqy-fadhil/etalase-karangturi/issues/32) |
+| AUTH-02 | Login Google opsional untuk pengunjung dan mitra | 4 | P2 / L | Fadhil | AUTH-01, UI-05, MIT-02 | Backlog | [#33](https://github.com/rizqy-fadhil/etalase-karangturi/issues/33) |
 
 Status terbaru mengikuti label dan keadaan issue di GitHub. Tabel ini diperbarui saat scope berubah.
 
