@@ -1,6 +1,6 @@
 # Kontrak halaman dan API
 
-Status: rancangan awal. Alamat dapat berubah sampai issue terkait selesai, kecuali alamat profil usaha yang harus tetap setelah QR dicetak.
+Alamat dapat berubah sampai issue terkait selesai, kecuali alamat profil usaha yang harus tetap setelah QR dicetak.
 
 ## Halaman
 
@@ -16,9 +16,9 @@ Status: rancangan awal. Alamat dapat berubah sampai issue terkait selesai, kecua
 | `/daftar` | Pendaftaran 3 langkah | Umum |
 | `/ubah/{token}` | Ubah data usaha | Pemegang tautan khusus |
 | `/admin/pengajuan` | Antrean dan pemeriksaan | Admin |
-| `/admin/umkm` | Daftar, tambah, dan ubah usaha | Admin |
+| `/admin/umkm`, `/admin/umkm/tambah`, `/admin/umkm/{id}`, `/admin/umkm/{id}/ubah` | Daftar, tambah, dan ubah usaha | Admin |
 | `/admin/riwayat` | Riwayat | Admin |
-| `/admin/kelola` | Kelola admin | Admin |
+| `/admin/akun` dan `/admin/kelola` | Akun dan kelola admin | Admin |
 
 ## Endpoint
 
@@ -35,7 +35,8 @@ Status: rancangan awal. Alamat dapat berubah sampai issue terkait selesai, kecua
 | `POST /api/admin/pengajuan/{id}/keputusan` | Setujui, minta perbaikan, atau tolak | Admin |
 | `POST /api/admin/usaha` dan `PUT /api/admin/usaha/{id}` | Tambah dan ubah usaha | Admin |
 | `POST /api/admin/usaha/{id}/status` | Tayangkan atau sembunyikan | Admin |
-| `POST /api/admin/usaha/{id}/tautan` | Buat ulang atau cabut tautan khusus | Admin |
+| `POST` dan `DELETE /api/admin/usaha/{id}/tautan` | Buat ulang atau cabut tautan khusus | Admin |
+| `POST /api/admin/pengajuan/{id}/tautan` | Buat ulang tautan perbaikan pendaftaran | Admin |
 | `POST /api/admin/admin` dan `POST /api/admin/admin/{id}/keluarkan` | Kelola admin | Admin |
 | `POST /api/admin/impor?pratinjau=1` | Memeriksa atau menjalankan impor | Admin |
 | `GET /api/admin/ekspor` | Mengunduh spreadsheet | Admin |
@@ -62,6 +63,8 @@ Status: rancangan awal. Alamat dapat berubah sampai issue terkait selesai, kecua
 | `SUDAH_BERUBAH` | 409 | Data sudah diubah atau diputuskan orang lain |
 | `TERLALU_BESAR` | 413 | Kiriman melebihi batas ukuran |
 | `TERLALU_SERING` | 429 | Kiriman dibatasi sementara |
+
+Setiap permintaan selain `GET` harus membawa header `Origin` dari situs yang sama.
 
 Galat server tidak menampilkan detail teknis ke pengguna.
 

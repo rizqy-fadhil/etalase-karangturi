@@ -42,7 +42,13 @@ Akun Cloudflare belum diperlukan. Aplikasi dan database D1 berjalan di laptop.
 | `uji` | Mencoba sebelum tayang | `etalase-karangturi-uji` |
 | `production` | Website asli | `etalase-karangturi` |
 
-Nama Worker dan database diatur di `cloudflare.config.ts`. Belum ada variabel rahasia. Nanti nilainya ditulis di `.dev.vars` yang tidak ikut di-commit.
+Nama Worker dan database diatur di `cloudflare.config.ts`.
+
+## Masuk sebagai admin di laptop
+
+Buka http://localhost:4321/masuk, lalu pilih akun contoh. `admin1@contoh.id` dan `admin2@contoh.id` adalah pengurus, `warga@contoh.id` bukan. Tombol ini tidak ada di hasil build.
+
+Untuk mencoba login Google sungguhan, salin `.dev.vars.example` menjadi `.dev.vars` lalu isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`. Berkas `.dev.vars` tidak ikut di-commit. Tanpa berkas itu, muncul peringatan `Missing required secrets` yang boleh diabaikan.
 
 ## Masalah umum
 
