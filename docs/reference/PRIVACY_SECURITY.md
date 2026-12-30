@@ -26,13 +26,16 @@ Aturan yang sama berlaku untuk issue, pull request, dan screenshot. Bila terlanj
 | Bagian | Aturan |
 | --- | --- |
 | Izin | Diperiksa di server pada setiap permintaan |
-| Sesi admin | Cookie HttpOnly, Secure, dan SameSite; dapat dicabut |
-| Login Google | Memeriksa state, penerima token, dan email terverifikasi |
+| Sesi | Cookie HttpOnly, Secure, dan SameSite, berlaku 30 hari; izin admin diperiksa ulang setiap permintaan |
+| Login Google | Memeriksa state, PKCE, penerima token, dan email terverifikasi |
+| Kiriman dari situs lain | Ditolak dengan memeriksa header Origin |
+| Skrip | Content Security Policy hanya mengizinkan skrip dan gaya milik website ini |
 | Tautan khusus | Token acak minimal 128 bit, hanya hash yang disimpan, tidak dicatat di log |
 | Halaman `/ubah` dan `/admin` | Tidak diindeks, tidak di-cache bersama, tanpa meneruskan referrer |
 | Isian teks | Ditampilkan sebagai teks biasa, tidak pernah sebagai HTML |
 | Unggahan | Jenis berkas diperiksa dari isinya, ukuran dibatasi, metadata dihapus |
-| Formulir publik | Pembatasan kiriman dan kolom jebakan |
+| Formulir publik | Kolom jebakan, serta paling banyak 20 kiriman dan 300 foto per jam dari satu jaringan. Alamat jaringan hanya disimpan sebagai hash yang berganti setiap jam. Admin tidak dibatasi |
+| Foto | Foto usaha yang disembunyikan tidak dapat dibuka. Foto yang belum disetujui hanya dapat dibuka lewat ID acaknya |
 | Ekspor | Hanya admin; sel yang diawali tanda rumus diamankan |
 
 ## Melaporkan masalah
