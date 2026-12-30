@@ -11,6 +11,8 @@ Status: dicoba di Linux dengan Node.js 22.24 pada 30 Desember 2026. `npm install
    git clone https://github.com/rizqy-fadhil/etalase-karangturi.git
    cd etalase-karangturi
    npm install
+   npm run db:migrate
+   npm run db:seed
    npm run dev
    ```
 
@@ -25,18 +27,20 @@ Akun Cloudflare belum diperlukan. Aplikasi dan database D1 berjalan di laptop.
 | --- | --- |
 | `npm run dev` | Menjalankan aplikasi dengan data lokal |
 | `npm run db:migrate` | Menerapkan migrasi dari `database/migrations/` ke database lokal |
+| `npm run db:seed` | Mengisi database lokal dengan 8 usaha contoh. Data lokal sebelumnya diganti |
+| `npm run test:browser` | Memasang ulang data contoh, lalu menjalankan test browser. Butuh Google Chrome |
 | `npm run check` | Lint, pemeriksaan tipe, test, dan build sekaligus |
 | `npm run build` | Build mode produksi |
-| `npm run build:uji` | Build mode uji, endpoint percobaan menyala |
+| `npm run build:uji` | Build mode uji |
 | `npm run preview` | Membuka hasil build |
 
 ## Mode
 
-| Mode | Nama Worker | Endpoint percobaan |
+| Mode | Dipakai untuk | Worker dan database |
 | --- | --- | --- |
-| `development` | `etalase-karangturi-uji`, database lokal | Menyala |
-| `uji` | `etalase-karangturi-uji` | Menyala |
-| `production` | `etalase-karangturi` | Mati |
+| `development` | Laptop | Database lokal |
+| `uji` | Mencoba sebelum tayang | `etalase-karangturi-uji` |
+| `production` | Website asli | `etalase-karangturi` |
 
 Nama Worker dan database diatur di `cloudflare.config.ts`. Belum ada variabel rahasia. Nanti nilainya ditulis di `.dev.vars` yang tidak ikut di-commit.
 
@@ -51,6 +55,6 @@ Nama Worker dan database diatur di `cloudflare.config.ts`. Belum ada variabel ra
 
 ## Mengulang database lokal
 
-Hentikan aplikasi, hapus folder `.cloudflare/state`, lalu jalankan `npm run db:migrate`.
+Hentikan aplikasi, hapus folder `.cloudflare/state`, lalu jalankan `npm run db:migrate` dan `npm run db:seed`.
 
 [Indeks guides](README.md) · [Beranda dokumentasi](../README.md)

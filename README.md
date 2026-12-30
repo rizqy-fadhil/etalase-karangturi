@@ -77,6 +77,8 @@ Kerangka aplikasi memakai Astro, Cloudflare Workers, dan D1. Perlu [Node.js](htt
 git clone https://github.com/rizqy-fadhil/etalase-karangturi.git
 cd etalase-karangturi
 npm install
+npm run db:migrate
+npm run db:seed
 npm run dev
 ```
 
@@ -97,10 +99,9 @@ etalase-karangturi/
 │   ├── operations/      # Penayangan, cadangan, dan serah terima
 │   ├── planning/        # PRD, backlog, sprint, keputusan, dan test plan
 │   └── reference/       # Arsitektur, model data, API, desain, dan privasi
-├── database/            # Migrasi D1
+├── database/            # Migrasi D1 dan data contoh
 ├── public/images/
 │   ├── banner/          # Gambar banner beranda (contoh)
-│   ├── contoh/          # Foto produk contoh untuk pengembangan
 │   └── logo/            # Logo kelompok KKN dan lambang Kabupaten Gresik
 ├── src/                 # Kode aplikasi Astro
 ├── tests/               # Pengujian otomatis
