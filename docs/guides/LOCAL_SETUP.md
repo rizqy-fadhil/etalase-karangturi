@@ -28,6 +28,7 @@ Akun Cloudflare belum diperlukan. Aplikasi dan database D1 berjalan di laptop.
 | `npm run dev` | Menjalankan aplikasi dengan data lokal |
 | `npm run db:migrate` | Menerapkan migrasi dari `database/migrations/` ke database lokal |
 | `npm run db:seed` | Mengisi database lokal dengan 8 usaha contoh. Data lokal sebelumnya diganti |
+| `npm run db:pulihkan` | Mengisi database kosong dari berkas cadangan, lihat [cadangan dan pemulihan](../operations/BACKUP_RESTORE.md) |
 | `npm run test:browser` | Memasang ulang data contoh, lalu menjalankan test browser. Butuh Google Chrome |
 | `npm run check` | Lint, pemeriksaan tipe, test, dan build sekaligus |
 | `npm run build` | Build mode produksi |
@@ -42,7 +43,7 @@ Akun Cloudflare belum diperlukan. Aplikasi dan database D1 berjalan di laptop.
 | `uji` | Mencoba sebelum tayang | `etalase-karangturi-uji` |
 | `production` | Website asli | `etalase-karangturi` |
 
-Nama Worker dan database diatur di `cloudflare.config.ts`.
+Nama Worker dan database diatur di `cloudflare.config.ts`. Setiap pull request diperiksa otomatis oleh `.github/workflows/periksa.yml`.
 
 ## Masuk sebagai admin di laptop
 

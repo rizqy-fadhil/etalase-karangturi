@@ -44,7 +44,10 @@ QRIS tidak wajib. Tulis metode bayar yang memang dipakai.
 
 ## Setelah berkunjung
 
-- Masukkan data di hari yang sama.
+- Masukkan data di hari yang sama, lewat **Tambah UMKM** di panel admin atau lewat spreadsheet.
+- Untuk spreadsheet, pakai templat dari panel admin: **Akun**, **Data dan cadangan**, **templat ini**. Satu baris untuk satu produk, dan baris produk berikutnya cukup mengosongkan kolom usaha.
+- Tulis jam buka seperti `Senin sampai Jumat 08.00-17.00; Sabtu 08.00-12.00`. Isi kolom Persetujuan dengan `Ya` hanya bila pemilik sudah setuju.
+- Setelah impor, tambahkan foto lewat **Ubah data**, lalu tekan **Tayangkan lagi**. Usaha tanpa foto tidak bisa ditayangkan.
 - Simpan foto dengan nama `nama-usaha_nama-produk_1`.
 - Simpan data di spreadsheet dan folder milik tim. Jangan mengunggahnya ke repository atau issue.
 
