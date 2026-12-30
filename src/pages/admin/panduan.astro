@@ -103,7 +103,7 @@ import Admin from '../../layouts/Admin.astro';
     }
 
     /* Gambar yang mengapung tidak boleh terpotong ke halaman berikutnya. */
-    .panduan h2:nth-of-type(3) {
+    .panduan h2:is(:nth-of-type(3), :nth-of-type(5)) {
       break-before: page;
     }
 
