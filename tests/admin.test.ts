@@ -22,8 +22,8 @@ import type { IsiUsaha } from '../src/lib/usaha/tipe';
 import { dbUji, idFoto, isiFoto, WAKTU } from './bantuan/db';
 import { isian } from './bantuan/isian';
 
-const A: Admin = { id: 'a1', email: 'satu@contoh.id', nama: 'Satu' };
-const B: Admin = { id: 'a2', email: 'dua@contoh.id', nama: 'Dua' };
+const A: Admin = { id: 'a1', identitas: 'satu@contoh.id', nama: 'Satu' };
+const B: Admin = { id: 'a2', identitas: 'dua@contoh.id', nama: 'Dua' };
 const PEMILIK = 'pemilik@contoh.id';
 let db: D1Database;
 let isi: IsiUsaha;
@@ -32,8 +32,8 @@ beforeEach(async () => {
   db = dbUji();
   for (const admin of [A, B]) {
     await db
-      .prepare('INSERT INTO admin (id, email, nama, dibuat_pada) VALUES (?, ?, ?, ?)')
-      .bind(admin.id, admin.email, admin.nama, WAKTU)
+      .prepare('INSERT INTO admin (id, identitas, nama, dibuat_pada) VALUES (?, ?, ?, ?)')
+      .bind(admin.id, admin.identitas, admin.nama, WAKTU)
       .run();
   }
   await isiFoto(db, idFoto(1));
@@ -120,8 +120,8 @@ describe('pengajuan', () => {
     await mulaiSesi(db, { googleId: 'g9', email: PEMILIK, nama: 'Pemilik' });
     const { id: penggunaId } = (await db.prepare('SELECT id FROM pengguna').first<{ id: string }>())!;
     const id = await kirimPendaftaran(db, PEMILIK, isi);
-    await hapusAkun(db, { id: penggunaId, email: PEMILIK, nama: 'Pemilik' });
-    expect((await bacaPengajuan(db, id))!.email).toBeNull();
+    await hapusAkun(db, { id: penggunaId, identitas: PEMILIK, nama: 'Pemilik' });
+    expect((await bacaPengajuan(db, id))!.identitas).toBeNull();
     await putuskan(db, A, id, setuju);
     expect(await daftarUsaha(db)).toHaveLength(1);
     expect(await usahaSaya(db, PEMILIK)).toEqual([]);
@@ -166,7 +166,7 @@ describe('pengajuan', () => {
 
 describe('akun pemilik', () => {
   it('dihubungkan admin saat menambah usaha atau setelahnya, lalu bisa dilepas', async () => {
-    const id = await tambahUsaha(db, A, isi, { persetujuanPada: WAKTU, catatanAdmin: null, emailPemilik: PEMILIK });
+    const id = await tambahUsaha(db, A, isi, { persetujuanPada: WAKTU, catatanAdmin: null, identitasPemilik: PEMILIK });
     expect(await milikSaya(db, PEMILIK, id)).toBe(true);
     await expect(ubahAkunUsaha(db, A, id, PEMILIK, true)).rejects.toThrow(Bentrok);
     await ubahAkunUsaha(db, A, id, 'anak@contoh.id', true);
@@ -179,7 +179,7 @@ describe('akun pemilik', () => {
 describe('admin', () => {
   it('mempertahankan minimal dua admin dan langsung mencabut akses (T-12, T-16)', async () => {
     expect(await keluarkanAdmin(db, A, B.id)).toMatch(/dua admin/);
-    await tambahAdmin(db, A, { nama: 'Tiga', email: 'Tiga@Contoh.id' });
+    await tambahAdmin(db, A, { nama: 'Tiga', identitas: 'Tiga@Contoh.id' });
     const token = await mulaiSesi(db, { googleId: 'g3', email: 'tiga@contoh.id', nama: 'Tiga' });
     expect((await bacaSesi(db, token))?.admin?.nama).toBe('Tiga');
     const tiga = (await daftarAdmin(db)).find((admin) => admin.nama === 'Tiga')!;
@@ -191,6 +191,6 @@ describe('admin', () => {
   });
 
   it('menolak email yang sudah menjadi admin', async () => {
-    await expect(tambahAdmin(db, A, { nama: 'Dua lagi', email: 'DUA@contoh.id' })).rejects.toThrow(Bentrok);
+    await expect(tambahAdmin(db, A, { nama: 'Dua lagi', identitas: 'DUA@contoh.id' })).rejects.toThrow(Bentrok);
   });
 });

@@ -4,8 +4,8 @@ import type { BarisUsahaAdmin } from './usaha';
 import { jaga, jalankan, kini, type Db } from './umum';
 
 /** Akun yang dihubungkan boleh mengajukan perubahan untuk usaha ini. */
-export const perintahHubungkan = (db: Db, usahaId: string, email: string) =>
-  db.prepare('INSERT INTO usaha_akun (usaha_id, email, dibuat_pada) VALUES (?, ?, ?)').bind(usahaId, email, kini());
+export const perintahHubungkan = (db: Db, usahaId: string, identitas: string) =>
+  db.prepare('INSERT INTO usaha_akun (usaha_id, identitas, dibuat_pada) VALUES (?, ?, ?)').bind(usahaId, identitas, kini());
 
 const PALING_BANYAK = 200;
 
@@ -40,44 +40,44 @@ export async function ubahTersimpan(db: Db, penggunaId: string, tambah: string[]
   return daftar.results.map((baris) => baris.slug);
 }
 
-export async function usahaSaya(db: Db, email: string) {
+export async function usahaSaya(db: Db, identitas: string) {
   const { results } = await db
     .prepare(
       `SELECT u.id, u.nama, u.kategori, u.alamat, u.status,
         (SELECT foto_id FROM usaha_foto WHERE usaha_id = u.id ORDER BY urutan LIMIT 1) AS foto,
         (SELECT status FROM pengajuan WHERE usaha_id = u.id AND status IN ('menunggu', 'perlu_perbaikan')) AS perubahan
-      FROM usaha_akun a JOIN usaha u ON u.id = a.usaha_id WHERE a.email = ? ORDER BY u.nama`,
+      FROM usaha_akun a JOIN usaha u ON u.id = a.usaha_id WHERE a.identitas = ? ORDER BY u.nama`,
     )
-    .bind(email)
+    .bind(identitas)
     .all<BarisUsahaAdmin & { perubahan: 'menunggu' | 'perlu_perbaikan' | null }>();
   return results;
 }
 
-export const milikSaya = async (db: Db, email: string, usahaId: string) =>
-  Boolean(await db.prepare('SELECT 1 FROM usaha_akun WHERE usaha_id = ? AND email = ?').bind(usahaId, email).first());
+export const milikSaya = async (db: Db, identitas: string, usahaId: string) =>
+  Boolean(await db.prepare('SELECT 1 FROM usaha_akun WHERE usaha_id = ? AND identitas = ?').bind(usahaId, identitas).first());
 
 export async function akunUsaha(db: Db, usahaId: string) {
   const { results } = await db
-    .prepare('SELECT email FROM usaha_akun WHERE usaha_id = ? ORDER BY dibuat_pada')
+    .prepare('SELECT identitas FROM usaha_akun WHERE usaha_id = ? ORDER BY dibuat_pada')
     .bind(usahaId)
-    .all<{ email: string }>();
-  return results.map((baris) => baris.email);
+    .all<{ identitas: string }>();
+  return results.map((baris) => baris.identitas);
 }
 
-/** Gagal dengan Bentrok bila email sudah terhubung, atau belum terhubung saat dilepas. */
-export async function ubahAkunUsaha(db: Db, admin: Admin, usahaId: string, email: string, hubungkan: boolean) {
+/** Gagal dengan Bentrok bila akun sudah terhubung, atau belum terhubung saat dilepas. */
+export async function ubahAkunUsaha(db: Db, admin: Admin, usahaId: string, identitas: string, hubungkan: boolean) {
   const usaha = await db.prepare('SELECT nama, whatsapp FROM usaha WHERE id = ?').bind(usahaId).first<{ nama: string; whatsapp: string }>();
   if (!usaha) return null;
   await jalankan(db, [
-    ...jaga(db, 'SELECT count(*) = ? FROM usaha_akun WHERE usaha_id = ? AND email = ?', hubungkan ? 0 : 1, usahaId, email),
+    ...jaga(db, 'SELECT count(*) = ? FROM usaha_akun WHERE usaha_id = ? AND identitas = ?', hubungkan ? 0 : 1, usahaId, identitas),
     hubungkan
-      ? perintahHubungkan(db, usahaId, email)
-      : db.prepare('DELETE FROM usaha_akun WHERE usaha_id = ? AND email = ?').bind(usahaId, email),
+      ? perintahHubungkan(db, usahaId, identitas)
+      : db.prepare('DELETE FROM usaha_akun WHERE usaha_id = ? AND identitas = ?').bind(usahaId, identitas),
     catat(db, admin, {
       tindakan: hubungkan ? 'hubungkan_akun' : 'lepas_akun',
       usahaId,
       judul: usaha.nama,
-      sesudah: { teks: email },
+      sesudah: { teks: identitas },
     }),
   ]);
   return usaha;
@@ -86,8 +86,8 @@ export async function ubahAkunUsaha(db: Db, admin: Admin, usahaId: string, email
 /** Menghapus akun beserta sesi, daftar tersimpan, dan hubungannya dengan usaha. Data usaha tetap ada. */
 export async function hapusAkun(db: Db, pengguna: Pengguna) {
   await db.batch([
-    db.prepare('DELETE FROM usaha_akun WHERE email = ?').bind(pengguna.email),
-    db.prepare('UPDATE pengajuan SET email = NULL WHERE email = ?').bind(pengguna.email),
+    db.prepare('DELETE FROM usaha_akun WHERE identitas = ?').bind(pengguna.identitas),
+    db.prepare('UPDATE pengajuan SET identitas = NULL WHERE identitas = ?').bind(pengguna.identitas),
     db.prepare('DELETE FROM tersimpan WHERE pengguna_id = ?').bind(pengguna.id),
     db.prepare('DELETE FROM sesi WHERE pengguna_id = ?').bind(pengguna.id),
     db.prepare('DELETE FROM pengguna WHERE id = ?').bind(pengguna.id),

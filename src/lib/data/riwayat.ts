@@ -38,7 +38,7 @@ export const catat = (db: Db, admin: Admin, catatan: Catatan) =>
       VALUES (?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
-      `${admin.nama} (${admin.email})`,
+      `${admin.nama} (${admin.identitas})`,
       catatan.tindakan,
       catatan.usahaId ?? null,
       catatan.judul,

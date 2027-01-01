@@ -6,22 +6,22 @@ export const MINIMAL_ADMIN = 2;
 
 export async function daftarAdmin(db: Db) {
   const { results } = await db
-    .prepare('SELECT id, email, nama FROM admin WHERE aktif = 1 ORDER BY dibuat_pada, nama')
+    .prepare('SELECT id, identitas, nama FROM admin WHERE aktif = 1 ORDER BY dibuat_pada, nama')
     .all<Admin>();
   return results;
 }
 
-export async function tambahAdmin(db: Db, admin: Admin, baru: { email: string; nama: string }) {
-  const email = baru.email.toLowerCase();
+export async function tambahAdmin(db: Db, admin: Admin, baru: { identitas: string; nama: string }) {
+  const identitas = baru.identitas.toLowerCase();
   await jalankan(db, [
-    ...jaga(db, 'SELECT count(*) = 0 FROM admin WHERE email = ? AND aktif = 1', email),
+    ...jaga(db, 'SELECT count(*) = 0 FROM admin WHERE identitas = ? AND aktif = 1', identitas),
     db
       .prepare(
-        `INSERT INTO admin (id, email, nama, dibuat_pada) VALUES (?, ?, ?, ?)
-        ON CONFLICT (email) DO UPDATE SET aktif = 1, nama = excluded.nama`,
+        `INSERT INTO admin (id, identitas, nama, dibuat_pada) VALUES (?, ?, ?, ?)
+        ON CONFLICT (identitas) DO UPDATE SET aktif = 1, nama = excluded.nama`,
       )
-      .bind(idBaru(), email, baru.nama, kini()),
-    catat(db, admin, { tindakan: 'tambah_admin', judul: baru.nama, sesudah: { teks: email } }),
+      .bind(idBaru(), identitas, baru.nama, kini()),
+    catat(db, admin, { tindakan: 'tambah_admin', judul: baru.nama, sesudah: { teks: identitas } }),
   ]);
 }
 
@@ -29,9 +29,9 @@ export async function tambahAdmin(db: Db, admin: Admin, baru: { email: string; n
 export async function keluarkanAdmin(db: Db, admin: Admin, id: string): Promise<string | null> {
   if (id === admin.id) return 'Anda tidak bisa mengeluarkan diri sendiri. Minta admin lain melakukannya.';
   const tujuan = await db
-    .prepare('SELECT email, nama FROM admin WHERE id = ? AND aktif = 1')
+    .prepare('SELECT identitas, nama FROM admin WHERE id = ? AND aktif = 1')
     .bind(id)
-    .first<{ email: string; nama: string }>();
+    .first<{ identitas: string; nama: string }>();
   if (!tujuan) return 'Admin ini sudah dikeluarkan.';
   try {
     await jalankan(db, [
@@ -41,9 +41,9 @@ export async function keluarkanAdmin(db: Db, admin: Admin, id: string): Promise<
       ...jaga(db, 'SELECT count(*) FROM admin WHERE id = ? AND aktif = 1', admin.id),
       db.prepare('UPDATE admin SET aktif = 0 WHERE id = ?').bind(id),
       db
-        .prepare('DELETE FROM sesi WHERE pengguna_id IN (SELECT id FROM pengguna WHERE email = ?)')
-        .bind(tujuan.email),
-      catat(db, admin, { tindakan: 'keluarkan_admin', judul: tujuan.nama, sebelum: { teks: tujuan.email } }),
+        .prepare('DELETE FROM sesi WHERE pengguna_id IN (SELECT id FROM pengguna WHERE identitas = ?)')
+        .bind(tujuan.identitas),
+      catat(db, admin, { tindakan: 'keluarkan_admin', judul: tujuan.nama, sebelum: { teks: tujuan.identitas } }),
     ]);
     return null;
   } catch (sebab) {

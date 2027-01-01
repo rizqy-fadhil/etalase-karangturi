@@ -24,7 +24,7 @@ const daftar = await daftarAdmin(env.DB);
             <h2>
               {admin.nama} {admin.id === saya.id && '(Anda)'}
             </h2>
-            <p class="kecil">{admin.email}</p>
+            <p class="kecil">{admin.identitas}</p>
           </div>
           {admin.id !== saya.id && daftar.length > MINIMAL_ADMIN && (
             <button class="tombol garis" type="button" data-buka={`keluarkan-${i}`} aria-label={`Keluarkan ${admin.nama}`}>
@@ -59,7 +59,7 @@ const daftar = await daftarAdmin(env.DB);
         tombol="Keluarkan"
         bahaya
       >
-        <p>Akun {admin.email} langsung kehilangan akses ke panel admin.</p>
+        <p>Akun {admin.identitas} langsung kehilangan akses ke panel admin.</p>
       </AksiDialog>
     ))
   }

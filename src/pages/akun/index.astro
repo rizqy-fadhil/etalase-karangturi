@@ -11,7 +11,7 @@ import { tulisTanggal } from '../../lib/waktu';
 
 const { pengguna, admin } = Astro.locals;
 const [milik, pendaftaran] = pengguna
-  ? await Promise.all([usahaSaya(env.DB, pengguna.email), semuaPendaftaranSaya(env.DB, pengguna.email)])
+  ? await Promise.all([usahaSaya(env.DB, pengguna.identitas), semuaPendaftaranSaya(env.DB, pengguna.identitas)])
   : [[], []];
 const punya = milik.length + pendaftaran.length > 0;
 const LENCANA = {
@@ -46,7 +46,7 @@ const menu = [
       pengguna ? (
         <section class="kartu">
           <h2>{pengguna.nama}</h2>
-          <p class="kecil">{pengguna.email}</p>
+          <p class="kecil">{pengguna.identitas}</p>
         </section>
       ) : (
         <section class="kartu">

@@ -46,7 +46,7 @@ const STATUS = {
           {pengajuan.putaran > 1 && `, kiriman ke-${pengajuan.putaran}`}.
         </p>
         <p class="kecil pengirim">
-          {pengajuan.email ? `Dikirim dari akun ${pengajuan.email}.` : 'Akun pengirim sudah tidak ada.'}
+          {pengajuan.identitas ? `Dikirim dari akun ${pengajuan.identitas}.` : 'Akun pengirim sudah tidak ada.'}
         </p>
       </div>
       {pengajuan.catatan && (
@@ -86,7 +86,7 @@ const STATUS = {
               <button class="tombol" type="button" data-buka="setujui">
                 {setujui}
               </button>
-              {(perubahan || pengajuan.email) && (
+              {(perubahan || pengajuan.identitas) && (
                 <button class="tombol garis" type="button" data-buka="minta-perbaikan">
                   Minta perbaikan
                 </button>

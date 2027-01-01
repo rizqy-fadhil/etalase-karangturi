@@ -3,7 +3,7 @@ import { BookOpen, Database, Globe, LogOut, QrCode, Users } from '@lucide/astro'
 import DaftarMenu from '../../components/DaftarMenu.astro';
 import Admin from '../../layouts/Admin.astro';
 
-const { nama, email } = Astro.locals.admin!;
+const { nama, identitas } = Astro.locals.admin!;
 const menu = [
   { ke: '/admin/kelola', nama: 'Kelola admin', ket: 'Tambah atau keluarkan pengurus', ikon: Users },
   { ke: '/admin/data', nama: 'Data dan cadangan', ket: 'Unduh, impor, dan cadangkan', ikon: Database },
@@ -13,7 +13,7 @@ const menu = [
 ];
 ---
 
-<Admin judul={nama} ket={email} aktif="/admin/akun">
+<Admin judul={nama} ket={identitas} aktif="/admin/akun">
   <DaftarMenu menu={menu}>
     <li>
       <form method="post" action="/api/keluar">

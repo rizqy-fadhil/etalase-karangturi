@@ -10,7 +10,7 @@ import { periksaIsi } from '../src/lib/usaha/validasi';
 import { dbUji, idFoto, isiFoto, WAKTU } from './bantuan/db';
 import { isian } from './bantuan/isian';
 
-const A: Admin = { id: 'a1', email: 'satu@contoh.id', nama: 'Satu' };
+const A: Admin = { id: 'a1', identitas: 'satu@contoh.id', nama: 'Satu' };
 const baca = (teks: string): UsahaImpor[] => {
   const hasil = bacaSpreadsheet(teks);
   if ('galat' in hasil) throw new Error(hasil.galat);

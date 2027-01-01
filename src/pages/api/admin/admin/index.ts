@@ -13,7 +13,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
   if (!email) kolom.email = 'Isi email akun Google yang lengkap.';
   if (Object.keys(kolom).length) return isianSalah(kolom);
   try {
-    await tambahAdmin(env.DB, locals.admin!, { nama: nama!, email: email! });
+    await tambahAdmin(env.DB, locals.admin!, { nama: nama!, identitas: email! });
   } catch (sebab) {
     if (sebab instanceof Bentrok) return isianSalah({ email: 'Email ini sudah menjadi admin.' });
     throw sebab;

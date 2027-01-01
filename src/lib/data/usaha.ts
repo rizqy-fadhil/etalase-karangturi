@@ -200,14 +200,14 @@ export async function tambahUsaha(
   db: Db,
   admin: Admin,
   isi: IsiUsaha,
-  lain: { persetujuanPada: string; catatanAdmin: string | null; emailPemilik?: string | null },
+  lain: { persetujuanPada: string; catatanAdmin: string | null; identitasPemilik?: string | null },
 ) {
   const id = idBaru();
-  const { emailPemilik, ...usaha } = lain;
+  const { identitasPemilik, ...usaha } = lain;
   await denganSlug(db, isi.nama, (slug) =>
     jalankan(db, [
       ...perintahTambah(db, { id, slug, isi, ...usaha }),
-      ...(emailPemilik ? [perintahHubungkan(db, id, emailPemilik)] : []),
+      ...(identitasPemilik ? [perintahHubungkan(db, id, identitasPemilik)] : []),
       catat(db, admin, { tindakan: 'tambah', usahaId: id, judul: isi.nama, sesudah: isi }),
     ]),
   );

@@ -19,7 +19,7 @@ export const POST: APIRoute = ({ locals, request }) =>
     const id = await tambahUsaha(env.DB, locals.admin!, hasil.isi, {
       persetujuanPada: kini(),
       catatanAdmin: teksIsian(data.catatanAdmin, 500),
-      emailPemilik,
+      identitasPemilik: emailPemilik,
     });
     return Response.json({ id }, { status: 201 });
   });

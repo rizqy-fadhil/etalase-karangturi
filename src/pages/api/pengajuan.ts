@@ -9,6 +9,6 @@ export const POST: APIRoute = async (konteks) => {
   if (!pengguna) return belumMasuk();
   const kiriman = await terimaKiriman(env.DB, konteks, pengguna, true);
   if (kiriman instanceof Response) return kiriman;
-  await kirimPendaftaran(env.DB, pengguna.email, kiriman.isi);
+  await kirimPendaftaran(env.DB, pengguna.identitas, kiriman.isi);
   return Response.json({}, { status: 201 });
 };
