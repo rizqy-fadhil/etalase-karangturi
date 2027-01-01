@@ -33,3 +33,11 @@ export const buatSlug = (nama: string) =>
     .replace(/^-+|-+$/g, '')
     .slice(0, 60)
     .replace(/-+$/, '') || 'usaha';
+
+/** Misalnya "Admin Satu" menjadi "AS". */
+export const inisial = (nama: string) =>
+  nama
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((kata) => kata.charAt(0).toUpperCase())
+    .join('');

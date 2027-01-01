@@ -78,17 +78,22 @@ export async function semuaPendaftaranSaya(db: Db, identitas: string) {
 }
 
 /** Yang menunggu diurutkan dari yang paling lama, selain itu dari yang terbaru. */
-export async function daftarPengajuan(db: Db, status: StatusPengajuan[]) {
+export async function daftarPengajuan(db: Db, status: StatusPengajuan[], batas = 100) {
   const urut = status.includes('menunggu') ? 'dikirim_pada' : 'coalesce(diputuskan_pada, dikirim_pada) DESC';
   const { results } = await db
     .prepare(
       `SELECT ${KOLOM} FROM pengajuan WHERE status IN (SELECT value FROM json_each(?))
-      ORDER BY ${urut} LIMIT 100`,
+      ORDER BY ${urut} LIMIT ?`,
     )
-    .bind(JSON.stringify(status))
+    .bind(JSON.stringify(status), batas)
     .all<Record<string, unknown>>();
   return results.map(kePengajuan);
 }
+
+export const jumlahMenunggu = async (db: Db) =>
+  (await db
+    .prepare("SELECT count(*) AS jumlah FROM pengajuan WHERE status = 'menunggu'")
+    .first<number>('jumlah')) ?? 0;
 
 export async function jumlahPengajuan(db: Db) {
   const { results } = await db

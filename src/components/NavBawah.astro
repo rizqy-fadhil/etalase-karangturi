@@ -1,23 +1,13 @@
 ---
-import {
-  ClipboardCheck,
-  Heart,
-  History,
-  House,
-  Plus,
-  Search,
-  Store,
-  User,
-} from '@lucide/astro';
+import { Heart, House, Plus, Search, User } from '@lucide/astro';
 import Merek from './Merek.astro';
 
 interface Props {
   aktif?: string;
   sembunyiDiHp?: boolean;
-  admin?: boolean;
 }
 
-const { aktif, sembunyiDiHp, admin } = Astro.props;
+const { aktif, sembunyiDiHp } = Astro.props;
 const MENU = [
   { ke: '/', nama: 'Beranda', ikon: House },
   { ke: '/jelajahi', nama: 'Jelajahi', ikon: Search },
@@ -25,20 +15,13 @@ const MENU = [
   { ke: '/tersimpan', nama: 'Tersimpan', ikon: Heart },
   { ke: '/akun', nama: 'Akun', ikon: User },
 ];
-const MENU_ADMIN: typeof MENU = [
-  { ke: '/admin/pengajuan', nama: 'Pengajuan', ikon: ClipboardCheck },
-  { ke: '/admin/umkm', nama: 'UMKM', ikon: Store },
-  { ke: '/admin/riwayat', nama: 'Riwayat', ikon: History },
-  { ke: '/admin/akun', nama: 'Akun', ikon: User },
-];
-const menu = admin ? MENU_ADMIN : MENU;
 ---
 
-<nav aria-label={admin ? 'Menu pengurus' : 'Menu utama'} class:list={[{ 'sembunyi-hp': sembunyiDiHp }]}>
-  <a class="merek" href="/"><Merek /> Etalase Karangturi{admin && ', pengurus'}</a>
+<nav aria-label="Menu utama" class:list={[{ 'sembunyi-hp': sembunyiDiHp }]}>
+  <a class="merek" href="/"><Merek /> Etalase Karangturi</a>
   <ul>
     {
-      menu.map(({ ke, nama, ikon: Ikon, utama }) => (
+      MENU.map(({ ke, nama, ikon: Ikon, utama }) => (
         <li>
           <a href={ke} aria-current={aktif === ke ? 'page' : undefined} class:list={[{ utama }]}>
             <span class="ikon">
