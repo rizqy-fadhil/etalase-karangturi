@@ -124,6 +124,7 @@ a {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 button,
@@ -469,6 +470,14 @@ button {
   position: absolute;
   inset: 0;
   border-radius: 16px;
+}
+
+.baris .lencana {
+  margin-top: 6px;
+}
+
+.baris .tombol-simpan {
+  background: #ffe3ee;
 }
 
 .baris .aksi {

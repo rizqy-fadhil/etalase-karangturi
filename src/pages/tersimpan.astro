@@ -1,7 +1,6 @@
 ---
-import { Heart } from '@lucide/astro';
+import GambarBulat from '../components/GambarBulat.astro';
 import Kosong from '../components/Kosong.astro';
-import KotakInfo from '../components/KotakInfo.astro';
 import Publik from '../layouts/Publik.astro';
 ---
 
@@ -11,19 +10,23 @@ import Publik from '../layouts/Publik.astro';
     <div data-daftar aria-live="polite"><p class="kecil">Memuat usaha yang disimpan.</p></div>
     <div data-kosong hidden>
       <Kosong judul="Belum ada yang disimpan">
-        <Heart slot="ikon" size={44} aria-hidden="true" />
-        <p>Tekan gambar hati di halaman usaha untuk menyimpannya di sini.</p>
-        <a class="tombol lembut" href="/jelajahi">Jelajahi usaha</a>
+        <GambarBulat slot="ikon" gambar="rempeyek" warna="camilan" />
+        <p>Tekan tanda hati pada usaha yang Anda suka.</p>
+        <a class="tombol tinta" href="/jelajahi">Cari usaha</a>
       </Kosong>
     </div>
     <div data-gagal hidden>
       <Kosong judul="Belum bisa dimuat">
         <p>Periksa internet, lalu coba lagi. Usaha yang disimpan tidak hilang.</p>
-        <button class="tombol lembut" type="button" data-ulang>Coba lagi</button>
+        <button class="tombol tinta" type="button" data-ulang>Coba lagi</button>
       </Kosong>
     </div>
     <div data-info hidden>
-      <KotakInfo>Tersimpan di HP ini. Masuk kalau ingin membukanya di perangkat lain.</KotakInfo>
+      <section class="kartu">
+        <h2>Ganti HP, simpanan tetap ada</h2>
+        <p>Masuk ke akun agar daftar ini ikut ke HP lain.</p>
+        <p><a class="tombol tinta ringkas" href="/masuk?ke=/tersimpan">Masuk</a></p>
+      </section>
     </div>
     <noscript>Nyalakan JavaScript di browser untuk memakai halaman ini.</noscript>
   </div>
@@ -34,3 +37,20 @@ import Publik from '../layouts/Publik.astro';
 
   void muatTersimpan();
 </script>
+
+<style>
+  .kartu {
+    gap: 4px;
+    background: var(--langit-muda);
+  }
+
+  .kartu h2 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .kartu .tombol {
+    margin-top: 8px;
+  }
+</style>

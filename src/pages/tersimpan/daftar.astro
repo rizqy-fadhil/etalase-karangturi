@@ -1,6 +1,7 @@
 ---
 import { env } from 'cloudflare:workers';
 import BarisUsaha from '../../components/BarisUsaha.astro';
+import StatusBuka from '../../components/StatusBuka.astro';
 import TombolSimpan from '../../components/TombolSimpan.astro';
 import { usahaMenurutSlug } from '../../lib/data/publik';
 import { rupiah } from '../../lib/format';
@@ -15,9 +16,10 @@ const usaha = await usahaMenurutSlug(env.DB, slug);
   usaha.map((u) => (
     <BarisUsaha ke={`/usaha/${u.slug}`} foto={u.foto} kategori={u.kategori} nama={u.nama}>
       <p class="kecil">
-        {u.kategori}, {u.alamat}
+        {u.kategori}
+        {u.hargaMulai !== null && `, mulai ${rupiah(u.hargaMulai)}`}
       </p>
-      {u.hargaMulai !== null && <p class="harga">Mulai {rupiah(u.hargaMulai)}</p>}
+      <StatusBuka jam={u.jamBuka} />
       <TombolSimpan slot="aksi" slug={u.slug} nama={u.nama} />
     </BarisUsaha>
   ))

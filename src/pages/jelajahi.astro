@@ -1,6 +1,6 @@
 ---
 import { env } from 'cloudflare:workers';
-import { Search } from '@lucide/astro';
+import GambarBulat from '../components/GambarBulat.astro';
 import KartuUsaha from '../components/KartuUsaha.astro';
 import KolomCari from '../components/KolomCari.astro';
 import Kosong from '../components/Kosong.astro';
@@ -31,7 +31,7 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
 >
   <header>
     <div>
-      <h1>Jelajahi usaha</h1>
+      <h1>Jelajahi</h1>
       <KolomCari nilai={cari}>
         {kategori && <input type="hidden" name="kategori" value={kategori} />}
       </KolomCari>
@@ -52,9 +52,9 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
     {
       usaha.length ? (
         <div data-hasil>
-          <h2 data-jumlah aria-live="polite">
+          <p class="jumlah" data-jumlah aria-live="polite">
             {usaha.length} usaha
-          </h2>
+          </p>
           <ul class="kisi">
             {usaha.map((u, i) => (
               <li data-cari={`${u.nama}\n${u.kategori}\n${u.namaProduk}`.toLowerCase()}>
@@ -65,20 +65,20 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
         </div>
       ) : cari ? (
         <Kosong judul="Belum ada usaha yang cocok">
-          <Search slot="ikon" size={44} aria-hidden="true" />
+          <GambarBulat slot="ikon" gambar="es-siwalan" warna="minuman" />
           <p>
             Tidak ada hasil untuk "{cari}"{kategori && ` di ${kategori}`}. Coba kata yang lebih umum,
             misalnya "nasi" atau "makanan".
           </p>
-          <a class="tombol lembut" href="/jelajahi">
+          <a class="tombol tinta" href="/jelajahi">
             Lihat semua usaha
           </a>
         </Kosong>
       ) : (
         <Kosong judul={kategori ? `Belum ada usaha ${kategori}` : 'Belum ada usaha'}>
-          <Search slot="ikon" size={44} aria-hidden="true" />
-          <p>Punya usaha di Karangturi? Daftarnya gratis, cukup dengan akun Google.</p>
-          <a class="tombol lembut" href={kategori ? '/jelajahi' : '/daftar'}>
+          <GambarBulat slot="ikon" gambar="es-siwalan" warna="minuman" />
+          <p>Punya usaha di Karangturi? Mendaftar gratis.</p>
+          <a class="tombol tinta" href={kategori ? '/jelajahi' : '/daftar'}>
             {kategori ? 'Lihat semua usaha' : 'Daftarkan usaha'}
           </a>
         </Kosong>
@@ -88,12 +88,12 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
       !cari && usaha.length > 0 && (
         <div data-kosong aria-live="polite" hidden>
           <Kosong judul="Belum ada usaha yang cocok">
-            <Search slot="ikon" size={44} aria-hidden="true" />
+            <GambarBulat slot="ikon" gambar="es-siwalan" warna="minuman" />
             <p>
               Tidak ada hasil untuk "<span data-kata />"{kategori && ` di ${kategori}`}. Coba kata yang
               lebih umum, misalnya "nasi" atau "makanan".
             </p>
-            <a class="tombol lembut" href="/jelajahi">
+            <a class="tombol tinta" href="/jelajahi">
               Lihat semua usaha
             </a>
           </Kosong>
@@ -111,14 +111,13 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
 
 <style>
   header {
-    padding: 20px 16px 14px;
-    background: var(--putih);
+    padding: 28px 20px 8px;
   }
 
   header > div {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 16px;
     max-width: 992px;
     margin: 0 auto;
   }
@@ -127,12 +126,31 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    margin: -4px -16px;
-    padding: 4px 16px;
+    margin: -4px -20px;
+    padding: 4px 20px;
     scrollbar-width: none;
   }
 
   nav .pil {
     flex: none;
+  }
+
+  .isi {
+    padding-top: 12px;
+  }
+
+  .jumlah {
+    margin-bottom: 16px;
+    color: var(--redup);
+  }
+
+  @media (min-width: 768px) {
+    header {
+      padding: 40px 24px 8px;
+    }
+
+    header h1 {
+      font-size: 2.75rem;
+    }
   }
 </style>
