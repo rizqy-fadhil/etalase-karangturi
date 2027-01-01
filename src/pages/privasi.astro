@@ -15,7 +15,7 @@ import Publik from '../layouts/Publik.astro';
       Etalase Karangturi adalah katalog usaha warga Kelurahan Karangturi, Gresik. Website ini dapat
       dilihat tanpa akun, tidak memasang iklan, dan tidak menjual data Anda.
     </p>
-    <section class="kartu">
+    <section>
       <h2>Kalau Anda hanya melihat-lihat</h2>
       <p>
         Usaha yang Anda simpan tercatat di HP Anda sendiri. Kami tidak memasang pelacak pengunjung.
@@ -23,7 +23,7 @@ import Publik from '../layouts/Publik.astro';
         berlaku.
       </p>
     </section>
-    <section class="kartu">
+    <section>
       <h2>Kalau Anda mendaftarkan usaha</h2>
       <p>
         Nama usaha, foto, produk, harga, jam buka, alamat, nomor WhatsApp, dan media sosial tampil
@@ -36,7 +36,7 @@ import Publik from '../layouts/Publik.astro';
         bentuk kode yang disamarkan. Saat masuk, alamat jaringan Anda dihitung dengan cara yang sama.
       </p>
     </section>
-    <section class="kartu">
+    <section>
       <h2>Kalau Anda masuk dengan Google</h2>
       <p>
         Kami menerima nama, email, dan nomor pengenal akun Google Anda. Data itu hanya dipakai untuk
@@ -45,11 +45,11 @@ import Publik from '../layouts/Publik.astro';
       </p>
       <p>Data dari Google tidak dibagikan ke pihak lain dan tidak dipakai untuk iklan.</p>
     </section>
-    <section class="kartu">
+    <section>
       <h2>Di mana data disimpan</h2>
       <p>Data disimpan di layanan Cloudflare. Pengurus dapat mengunduh cadangannya.</p>
     </section>
-    <section class="kartu">
+    <section>
       <h2>Menghapus data</h2>
       <p>
         Akun Google dapat Anda hapus sendiri lewat menu <a href="/akun">Akun</a>, lalu Hapus akun.
@@ -66,16 +66,16 @@ import Publik from '../layouts/Publik.astro';
 </Publik>
 
 <style>
-  .kartu {
+  section {
+    display: grid;
     gap: 8px;
   }
 
   h2 {
-    font-size: 1rem;
-    font-weight: 700;
+    font-size: 1.0625rem;
   }
 
-  .kartu p {
-    color: var(--redup);
+  section p {
+    color: #4a4c5e;
   }
 </style>

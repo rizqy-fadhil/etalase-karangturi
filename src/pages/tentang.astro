@@ -1,4 +1,5 @@
 ---
+import { ChevronRight, Heart } from '@lucide/astro';
 import KepalaHalaman from '../components/KepalaHalaman.astro';
 import Publik from '../layouts/Publik.astro';
 ---
@@ -9,79 +10,91 @@ import Publik from '../layouts/Publik.astro';
   kanonik="/tentang"
   aktif="/akun"
 >
-  <KepalaHalaman judul="Tentang Etalase" kembali="/akun" />
+  <KepalaHalaman judul="Tentang Etalase" ket="Katalog usaha warga Kelurahan Karangturi, Gresik." kembali="/akun" />
   <div class="isi isi-sempit">
-    <div class="logo">
-      <img src="/images/logo/logo-bbk9-karangturi.png" alt="Logo KKN BBK 9 Karangturi" width="657" height="339" />
-      <img src="/images/logo/lambang-kabupaten-gresik.png" alt="Lambang Kabupaten Gresik" width="407" height="384" />
-    </div>
-    <h2>Etalase Karangturi</h2>
-    <p class="redup">
-      Katalog usaha warga Kelurahan Karangturi, Gresik. Dibuat oleh mahasiswa KKN BBK 9 Universitas
-      Airlangga supaya usaha di sekitar lebih mudah ditemukan.
-    </p>
-    <section class="kartu" id="bantuan">
-      <h3>Apakah berbayar?</h3>
-      <p>Tidak. Mendaftar dan melihat usaha gratis.</p>
-      <h3>Bagaimana cara membeli?</h3>
-      <p>Hubungi penjual lewat WhatsApp. Pembayaran langsung ke penjual, bukan lewat website ini.</p>
-      <h3>Siapa yang mengelola?</h3>
-      <p>Pengurus memeriksa setiap data sebelum tampil.</p>
-      <h3>Bagaimana mengubah data usaha saya?</h3>
-      <p>
-        Masuk dengan akun Google yang dipakai mendaftar, buka menu Akun, lalu pilih usaha Anda.
-        Perubahan tampil setelah diperiksa pengurus.
-      </p>
-      <h3>Bagaimana kalau tidak punya akun Google?</h3>
-      <p>
-        Temui pengurus atau mahasiswa KKN. Mereka bisa mendaftarkan usaha dan mengubah datanya untuk
-        Anda.
-      </p>
-      <h3>Data apa yang disimpan?</h3>
-      <p>
-        Data usaha yang tampil sudah disetujui pemiliknya. Nama pemilik hanya dapat dilihat
-        pengurus. Pemilik dapat meminta usahanya disembunyikan atau datanya dihapus.
-        Kalau Anda masuk dengan Google, nama, email, dan daftar tersimpan ikut disimpan sampai Anda
-        menghapus akun di menu Akun. Selengkapnya ada di <a href="/privasi">kebijakan privasi</a>.
-      </p>
+    <section id="bantuan">
+      <div>
+        <h2>Apakah berbayar?</h2>
+        <p>Tidak. Mendaftar dan melihat usaha gratis.</p>
+      </div>
+      <div>
+        <h2>Bagaimana cara membeli?</h2>
+        <p>Hubungi penjual lewat WhatsApp. Pembayaran langsung ke penjual, bukan lewat website ini.</p>
+      </div>
+      <div>
+        <h2>Siapa yang mengelola?</h2>
+        <p>Pengurus memeriksa setiap data sebelum tampil.</p>
+      </div>
+      <div>
+        <h2>Bagaimana mengubah data usaha saya?</h2>
+        <p>
+          Masuk dengan akun Google yang dipakai mendaftar, buka menu Akun, lalu pilih usaha Anda.
+          Perubahan tampil setelah diperiksa pengurus.
+        </p>
+      </div>
+      <div>
+        <h2>Bagaimana kalau tidak punya akun Google?</h2>
+        <p>
+          Temui pengurus atau mahasiswa KKN. Mereka bisa mendaftarkan usaha dan mengubah datanya untuk
+          Anda.
+        </p>
+      </div>
+      <div>
+        <h2>Data apa yang disimpan?</h2>
+        <p>
+          Data usaha yang tampil sudah disetujui pemiliknya. Nama pemilik hanya dapat dilihat
+          pengurus. Pemilik dapat meminta usahanya disembunyikan atau datanya dihapus.
+          Kalau Anda masuk dengan Google, nama, email, dan daftar tersimpan ikut disimpan sampai Anda
+          menghapus akun di menu Akun. Selengkapnya ada di <a href="/privasi">kebijakan privasi</a>.
+        </p>
+      </div>
     </section>
-    <a class="tombol" href="/daftar">Daftarkan usaha</a>
+    <a class="pembuat" href="/kredit">
+      <Heart size={20} aria-hidden="true" />
+      <span><strong>Siapa pembuat website ini?</strong>Kenalan dengan BBK 9 Karangturi</span>
+      <ChevronRight size={18} aria-hidden="true" />
+    </a>
   </div>
 </Publik>
 
 <style>
-  .logo {
+  #bantuan > div {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--garis);
+  }
+
+  h2 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  #bantuan p {
+    margin-top: 4px;
+    color: #4a4c5e;
+  }
+
+  .pembuat {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 24px;
+    background: var(--biru);
+    color: var(--putih);
+    font-size: 0.8125rem;
+    line-height: 1.4615;
+    text-decoration: none;
   }
 
-  .logo img {
-    width: auto;
-    height: 64px;
+  .pembuat span {
+    flex: 1;
   }
 
-  .isi > h2 {
-    font-size: 1.625rem;
-    font-weight: 800;
-    line-height: 1.3077;
-  }
-
-  h3 {
+  .pembuat strong {
+    display: block;
     font-size: 0.9375rem;
-    font-weight: 600;
-  }
-
-  .kartu {
-    gap: 4px;
-  }
-
-  .kartu h3:not(:first-child) {
-    margin-top: 12px;
-  }
-
-  .redup,
-  .kartu p {
-    color: var(--redup);
+    line-height: 1.4;
   }
 </style>
