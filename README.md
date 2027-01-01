@@ -8,9 +8,9 @@
 
 *Pembeli menemukan usaha di sekitar dan langsung menghubungi penjualnya lewat WhatsApp*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-0E4F6B?style=flat-square)](LICENSE)
-![Status](https://img.shields.io/badge/Status-Siap%20diuji-E9B949?style=flat-square)
-[![Desain](https://img.shields.io/badge/Desain-Figma-16698A?style=flat-square&logo=figma&logoColor=white)](https://www.figma.com/design/xA1V6FtV4cqFZ3LAUgiECP)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2B45E0?style=flat-square)](LICENSE)
+![Status](https://img.shields.io/badge/Status-Siap%20diuji-FFD94A?style=flat-square)
+[![Desain](https://img.shields.io/badge/Desain-Figma-1B1B2F?style=flat-square&logo=figma&logoColor=white)](https://www.figma.com/design/xA1V6FtV4cqFZ3LAUgiECP)
 
 [Overview](#overview) •
 [Fitur Utama](#fitur-utama) •
@@ -27,8 +27,12 @@
 <p align="center">
   <img src="docs/assets/aplikasi/beranda.webp" alt="Beranda" width="24%" />
   <img src="docs/assets/aplikasi/profil.webp" alt="Profil usaha" width="24%" />
-  <img src="docs/assets/aplikasi/daftar.webp" alt="Formulir mitra" width="24%" />
+  <img src="docs/assets/aplikasi/daftar.webp" alt="Ajakan mendaftar" width="24%" />
   <img src="docs/assets/aplikasi/admin.webp" alt="Panel admin" width="24%" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/aplikasi/ringkasan-laptop.webp" alt="Ringkasan pengurus di laptop" width="98%" />
 </p>
 
 <p align="center"><em>Tangkapan layar aplikasi dengan data fiktif dan foto contoh.</em></p>
@@ -47,10 +51,11 @@ Proyek ini dibuat mahasiswa KKN BBK 9 Universitas Airlangga dan dirancang untuk 
 | :--- | :--- |
 | **Katalog usaha** | Banner geser, enam kategori, pencarian usaha atau produk, dan status buka. |
 | **Profil usaha** | Foto, menu dan harga, jam buka, alamat, metode bayar, WhatsApp, dan Maps. |
-| **Pendaftaran usaha** | Pemilik masuk dengan Google lalu mengisi formulir tiga langkah. Warga tanpa akun Google dibantu admin. |
+| **Pendaftaran usaha** | Pemilik membuat akun dengan nomor WhatsApp dan kata sandi, atau memakai Google, lalu mengisi formulir tiga langkah. |
 | **Akun pemilik** | Hanya akun pemilik yang bisa mengajukan perubahan, dan statusnya terlihat di menu Akun. |
 | **Persetujuan admin** | Semua pengajuan diperiksa. Data lama tetap tayang sampai perubahan disetujui. |
-| **Mudah diteruskan** | Pengurus dapat berganti, data dapat diekspor, dan semua tindakan tercatat. |
+| **Dashboard pengurus** | Ringkasan pengajuan yang menunggu, usaha tayang, dan data yang perlu dilengkapi. |
+| **Mudah diteruskan** | Akun admin dibagikan dengan nama pengguna dan kata sandi sementara, data dapat diekspor, dan semua tindakan tercatat. |
 
 Semua fitur di atas sudah dibuat dan lulus [pengujian lokal](docs/guides/TESTING.md#hasil-pengujian-lokal). Website uji sudah tayang, website asli belum. Kemajuannya ada di [issues](https://github.com/rizqy-fadhil/etalase-karangturi/issues) dan [milestones](https://github.com/rizqy-fadhil/etalase-karangturi/milestones).
 
@@ -101,7 +106,7 @@ etalase-karangturi/
 │   └── reference/       # Arsitektur, model data, API, desain, dan privasi
 ├── database/            # Migrasi D1, data contoh, dan pemulihan cadangan
 ├── public/images/
-│   ├── banner/          # Gambar banner beranda (contoh)
+│   ├── potongan/        # Potongan gambar untuk banner dan kategori
 │   └── logo/            # Logo kelompok KKN dan lambang Kabupaten Gresik
 ├── src/                 # Kode aplikasi Astro
 ├── tests/               # Pengujian otomatis
