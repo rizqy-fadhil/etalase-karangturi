@@ -1,87 +1,100 @@
 ---
-import { Store } from '@lucide/astro';
+import { CircleCheck, Pencil, Store } from '@lucide/astro';
+import BlokWarna from '../components/BlokWarna.astro';
 import FormUsaha from '../components/FormUsaha.astro';
 import KepalaHalaman from '../components/KepalaHalaman.astro';
-import Kosong from '../components/Kosong.astro';
 import KotakInfo from '../components/KotakInfo.astro';
+import Langkah from '../components/Langkah.astro';
 import Terkirim from '../components/Terkirim.astro';
+import TombolPengurus from '../components/TombolPengurus.astro';
 import Publik from '../layouts/Publik.astro';
+import { tulisIdentitas } from '../lib/identitas';
 
 const { pengguna, admin } = Astro.locals;
-const LANGKAH = ['data usaha', 'produk dan harga', 'foto dan persetujuan'];
+const LANGKAH = ['Data usaha', 'Produk dan harga', 'Foto usaha'];
 ---
 
 <Publik
   judul="Daftarkan usaha"
-  deskripsi="Daftarkan usaha Anda di Etalase Karangturi. Gratis, cukup dengan akun Google."
+  deskripsi="Daftarkan usaha Anda di Etalase Karangturi. Gratis, cukup dengan nomor WhatsApp."
   kanonik="/daftar"
   aktif="/daftar"
   tanpaNav={Boolean(pengguna)}
 >
-  <KepalaHalaman judul="Daftarkan usaha" kembali="/">
-    {
-      pengguna && (
-        <div class="kemajuan" data-sebelum-terkirim>
-          <div class="garis" aria-hidden="true">
-            {LANGKAH.map((_, i) => <span data-garis={i + 1} class:list={[{ terisi: i === 0 }]} />)}
-          </div>
-          <p class="kecil" role="status">
-            {LANGKAH.map((teks, i) => <span data-nama-langkah={i + 1} hidden={i > 0}>Langkah {i + 1} dari 3: {teks}</span>)}
-          </p>
-        </div>
-      )
-    }
-  </KepalaHalaman>
-  <div class="isi isi-sempit">
-    {
-      pengguna ? (
-        <>
-          <div data-sebelum-terkirim>
+  {
+    pengguna ? (
+      <>
+        <div data-sebelum-terkirim>
+          <KepalaHalaman judul={LANGKAH[0]} kembali="/">
+            <div class="kemajuan">
+              <p role="status">
+                {LANGKAH.map((teks, i) => (
+                  <span data-nama-langkah={i + 1} data-judul={teks} hidden={i > 0}>
+                    Langkah {i + 1} dari 3
+                    <span class="khusus-pembaca">: {teks}</span>
+                  </span>
+                ))}
+              </p>
+              <div class="batang" aria-hidden="true">
+                {LANGKAH.map((_, i) => <span data-garis={i + 1} class:list={[{ terisi: i === 0 }]} />)}
+              </div>
+            </div>
+          </KepalaHalaman>
+          <div class="isi isi-sempit">
             <FormUsaha
               api="/api/pengajuan"
               tombol="Kirim pendaftaran"
               berlangkah
               draf="etalase:daftar"
-              setuju="Saya pemilik usaha ini dan setuju data di atas ditampilkan di Etalase Karangturi."
+              setuju="Saya pemilik usaha ini dan setuju datanya tampil di Etalase Karangturi."
             >
               <KotakInfo slot="info">
                 {admin ? (
                   <>
                     Usaha ini akan tercatat milik akun Anda. Untuk mendaftarkan usaha orang lain, pakai{' '}
-                    <a href="/admin/umkm/tambah">Tambah UMKM</a> di panel admin.
+                    <a href="/admin/umkm/tambah">Tambah UMKM</a> di panel pengurus.
                   </>
                 ) : (
-                  `Gratis. Usaha ini akan tercatat milik akun ${pengguna.email}. Isian diperiksa pengurus dulu sebelum tampil.`
+                  `Gratis. Usaha ini akan tercatat milik akun ${tulisIdentitas(pengguna.identitas)}. Isian diperiksa pengurus dulu sebelum tampil.`
                 )}
               </KotakInfo>
             </FormUsaha>
           </div>
-          <Terkirim
-            judul="Pendaftaran terkirim"
-            pesan="{nama} sudah masuk ke daftar pemeriksaan pengurus."
+        </div>
+        <Terkirim
+          warna="makanan"
+          gambar="rempeyek"
+          judul="Terkirim, terima kasih!"
+          pesan="Pengurus memeriksa isian dan foto {nama}. Kabar dikirim ke nomor WhatsApp Anda."
+        />
+      </>
+    ) : (
+      <>
+        <BlokWarna warna="oleh-oleh" gambar="pudak">
+          <h1>Usaha Anda, makin mudah dicari.</h1>
+        </BlokWarna>
+        <div class="isi isi-sempit ajakan">
+          <Langkah
             langkah={[
-              'Pengurus memeriksa isian dan foto.',
-              'Kabar dikirim ke nomor WhatsApp Anda.',
-              'Lihat status dan ubah datanya kapan saja di menu Akun.',
+              { ikon: Pencil, warna: 'kuning', judul: 'Isi data dan foto', teks: 'Nama, harga, jam buka, dan nomor WhatsApp.' },
+              { ikon: CircleCheck, warna: 'langit', judul: 'Pengurus memeriksa', teks: 'Kabar dikirim ke WhatsApp Anda.' },
+              { ikon: Store, warna: 'hijau', judul: 'Usaha tampil di Etalase', teks: 'Gratis, dan bisa Anda ubah kapan saja.' },
             ]}
           />
-        </>
-      ) : (
-        <Kosong judul="Masuk dulu untuk mendaftar">
-          <Store slot="ikon" size={48} aria-hidden="true" />
-          <p>
-            Dengan akun Google, hanya Anda yang bisa mengajukan perubahan data usaha Anda. Gratis, dan
-            tidak ada kata sandi baru yang perlu diingat.
-          </p>
-          <a class="tombol" href="/masuk?ke=/daftar">Masuk dengan Google</a>
-          <p>
-            Tidak punya akun Google? Temui pengurus atau mahasiswa KKN. Mereka bisa mendaftarkan usaha
-            untuk Anda.
-          </p>
-        </Kosong>
-      )
-    }
-  </div>
+          <div class="tombol-tombol">
+            <a class="tombol" href="/buat-akun?ke=/daftar">Buat akun</a>
+            <a class="tombol garis" href="/masuk?ke=/daftar">Sudah punya akun</a>
+            <p class="kecil tengah">Dengan akun, hanya Anda yang bisa mengubah data usaha.</p>
+          </div>
+          <section>
+            <h2>Ingin dibantu?</h2>
+            <p>Pengurus bisa mendaftarkan usaha Anda.</p>
+            <TombolPengurus pesan="Halo pengurus Etalase Karangturi, saya ingin dibantu mendaftarkan usaha saya." />
+          </section>
+        </div>
+      </>
+    )
+  }
 </Publik>
 
 <script>
@@ -91,6 +104,7 @@ const LANGKAH = ['data usaha', 'produk dan harga', 'foto dan persetujuan'];
     }
     for (const nama of document.querySelectorAll<HTMLElement>('[data-nama-langkah]')) {
       nama.hidden = Number(nama.dataset.namaLangkah) !== ke;
+      if (!nama.hidden) document.querySelector('h1')!.textContent = nama.dataset.judul!;
     }
   };
   document.addEventListener('langkah', (kejadian) => tampilkan((kejadian as CustomEvent<number>).detail));
@@ -108,25 +122,40 @@ const LANGKAH = ['data usaha', 'produk dan harga', 'foto dan persetujuan'];
 <style>
   .kemajuan {
     display: grid;
-    gap: 8px;
-    max-width: 606px;
-    margin: 0 auto;
-    padding: 0 0 8px 12px;
+    gap: 16px;
+    margin-top: 8px;
+    color: var(--redup);
   }
 
-  .garis {
+  .batang {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
   }
 
-  .garis span {
-    height: 4px;
-    border-radius: 4px;
-    background: var(--netral-200);
+  .batang span {
+    height: 6px;
+    border-radius: 3px;
+    background: #e6e6ee;
   }
 
-  .garis .terisi {
-    background: var(--primer-600);
+  .batang .terisi {
+    background: var(--biru);
+  }
+
+  .ajakan {
+    gap: 24px;
+    padding-top: 26px;
+  }
+
+  .tombol-tombol,
+  .ajakan section {
+    display: grid;
+    gap: 10px;
+  }
+
+  .ajakan section p {
+    margin-top: -6px;
+    color: var(--redup);
   }
 </style>

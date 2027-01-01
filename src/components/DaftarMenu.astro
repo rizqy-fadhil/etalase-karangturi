@@ -8,7 +8,7 @@ interface Props {
 const { menu } = Astro.props;
 ---
 
-<ul class="kartu menu">
+<ul class="menu">
   {
     menu.map(({ ke, nama, ket, ikon: Ikon }) => (
       <li>
@@ -25,43 +25,3 @@ const { menu } = Astro.props;
   }
   <slot />
 </ul>
-
-<style is:global>
-  .menu.kartu {
-    gap: 0;
-    padding: 4px 16px;
-  }
-
-  .menu li:not(:last-child) {
-    border-bottom: 1px solid var(--netral-200);
-  }
-
-  .menu :is(a, button) {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    min-height: 56px;
-    padding: 8px 0;
-    border: 0;
-    background: none;
-    color: var(--teks-utama);
-    text-align: left;
-    text-decoration: none;
-  }
-
-  .menu svg:first-child {
-    flex: none;
-    color: var(--primer-600);
-  }
-
-  .menu :is(a, button) > span {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .menu strong {
-    display: block;
-    font-weight: 600;
-  }
-</style>

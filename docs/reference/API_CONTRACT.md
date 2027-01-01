@@ -11,19 +11,22 @@ Alamat profil usaha tidak boleh berubah setelah QR dicetak.
 | `/usaha/{slug}` | Profil usaha | Umum |
 | `/usaha/{slug}/menu` | Semua menu | Umum |
 | `/tersimpan` | Tersimpan | Umum, data di HP atau akun |
-| `/akun` dan `/masuk` | Akun dan masuk | Umum |
+| `/akun`, `/masuk`, `/buat-akun`, `/lupa-kata-sandi` | Akun, masuk, buat akun, dan bantuan kata sandi | Umum |
+| `/akun/kata-sandi` | Mengganti kata sandi. Wajib dibuka dulu bila kata sandinya masih sementara | Sesi aktif |
 | `/akun/usaha/{id}` | Ubah data usaha sendiri | Akun pemilik |
 | `/akun/pendaftaran/{id}` | Memperbaiki pendaftaran yang belum disetujui | Akun pengirim |
 | `/tentang` | Tentang | Umum |
+| `/kredit` | Pembuat website | Umum |
 | `/privasi` | Kebijakan privasi | Umum |
 | `/daftar` | Pendaftaran 3 langkah | Harus masuk. Tanpa akun, halaman mengajak masuk |
+| `/admin` | Ringkasan | Admin |
 | `/admin/pengajuan` | Antrean dan pemeriksaan | Admin |
-| `/admin/umkm`, `/admin/umkm/tambah`, `/admin/umkm/{id}`, `/admin/umkm/{id}/ubah` | Daftar, tambah, dan ubah usaha | Admin |
+| `/admin/umkm?q=&kurang=`, `/admin/umkm/tambah`, `/admin/umkm/{id}`, `/admin/umkm/{id}/ubah` | Daftar, tambah, dan ubah usaha | Admin |
 | `/admin/riwayat` | Riwayat | Admin |
 | `/admin/data` | Impor, ekspor, dan cadangan | Admin |
 | `/admin/qr` dan `/admin/cetak` | QR, stiker A6, dan poster A3 | Admin |
 | `/admin/panduan` | Panduan pengurus siap cetak | Admin |
-| `/admin/akun` dan `/admin/kelola` | Akun dan kelola admin | Admin |
+| `/admin/akun`, `/admin/kelola`, `/admin/kelola/buat` | Akun, kelola admin, dan buat akun admin | Admin |
 
 ## Endpoint
 
@@ -35,6 +38,9 @@ Alamat profil usaha tidak boleh berubah setelah QR dicetak.
 | `POST /api/pengajuan` | Mengirim pendaftaran | Sesi aktif, dibatasi |
 | `POST /api/akun/pendaftaran/{id}` | Mengirim perbaikan pendaftaran | Akun pengirim, dibatasi |
 | `GET /api/masuk/google` dan `GET /api/masuk/google/kembali` | Login Google | Umum |
+| `POST /api/masuk/sandi` | Masuk dengan nama pengguna atau nomor WhatsApp | Umum, dibatasi |
+| `POST /api/akun` | Membuat akun dengan nomor WhatsApp | Umum, dibatasi |
+| `POST /api/akun/sandi` | Mengganti kata sandi sendiri | Sesi aktif, dibatasi |
 | `POST /api/keluar` | Mengakhiri sesi | Sesi aktif |
 | `POST /api/tersimpan` | Menambah atau menghapus usaha tersimpan di akun | Sesi aktif |
 | `POST /api/akun/usaha/{id}` | Mengirim perubahan usaha sendiri | Akun pemilik, dibatasi |
@@ -43,12 +49,16 @@ Alamat profil usaha tidak boleh berubah setelah QR dicetak.
 | `POST /api/admin/usaha` dan `PUT /api/admin/usaha/{id}` | Tambah dan ubah usaha | Admin |
 | `POST /api/admin/usaha/{id}/status` | Tayangkan atau sembunyikan | Admin |
 | `POST` dan `DELETE /api/admin/usaha/{id}/akun` | Hubungkan atau lepas akun pemilik | Admin |
+| `POST /api/admin/usaha/{id}/sandi` | Hubungkan nomor WhatsApp pemilik, atau buat kata sandi baru untuknya | Admin |
 | `POST /api/admin/admin` dan `POST /api/admin/admin/{id}/keluarkan` | Kelola admin | Admin |
+| `POST /api/admin/admin/{id}/sandi` | Kata sandi sementara untuk admin lain | Admin |
 | `POST /api/admin/impor?pratinjau=1` | Memeriksa isi spreadsheet tanpa menyimpan | Admin |
 | `POST /api/admin/impor` | Menyimpan satu usaha dari spreadsheet | Admin |
 | `GET /api/admin/ekspor/usaha.csv` dan `templat.csv` | Mengunduh spreadsheet dan templatnya | Admin |
 | `GET /api/admin/cadangan?tabel=&setelah=` | Membaca cadangan lengkap sedikit demi sedikit | Admin |
 | `GET /api/admin/qr.svg?usaha=` | Mengunduh QR beranda atau QR usaha | Admin |
+
+Endpoint yang memuat kata sandi menerima `kunci`, yaitu hasil PBKDF2 dari browser, bukan kata sandinya. Lihat [privasi dan keamanan](PRIVACY_SECURITY.md#kata-sandi).
 
 ## Bentuk galat
 

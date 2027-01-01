@@ -4,7 +4,7 @@ Status: daftar periksa untuk OPS-02 dan OPS-03.
 
 ## Pada peluncuran
 
-- [ ] Minimal dua pengurus masuk sebagai admin dengan akun Google sendiri.
+- [ ] Minimal dua pengurus masuk dengan akun admin masing-masing dan sudah mengganti kata sandi sementaranya.
 - [ ] Pengurus mempraktikkan menyetujui pengajuan dan mengubah data.
 - [ ] Panduan tercetak diberikan.
 - [ ] Poster dan stiker QR dipindai dan berfungsi.

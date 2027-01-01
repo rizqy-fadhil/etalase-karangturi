@@ -1,0 +1,62 @@
+---
+import type { Store } from '@lucide/astro';
+
+interface Props {
+  langkah: { ikon: typeof Store; warna: 'hijau' | 'kuning' | 'langit'; judul: string; teks: string }[];
+}
+---
+
+<ol>
+  {
+    Astro.props.langkah.map(({ ikon: Ikon, warna, judul, teks }) => (
+      <li>
+        <span class={warna}>
+          <Ikon size={20} aria-hidden="true" />
+        </span>
+        <div>
+          <strong>{judul}</strong>
+          <p>{teks}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  ol {
+    display: grid;
+    gap: 16px;
+  }
+
+  li {
+    display: flex;
+    gap: 14px;
+  }
+
+  span {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+  }
+
+  .hijau {
+    background: #ddf5e2;
+  }
+
+  .kuning {
+    background: var(--kuning-muda);
+  }
+
+  .langit {
+    background: var(--langit-muda);
+  }
+
+  p {
+    color: var(--redup);
+    font-size: 0.875rem;
+    line-height: 1.4286;
+  }
+</style>

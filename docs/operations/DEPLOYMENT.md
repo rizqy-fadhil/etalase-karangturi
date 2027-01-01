@@ -42,10 +42,10 @@ Kerjakan untuk `uji` dulu. Ulangi untuk `production` setelah berhasil, dengan na
    npx cf deploy --mode uji --secrets-file .dev.vars.uji
    ```
 
-6. Tambahkan dua admin pertama. Admin berikutnya ditambahkan lewat panel:
+6. Buat dua admin pertama. Kata sandi sementaranya tampil di terminal. Admin berikutnya dibuat lewat panel:
 
    ```sh
-   npx cf d1 query <ID database> --sql "INSERT INTO admin (id, email, nama, dibuat_pada) VALUES (lower(hex(randomblob(16))), 'email-huruf-kecil@contoh.id', 'Nama', strftime('%Y-%m-%dT%H:%M:%fZ'))"
+   npm run db:admin -- karangtaruna "Karang Taruna" <ID database>
    ```
 
 7. Hubungkan repository di Cloudflare lewat **Workers Builds** supaya perubahan di `main` tayang otomatis, dengan perintah `npx cf deploy --mode production`.

@@ -1,5 +1,6 @@
 ---
 import { env } from 'cloudflare:workers';
+import { ArrowUpRight, ChevronRight, Clock, Eye, EyeOff, QrCode } from '@lucide/astro';
 import AksiDialog from '../../../../components/AksiDialog.astro';
 import Isian from '../../../../components/Isian.astro';
 import DataUsaha from '../../../../components/DataUsaha.astro';
@@ -9,7 +10,9 @@ import Admin from '../../../../layouts/Admin.astro';
 import { akunUsaha } from '../../../../lib/data/akun';
 import { pengajuanTerbuka } from '../../../../lib/data/pengajuan';
 import { bacaUsaha } from '../../../../lib/data/usaha';
-import { tulisTanggal, tulisWaktu } from '../../../../lib/waktu';
+import { tulisWhatsapp } from '../../../../lib/format';
+import { identitasGoogle, tulisIdentitas } from '../../../../lib/identitas';
+import { tulisLalu, tulisTanggal } from '../../../../lib/waktu';
 
 const id = Astro.params.id!;
 const [usaha, terbuka, akun] = await Promise.all([
@@ -26,80 +29,136 @@ const api = `/api/admin/usaha/${id}`;
   !usaha ? (
     <TidakAda />
   ) : (
-    <Admin judul={usaha.isi.nama} kembali="/admin/umkm" aktif="/admin/umkm">
+    <Admin
+      judul={usaha.isi.nama}
+      ket={`${tayang ? 'Tayang' : 'Disembunyikan'}, diubah ${tulisLalu(usaha.diubahPada)}`}
+      kembali="/admin/umkm"
+      aktif="/admin/umkm"
+    >
       {terbuka && (
         <KotakInfo>
           Ada perubahan yang belum selesai diperiksa.{' '}
           <a href={`/admin/pengajuan/${terbuka.id}`}>Buka pengajuan</a>
         </KotakInfo>
       )}
-      <section class="kartu">
-        <p>
-          <span class={`lencana ${tayang ? 'hijau' : ''}`}>{tayang ? 'Tayang' : 'Disembunyikan'}</span>
-        </p>
-        <p class="kecil">
-          Diubah {tulisWaktu(usaha.diubahPada)}. Pemilik menyetujui penayangan pada{' '}
-          {tulisTanggal(usaha.persetujuanPada)}.
-        </p>
-        {usaha.catatanAdmin && <p class="catatan">Catatan pengurus: {usaha.catatanAdmin}</p>}
-        <a class="tombol" href={`/admin/umkm/${id}/ubah`}>
-          Ubah data
-        </a>
+      <DataUsaha isi={usaha.isi}>
         <div class="dua">
-          {tayang && (
-            <a class="tombol garis" href={`/usaha/${usaha.slug}`}>
-              Lihat halaman
-            </a>
-          )}
-          <button class="tombol garis" type="button" data-buka="ubah-status">
-            {tayang ? 'Sembunyikan' : 'Tayangkan lagi'}
-          </button>
-          <a class="tombol garis" href={`/admin/riwayat?usaha=${id}`}>
-            Riwayat
+          <a class="tombol ringkas tinta" href={`/admin/umkm/${id}/ubah`}>
+            Ubah data
           </a>
-          <a class="tombol garis" href={`/admin/qr?usaha=${id}`}>
-            QR usaha
+          <a class="tombol ringkas garis" href={`/admin/qr?usaha=${id}`}>
+            <QrCode size={18} aria-hidden="true" /> Cetak QR
           </a>
         </div>
-      </section>
-
-      <section class="kartu">
-        <h2>Akun pemilik</h2>
-        <p>
-          {akun.length
-            ? 'Akun ini bisa mengajukan perubahan dari menu Akun.'
-            : 'Belum ada akun yang terhubung. Selama belum ada, perubahan data dilakukan pengurus lewat Ubah data.'}
-        </p>
-        {akun.map((email, i) => (
-          <div class="akun">
-            <span>{email}</span>
-            <button class="tombol garis" type="button" data-buka={`lepas-${i}`} aria-label={`Lepas ${email}`}>
-              Lepas
+        <ul class="menu">
+          {tayang && (
+            <li>
+              <a href={`/usaha/${usaha.slug}`}>
+                <ArrowUpRight size={20} aria-hidden="true" />
+                <span>
+                  <strong>Lihat halaman</strong>
+                </span>
+                <ChevronRight size={18} aria-hidden="true" />
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={`/admin/riwayat?usaha=${id}`}>
+              <Clock size={20} aria-hidden="true" />
+              <span>
+                <strong>Riwayat usaha ini</strong>
+              </span>
+              <ChevronRight size={18} aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <button type="button" data-buka="ubah-status">
+              {tayang ? <EyeOff size={20} aria-hidden="true" /> : <Eye size={20} aria-hidden="true" />}
+              <span>
+                <strong>{tayang ? 'Sembunyikan dari website' : 'Tayangkan lagi'}</strong>
+              </span>
+              <ChevronRight size={18} aria-hidden="true" />
             </button>
-          </div>
-        ))}
-        <button class="tombol lembut" type="button" data-buka="hubungkan-akun">
-          Hubungkan akun
-        </button>
-      </section>
+          </li>
+        </ul>
 
-      <DataUsaha isi={usaha.isi} />
+        <section class="kartu">
+          <h2>Akun pemilik</h2>
+          <p>
+            {akun.length
+              ? 'Akun ini bisa mengajukan perubahan dari menu Akun.'
+              : 'Belum ada akun yang terhubung. Selama belum ada, perubahan data dilakukan pengurus lewat Ubah data.'}
+          </p>
+          {akun.map((satu, i) => (
+            <div class="akun">
+              <strong>{tulisIdentitas(satu)}</strong>
+              <div>
+                {!identitasGoogle(satu) && (
+                  <button class="tombol ringkas garis" type="button" data-buka={`sandi-${i}`}>
+                    Buat kata sandi baru
+                  </button>
+                )}
+                <button class="tombol ringkas garis" type="button" data-buka={`lepas-${i}`} aria-label={`Lepas ${tulisIdentitas(satu)}`}>
+                  Lepas
+                </button>
+              </div>
+            </div>
+          ))}
+          <button class="tombol ringkas" type="button" data-buka="hubungkan-nomor">
+            Hubungkan nomor WhatsApp
+          </button>
+          <button class="tombol ringkas garis" type="button" data-buka="hubungkan-akun">
+            Hubungkan akun Google
+          </button>
+        </section>
+        {usaha.catatanAdmin && (
+          <section class="kartu">
+            <h2>Catatan pengurus</h2>
+            <p class="catatan">{usaha.catatanAdmin}</p>
+          </section>
+        )}
+      </DataUsaha>
+      <p class="kecil">Pemilik menyetujui penayangan pada {tulisTanggal(usaha.persetujuanPada)}.</p>
 
-      <AksiDialog id="hubungkan-akun" judul="Hubungkan akun pemilik" api={`${api}/akun`} tombol="Hubungkan">
+      <AksiDialog id="hubungkan-nomor" judul="Hubungkan nomor WhatsApp" api={`${api}/sandi`} sandi tombol="Hubungkan">
+        <Isian
+          nama="identitas"
+          label="Nomor WhatsApp pemilik"
+          type="tel"
+          inputmode="tel"
+          value={tulisWhatsapp(usaha.isi.whatsapp)}
+          ket="Kata sandi sementara dikirim ke nomor ini, jadi pastikan milik pemilik usahanya."
+        />
+      </AksiDialog>
+      <AksiDialog id="hubungkan-akun" judul="Hubungkan akun Google" api={`${api}/akun`} tombol="Hubungkan">
         <Isian nama="email" label="Email akun Google pemilik" type="email" autocapitalize="none" ket="Pastikan email ini milik pemilik usahanya." />
       </AksiDialog>
-      {akun.map((email, i) => (
-        <AksiDialog
-          id={`lepas-${i}`}
-          judul="Lepas akun ini?"
-          api={`${api}/akun`}
-          metode="DELETE"
-          isi={{ email }}
-          tombol="Lepas"
-          bahaya
-        >
-          <p>{email} tidak bisa lagi mengajukan perubahan dari menu Akun.</p>
-        </AksiDialog>
+      {akun.map((satu, i) => (
+        <>
+          <AksiDialog
+            id={`lepas-${i}`}
+            judul="Lepas akun ini?"
+            api={`${api}/akun`}
+            metode="DELETE"
+            isi={{ identitas: satu }}
+            tombol="Lepas"
+            bahaya
+          >
+            <p>{tulisIdentitas(satu)} tidak bisa lagi mengajukan perubahan dari menu Akun.</p>
+          </AksiDialog>
+          {!identitasGoogle(satu) && (
+            <AksiDialog
+              id={`sandi-${i}`}
+              judul="Buat kata sandi baru?"
+              api={`${api}/sandi`}
+              isi={{ identitas: satu }}
+              sandi={satu}
+              tombol="Buat"
+            >
+              <p>Kata sandi lama langsung tidak berlaku. Yang baru dikirim ke {tulisIdentitas(satu)}.</p>
+            </AksiDialog>
+          )}
+        </>
       ))}
 
       <AksiDialog
@@ -122,23 +181,34 @@ const api = `/api/admin/usaha/${id}`;
 <style>
   .dua {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
   .dua .tombol {
     padding-inline: 10px;
   }
 
-  .akun {
+  .akun,
+  .akun > div {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     overflow-wrap: anywhere;
   }
 
   .catatan {
     white-space: pre-line;
+  }
+
+  .menu {
+    margin-top: -12px;
+  }
+
+  h2 {
+    font-size: 0.9375rem;
+    letter-spacing: 0;
   }
 </style>

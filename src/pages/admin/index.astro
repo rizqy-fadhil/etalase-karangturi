@@ -1,3 +1,503 @@
 ---
-return Astro.redirect('/admin/pengajuan');
+import { env } from 'cloudflare:workers';
+import { ArrowUpRight, ChevronRight, Plus } from '@lucide/astro';
+import FotoAtauIkon from '../../components/FotoAtauIkon.astro';
+import KalimatRiwayat from '../../components/KalimatRiwayat.astro';
+import Admin from '../../layouts/Admin.astro';
+import { daftarPengajuan, jumlahPengajuan } from '../../lib/data/pengajuan';
+import { bacaRingkasan } from '../../lib/data/ringkasan';
+import { ringkasPengajuan } from '../../lib/usaha/beda';
+import { salam, tulisHariIni, tulisLalu } from '../../lib/waktu';
+
+const [ringkasan, jumlah, antrean] = await Promise.all([
+  bacaRingkasan(env.DB),
+  jumlahPengajuan(env.DB),
+  daftarPengajuan(env.DB, ['menunggu'], 4),
+]);
+const { tayang, disembunyikan, kategori, mulaiTayang, kurang, riwayat } = ringkasan;
+const perbaikan = jumlah('perlu_perbaikan');
+const puncakHari = Math.max(...mulaiTayang.map((h) => h.jumlah), 1);
+const puncakKategori = Math.max(...kategori.map((k) => k.jumlah), 1);
+const TINGGI = 105;
 ---
+
+<Admin judul="Ringkasan" aktif="/admin" lebar>
+  <div slot="judul" class="kepala">
+    <div>
+      <p class="hari">{tulisHariIni()}</p>
+      <h1>{salam()}, {Astro.locals.admin!.nama}</h1>
+    </div>
+    <div class="tindakan">
+      <a class="tombol garis ringkas" href="/"><ArrowUpRight size={18} aria-hidden="true" /> Lihat website</a>
+      <a class="tombol tinta ringkas" href="/admin/umkm/tambah"><Plus size={18} aria-hidden="true" /> Tambah UMKM</a>
+    </div>
+  </div>
+
+  <div class="atas">
+    <section class="antrean" aria-labelledby="menunggu">
+      <div class="jumlah">
+        <h2 id="menunggu">Menunggu diperiksa</h2>
+        <strong>{jumlah('menunggu')}</strong>
+        {perbaikan > 0 && <p class="lain">{perbaikan} usaha lain sedang diperbaiki pemiliknya.</p>}
+        <a class="tombol putih ringkas" href="/admin/pengajuan">{antrean.length ? 'Periksa sekarang' : 'Buka pengajuan'}</a>
+      </div>
+      {
+        antrean.length ? (
+          <ul>
+            {antrean.map((p) => (
+              <li>
+                <a href={`/admin/pengajuan/${p.id}`}>
+                  <span class="foto"><FotoAtauIkon foto={p.isi.foto[0]} kategori={p.isi.kategori} /></span>
+                  <span class="teks">
+                    <strong>{p.isi.nama}</strong>
+                    <small>{ringkasPengajuan(p)}</small>
+                  </span>
+                  <small>{tulisLalu(p.dikirimPada)}</small>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="beres">Semua sudah diperiksa. Pendaftaran dan perubahan baru muncul di sini.</p>
+        )
+      }
+    </section>
+
+    <section class="tayang">
+      <h2>Usaha tayang</h2>
+      <p class="angka">
+        <strong>{tayang}</strong>
+        {disembunyikan > 0 && <span class="kecil">{disembunyikan} disembunyikan</span>}
+      </p>
+      <h3 class="kecil">Mulai tayang, 7 hari terakhir</h3>
+      <ol class="kolom">
+        {
+          mulaiTayang.map(({ hari, jumlah: n }) => (
+            <li>
+              <b>{n}</b>
+              <svg width="24" height={Math.max((n / puncakHari) * TINGGI, 2)} aria-hidden="true" class:list={[{ nol: !n }]}>
+                <rect width="24" height="100%" rx={n ? 4 : 1} />
+                {n > 0 && <rect y="50%" width="24" height="50%" />}
+              </svg>
+              <span>{hari}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+
+  <div class="bawah">
+    <section class="kategori">
+      <h2>Usaha per kategori</h2>
+      <dl>
+        {
+          kategori.map(({ nama, jumlah: n }) => (
+            <div>
+              <dt>{nama}</dt>
+              <dd>
+                <svg width="100%" height="10" aria-hidden="true">
+                  <rect width={`${(n / puncakKategori) * 100}%`} height="10" rx="4" />
+                  {n > 0 && <rect width="6" height="10" />}
+                </svg>
+                <b>{n}</b>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+    <section class="kurang">
+      <h2>Data yang perlu dilengkapi</h2>
+      {
+        kurang.length ? (
+          <ul>
+            {kurang.map(({ nama, judul, jumlah: n }) => (
+              <li>
+                <a href={`/admin/umkm?kurang=${nama}`}>
+                  <span>{judul}</span>
+                  <b>{n} usaha</b>
+                  <ChevronRight size={16} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="kecil">Semua usaha sudah lengkap.</p>
+        )
+      }
+    </section>
+    <section class="riwayat">
+      <h2>Perubahan terbaru <a href="/admin/riwayat">Riwayat</a></h2>
+      <ul>
+        {
+          riwayat.map((catatan) => (
+            <li>
+              <KalimatRiwayat catatan={catatan} />
+              <p class="kecil">{tulisLalu(catatan.waktu)}</p>
+            </li>
+          ))
+        }
+      </ul>
+      {!riwayat.length && <p class="kecil">Setiap tindakan pengurus tercatat di sini.</p>}
+    </section>
+  </div>
+</Admin>
+
+<style>
+  .kepala,
+  .angka {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hari {
+    margin: 0 0 4px;
+    color: var(--redup);
+    font-size: 0.875rem;
+  }
+
+  .tindakan {
+    display: none;
+    flex: none;
+    gap: 10px;
+  }
+
+  h2 {
+    font-size: 0.9375rem;
+    line-height: 1.4667;
+    letter-spacing: 0;
+  }
+
+  b {
+    font-weight: 600;
+  }
+
+  .atas,
+  .bawah {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .antrean {
+    margin: 6px -8px 0;
+    padding: 22px 20px 8px;
+    border-radius: 28px;
+    background: var(--malam);
+    color: var(--putih);
+  }
+
+  .antrean h2,
+  .antrean small,
+  .lain,
+  .beres {
+    color: #c9d0ff;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .jumlah {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-bottom: 12px;
+  }
+
+  .jumlah > * {
+    grid-column: 1;
+  }
+
+  .jumlah > strong,
+  .angka strong {
+    font-size: 4.25rem;
+    font-weight: 500;
+    line-height: 1.1177;
+    letter-spacing: -0.05em;
+  }
+
+  .jumlah .tombol {
+    grid-area: 2 / 2;
+  }
+
+  .antrean ul,
+  .beres {
+    border-top: 1px solid #2c3466;
+  }
+
+  .beres {
+    padding: 16px 0;
+  }
+
+  .antrean li + li {
+    border-top: 1px solid #2c3466;
+  }
+
+  .antrean li a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+    color: inherit;
+    font-size: 0.875rem;
+    line-height: 1.4286;
+    text-decoration: none;
+  }
+
+  .antrean :focus-visible {
+    outline-color: var(--putih);
+  }
+
+  .antrean .foto {
+    flex: none;
+    overflow: hidden;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+
+  .antrean .teks {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .antrean li strong,
+  .antrean .teks small {
+    display: block;
+    font-weight: 600;
+  }
+
+  .antrean .teks small {
+    font-weight: 500;
+  }
+
+  .antrean li a > small {
+    flex: none;
+  }
+
+  .antrean li a > :global(svg) {
+    display: none;
+    flex: none;
+    color: #c9d0ff;
+  }
+
+  .angka strong {
+    font-size: 3.5rem;
+  }
+
+  .angka .kecil {
+    padding-bottom: 10px;
+  }
+
+  h3.kecil {
+    margin: 16px 0 12px;
+  }
+
+  .kolom {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .kolom li {
+    display: grid;
+    flex: 1;
+    justify-items: center;
+    font-size: 0.8125rem;
+  }
+
+  .kolom svg {
+    margin-top: 4px;
+  }
+
+  .kolom span {
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid var(--garis-tegas);
+    color: var(--redup);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  rect {
+    fill: var(--biru);
+  }
+
+  .nol rect {
+    fill: var(--garis-tegas);
+  }
+
+  .bawah section {
+    padding-top: 24px;
+    border-top: 1px solid var(--garis);
+  }
+
+  .bawah h2 {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .bawah h2 a {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .kategori div {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    font-size: 0.875rem;
+  }
+
+  .kategori dt {
+    flex: none;
+    width: 86px;
+    color: #4a4c5e;
+    font-weight: 500;
+  }
+
+  .kategori dd {
+    display: flex;
+    flex: 1;
+    align-items: center;
+  }
+
+  .kategori svg {
+    flex: 1;
+  }
+
+  .kategori b {
+    width: 28px;
+    text-align: right;
+  }
+
+  .kurang {
+    order: -1;
+  }
+
+  .kurang li + li {
+    border-top: 1px solid var(--garis);
+  }
+
+  .kurang a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    color: inherit;
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .kurang a span {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  .kurang a :global(svg) {
+    color: var(--redup);
+  }
+
+  .riwayat li + li {
+    margin-top: 14px;
+  }
+
+  @media (min-width: 768px) {
+    .tindakan {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hari {
+      font-size: 0.9375rem;
+    }
+
+    .bawah {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 20px;
+      padding-top: 30px;
+      border-top: 1px solid var(--garis);
+    }
+
+    .bawah section {
+      padding: 0 28px;
+      border-top: 0;
+    }
+
+    .bawah section:first-child {
+      padding-left: 0;
+    }
+
+    .bawah section:last-child {
+      padding-right: 0;
+    }
+
+    .bawah section + section {
+      border-left: 1px solid var(--garis);
+    }
+
+    .kurang {
+      order: 0;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .atas {
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+      gap: 44px;
+    }
+
+    .antrean {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      margin: 12px 0 0;
+      padding: 30px 32px;
+    }
+
+    .jumlah {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0 20px 0 0;
+    }
+
+    .jumlah > strong {
+      font-size: 5.25rem;
+    }
+
+    .lain {
+      margin-top: auto;
+    }
+
+    .jumlah .tombol {
+      margin-top: 18px;
+    }
+
+    .jumlah > strong + .tombol {
+      margin-top: auto;
+    }
+
+    .antrean ul,
+    .beres {
+      padding-left: 28px;
+      border-top: 0;
+      border-left: 1px solid #2c3466;
+    }
+
+    .antrean li a > :global(svg) {
+      display: block;
+    }
+
+    .tayang {
+      padding-top: 18px;
+    }
+  }
+</style>

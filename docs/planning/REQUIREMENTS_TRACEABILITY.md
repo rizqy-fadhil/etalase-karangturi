@@ -10,16 +10,16 @@ Setiap requirement pada [PRD](PRD.md) dipetakan ke paket pekerjaan dan test case
 | FR-04 | Pengunjung menghubungi penjual lewat WhatsApp dan membuka Google Maps | UI-04 | T-05 | Lulus lokal, belum dari HP |
 | FR-05 | Pengunjung menyimpan usaha di HP tanpa masuk akun | UI-05 | T-06 | Lulus lokal |
 | FR-06 | Pengunjung membagikan profil usaha dengan pratinjau yang rapi | UI-04, SEO-01 | T-07 | Lulus lokal, pratinjau WhatsApp belum diuji |
-| FR-07 | Mitra mendaftarkan usaha lewat formulir 3 langkah dengan akun Google | MIT-01, MIT-03 | T-08, T-26 | Lulus lokal |
+| FR-07 | Mitra mendaftarkan usaha lewat formulir 3 langkah dengan akun sendiri | MIT-01, MIT-03 | T-08, T-26, T-30 | Lulus lokal |
 | FR-08 | Mitra mengubah data lewat akun pemilik | MIT-02 | T-09, T-10 | Lulus lokal |
-| FR-09 | Admin masuk dengan Google dan hanya email terdaftar yang diterima | AUTH-01 | T-12, T-13 | Lulus lokal, belum dengan Google sungguhan |
+| FR-09 | Admin masuk dengan kata sandi atau Google, dan hanya akun terdaftar yang diterima | AUTH-01 | T-12, T-13, T-29 | Lulus lokal, belum dengan Google sungguhan |
 | FR-10 | Admin memeriksa pengajuan lalu menyetujui, meminta perbaikan, atau menolak | ADM-04 | T-10, T-11 | Lulus lokal |
 | FR-11 | Admin menambah, mengubah, dan menyembunyikan usaha | DATA-01, ADM-01, ADM-02 | T-14 | Lulus lokal |
 | FR-12 | Admin melihat riwayat perubahan | ADM-02 | T-15 | Lulus lokal |
 | FR-13 | Admin menambah dan mengeluarkan admin lain | ADM-03 | T-16 | Lulus lokal |
 | FR-14 | Admin mengimpor dan mengekspor data dalam format spreadsheet | DATA-03 | T-17 | Lulus lokal |
 | FR-15 | Tersedia QR beranda dan QR per usaha | QR-01 | T-23 | Lulus lokal, belum dicetak dan dipindai |
-| FR-16 | Pengunjung dapat masuk dengan Google secara opsional | AUTH-02 | T-27 | Lulus lokal |
+| FR-16 | Pengunjung dapat masuk secara opsional | AUTH-02 | T-27 | Lulus lokal |
 | NFR-01 | Halaman nyaman dipakai di HP Android murah dengan jaringan seluler | ENV-01, DATA-02, UI-01, QA-01, MIT-01, QA-02 | T-01, T-18, T-21 | Belum diuji |
 | NFR-02 | Data pribadi pemilik tidak tampil di halaman publik | DATA-01, AUTH-01, MIT-02, DATA-04, DATA-05, SEC-01 | T-09, T-13, T-19 | Lulus lokal, data asli belum diperiksa |
 | NFR-03 | Biaya bulanan Rp0 dan tetap dalam batas paket gratis | ENV-01, ENV-02, DATA-02, MIT-03 | T-18, T-20, T-26 | Belum diuji |

@@ -1,104 +1,125 @@
 ---
 import { env } from 'cloudflare:workers';
-import { CircleHelp, Info, LogOut, ShieldCheck, Store } from '@lucide/astro';
-import BarisTaut from '../../components/BarisTaut.astro';
+import { BookOpen, Heart, LayoutDashboard, Lock, LogOut, MessageCircle, Plus, Sparkles, Store } from '@lucide/astro';
 import DaftarMenu from '../../components/DaftarMenu.astro';
+import FotoAtauIkon from '../../components/FotoAtauIkon.astro';
 import Pesan from '../../components/Pesan.astro';
 import Publik from '../../layouts/Publik.astro';
 import { usahaSaya } from '../../lib/data/akun';
 import { semuaPendaftaranSaya } from '../../lib/data/pengajuan';
+import { identitasGoogle, tulisIdentitas } from '../../lib/identitas';
 import { tulisTanggal } from '../../lib/waktu';
 
 const { pengguna, admin } = Astro.locals;
 const [milik, pendaftaran] = pengguna
-  ? await Promise.all([usahaSaya(env.DB, pengguna.email), semuaPendaftaranSaya(env.DB, pengguna.email)])
+  ? await Promise.all([usahaSaya(env.DB, pengguna.identitas), semuaPendaftaranSaya(env.DB, pengguna.identitas)])
   : [[], []];
 const punya = milik.length + pendaftaran.length > 0;
-const LENCANA = {
-  tayang: { teks: 'Tayang', warna: 'hijau' },
-  disembunyikan: { teks: 'Disembunyikan', warna: 'abu' },
-  menunggu: { teks: 'Sedang diperiksa', warna: 'biru' },
-  perlu_perbaikan: { teks: 'Perlu diperbaiki', warna: 'kuning' },
+// Akun pengurus berkata sandi dihapus lewat Kelola admin, supaya selalu ada dua admin.
+const bisaHapus = pengguna && (!admin || identitasGoogle(pengguna.identitas));
+const KABAR = {
+  menunggu: 'Sedang diperiksa pengurus.',
+  perlu_perbaikan: 'Perlu diperbaiki:',
+  ditolak: 'Belum bisa ditampilkan. Alasan:',
 };
-const pesan = Astro.url.searchParams.get('pesan');
+const pesan = Astro.url.searchParams.get('pesan') ?? Astro.url.searchParams.get('kabar');
 const menu = [
-  ...(admin ? [{ ke: '/admin/pengajuan', nama: 'Panel admin', ket: 'Hanya tampil untuk pengurus terdaftar', ikon: ShieldCheck }] : []),
-  { ke: '/daftar', nama: punya ? 'Daftarkan usaha lain' : 'Daftarkan usaha', ket: 'Gratis, pakai akun Google', ikon: Store },
-  { ke: '/tentang#bantuan', nama: 'Bantuan', ikon: CircleHelp },
-  { ke: '/tentang', nama: 'Tentang Etalase Karangturi', ikon: Info },
+  ...(admin ? [{ ke: '/admin', nama: 'Panel pengurus', ikon: LayoutDashboard }] : []),
+  ...(punya ? [] : [{ ke: '/daftar', nama: 'Daftarkan usaha', ikon: Store }]),
+  ...(pengguna ? [{ ke: '/tersimpan', nama: 'Usaha tersimpan', ikon: Heart }] : []),
+  { ke: '/tentang#bantuan', nama: 'Bantuan', ikon: MessageCircle },
+  { ke: '/tentang', nama: 'Tentang Etalase', ikon: BookOpen },
+  ...(pengguna?.bersandi ? [{ ke: '/akun/kata-sandi', nama: 'Ganti kata sandi', ikon: Lock }] : []),
+  ...(pengguna ? [] : [{ ke: '/kredit', nama: 'Dibuat oleh BBK 9 UNAIR', ikon: Sparkles }]),
 ];
 ---
 
 <Publik judul="Akun" aktif="/akun">
   <div class="isi isi-sempit">
-    <h1>Akun</h1>
+    <div>
+      <h1>{pengguna ? `Halo, ${pengguna.nama}` : 'Akun'}</h1>
+      {pengguna && <p class="redup identitas">{tulisIdentitas(pengguna.identitas)}</p>}
+    </div>
     {pesan === 'keluar' && !pengguna && <Pesan>Anda sudah keluar.</Pesan>}
     {pesan === 'terhapus' && !pengguna && <Pesan>Akun dan daftar tersimpan di akun sudah dihapus.</Pesan>}
+    {pesan === 'sandi' && pengguna && <Pesan>Kata sandi baru tersimpan.</Pesan>}
+    {pesan === 'minta-pengurus' && admin && (
+      <Pesan jenis="galat">Akun pengurus hanya bisa dihapus lewat Kelola admin. Minta pengurus lain melakukannya.</Pesan>
+    )}
     {
       pesan === 'bukan-admin' && !admin && (
         <Pesan jenis="galat">
-          Akun ini belum terdaftar sebagai pengurus. Minta pengurus lain menambahkan email Anda, atau
+          Akun ini belum terdaftar sebagai pengurus. Minta pengurus lain menambahkan akun Anda, atau
           keluar lalu masuk dengan akun lain.
         </Pesan>
       )
     }
     {
-      pengguna ? (
-        <section class="kartu">
-          <h2>{pengguna.nama}</h2>
-          <p class="kecil">{pengguna.email}</p>
-        </section>
-      ) : (
-        <section class="kartu">
-          <h2>Anda memakai Etalase sebagai tamu</h2>
-          <p class="redup">
-            Semua usaha tetap bisa dilihat dan dihubungi. Masuk perlu untuk mendaftarkan dan mengubah
-            usaha, atau membuka daftar tersimpan di perangkat lain.
-          </p>
-          <a class="tombol lembut" href="/masuk">Masuk dengan Google</a>
+      !pengguna && (
+        <section class="kartu tamu">
+          <h2>Anda melihat sebagai tamu</h2>
+          <p>Semua usaha tetap bisa dilihat dan dihubungi. Akun perlu untuk mendaftarkan usaha.</p>
+          <div class="dua">
+            <a class="tombol ringkas tinta" href="/masuk">Masuk</a>
+            <a class="tombol ringkas putih" href="/buat-akun">Buat akun</a>
+          </div>
         </section>
       )
     }
     {
       punya && (
-        <section>
-          <h2 class="judul">Usaha saya</h2>
-          {pendaftaran.map(({ id, isi, status, catatan, dikirimPada }) =>
-            status === 'ditolak' ? (
-              <article class="kartu ditolak">
+        <section class="usaha-saya">
+          <h2>Usaha saya</h2>
+          {pendaftaran.map(({ id, isi, status, catatan, dikirimPada }) => (
+            <article class="milik">
+              {status !== 'ditolak' && <div class="foto"><FotoAtauIkon foto={isi.foto[0] ?? null} kategori={isi.kategori} /></div>}
+              <div class="isi-milik">
                 <h3>{isi.nama}</h3>
-                <p>
-                  <span class="lencana merah">Belum bisa ditampilkan</span>
+                <p class="kecil">Pendaftaran dikirim {tulisTanggal(dikirimPada)}</p>
+                <p class:list={['kabar', status]}>
+                  {KABAR[status as keyof typeof KABAR]}
+                  {catatan && status !== 'menunggu' && <span>{catatan}</span>}
                 </p>
-                <p class="alasan">Alasan: {catatan}</p>
-              </article>
-            ) : (
-              <BarisTaut
-                ke={`/akun/pendaftaran/${id}`}
-                nama={isi.nama}
-                ket={`Pendaftaran dikirim ${tulisTanggal(dikirimPada)}`}
-                foto={isi.foto[0] ?? null}
-                kategori={isi.kategori}
-                lencana={LENCANA[status as 'menunggu' | 'perlu_perbaikan']}
-              />
-            ),
-          )}
-          {milik.map((usaha) => (
-            <BarisTaut
-              ke={`/akun/usaha/${usaha.id}`}
-              nama={usaha.nama}
-              ket={`${usaha.kategori}, ${usaha.alamat}`}
-              foto={usaha.foto}
-              kategori={usaha.kategori}
-              lencana={LENCANA[usaha.status]}
-            >
-              {usaha.perubahan && (
-                <span class={`lencana ${LENCANA[usaha.perubahan].warna}`}>
-                  Perubahan {LENCANA[usaha.perubahan].teks.toLowerCase()}
-                </span>
-              )}
-            </BarisTaut>
+                {status !== 'ditolak' && (
+                  <div class="dua">
+                    <a class="tombol ringkas" href={`/akun/pendaftaran/${id}`} aria-label={`Ubah data ${isi.nama}`}>
+                      {status === 'menunggu' ? 'Ubah isian' : 'Perbaiki data'}
+                    </a>
+                  </div>
+                )}
+              </div>
+            </article>
           ))}
+          {milik.map((usaha) => (
+            <article class="milik">
+              <div class="foto"><FotoAtauIkon foto={usaha.foto} kategori={usaha.kategori} /></div>
+              <div class="isi-milik">
+                <h3>{usaha.nama}</h3>
+                <p class="kecil">
+                  {usaha.kategori}, {usaha.alamat}
+                </p>
+                {usaha.status === 'disembunyikan' && <p class="kabar">Sedang disembunyikan dari website oleh pengurus.</p>}
+                {usaha.perubahan && (
+                  <p class:list={['kabar', usaha.perubahan]}>
+                    {usaha.perubahan === 'menunggu' ? 'Perubahan data sedang diperiksa pengurus.' : 'Perubahan data perlu diperbaiki.'}
+                  </p>
+                )}
+                <div class="dua">
+                  <a class="tombol ringkas" href={`/akun/usaha/${usaha.id}`} aria-label={`Ubah data ${usaha.nama}`}>
+                    Ubah data
+                  </a>
+                  {usaha.status === 'tayang' && (
+                    <a class="tombol ringkas garis" href={`/usaha/${usaha.slug}`} aria-label={`Lihat halaman ${usaha.nama}`}>
+                      Lihat halaman
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+          <a class="tombol lain" href="/daftar">
+            <Plus size={20} aria-hidden="true" /> Daftarkan usaha lain
+          </a>
         </section>
       )
     }
@@ -119,7 +140,7 @@ const menu = [
       }
     </DaftarMenu>
     {
-      pengguna && (
+      bisaHapus && (
         <details>
           <summary>Hapus akun</summary>
           <form class="kartu" method="post" action="/api/akun/hapus">
@@ -138,35 +159,116 @@ const menu = [
 </Publik>
 
 <style>
-  .judul {
-    margin-bottom: 12px;
+  .identitas {
+    margin-top: 6px;
+    overflow-wrap: anywhere;
   }
 
-  .ditolak {
-    margin-bottom: 12px;
+  .tamu {
+    background: var(--kuning-muda);
   }
 
-  .alasan {
+  .tamu h2 {
+    font-size: 1.125rem;
+  }
+
+  .tamu p {
+    margin-top: -6px;
+    font-size: 0.875rem;
+  }
+
+  .dua {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dua .tombol {
+    flex: 1;
+    padding-inline: 10px;
+  }
+
+  .usaha-saya {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .milik {
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--panel);
+  }
+
+  .milik .foto {
+    height: 150px;
+  }
+
+  .isi-milik {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .isi-milik h3 {
+    font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .isi-milik .kecil {
+    margin-top: -10px;
+  }
+
+  .kabar {
+    padding: 11px 14px;
+    border-radius: 16px;
+    background: var(--putih);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4615;
+  }
+
+  .kabar span {
+    display: block;
+    font-weight: 500;
     white-space: pre-line;
+  }
+
+  .kabar.menunggu,
+  .kabar.perlu_perbaikan {
+    background: var(--kuning-muda);
+    color: var(--kuning-tua);
+  }
+
+  .kabar.ditolak {
+    background: var(--merah-muda);
+    color: var(--merah);
+  }
+
+  .lain {
+    border: 1.5px dashed #aeb8f3;
+    background: none;
+    color: var(--biru);
+  }
+
+  .lain:hover {
+    background: var(--biru-muda) !important;
   }
 
   summary {
     min-height: 44px;
     padding: 10px 0;
-    color: var(--teks-redup);
+    color: var(--redup);
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
   }
 
   .redup {
-    color: var(--teks-redup);
+    color: var(--redup);
   }
 
-  .kartu .kecil {
-    margin-top: -8px;
-    overflow-wrap: anywhere;
-  }
 </style>
 
 <script>

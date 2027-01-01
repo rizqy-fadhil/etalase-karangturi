@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { daftarAdmin, keluarkanAdmin, tambahAdmin } from '../src/lib/data/admin';
+import { daftarAdmin, keluarkanAdmin, sandiAdmin, tambahAdmin } from '../src/lib/data/admin';
 import { profilUsaha, daftarUsaha } from '../src/lib/data/publik';
 import {
   bacaPengajuan,
@@ -13,8 +13,9 @@ import {
   semuaPendaftaranSaya,
 } from '../src/lib/data/pengajuan';
 import { bacaRiwayat } from '../src/lib/data/riwayat';
+import { buatAkun, masukSandi } from '../src/lib/data/sandi';
 import { bacaSesi, mulaiSesi, type Admin } from '../src/lib/data/sesi';
-import { akunUsaha, hapusAkun, milikSaya, ubahAkunUsaha, usahaSaya } from '../src/lib/data/akun';
+import { akunUsaha, hapusAkun, milikSaya, sandiPemilik, ubahAkunUsaha, usahaSaya } from '../src/lib/data/akun';
 import { Bentrok } from '../src/lib/data/umum';
 import { bacaUsaha, tambahUsaha, ubahStatus, ubahUsaha } from '../src/lib/data/usaha';
 import { periksaIsi } from '../src/lib/usaha/validasi';
@@ -22,8 +23,8 @@ import type { IsiUsaha } from '../src/lib/usaha/tipe';
 import { dbUji, idFoto, isiFoto, WAKTU } from './bantuan/db';
 import { isian } from './bantuan/isian';
 
-const A: Admin = { id: 'a1', email: 'satu@contoh.id', nama: 'Satu' };
-const B: Admin = { id: 'a2', email: 'dua@contoh.id', nama: 'Dua' };
+const A: Admin = { id: 'a1', identitas: 'satu@contoh.id', nama: 'Satu' };
+const B: Admin = { id: 'a2', identitas: 'dua@contoh.id', nama: 'Dua' };
 const PEMILIK = 'pemilik@contoh.id';
 let db: D1Database;
 let isi: IsiUsaha;
@@ -32,8 +33,8 @@ beforeEach(async () => {
   db = dbUji();
   for (const admin of [A, B]) {
     await db
-      .prepare('INSERT INTO admin (id, email, nama, dibuat_pada) VALUES (?, ?, ?, ?)')
-      .bind(admin.id, admin.email, admin.nama, WAKTU)
+      .prepare('INSERT INTO admin (id, identitas, nama, dibuat_pada) VALUES (?, ?, ?, ?)')
+      .bind(admin.id, admin.identitas, admin.nama, WAKTU)
       .run();
   }
   await isiFoto(db, idFoto(1));
@@ -120,8 +121,8 @@ describe('pengajuan', () => {
     await mulaiSesi(db, { googleId: 'g9', email: PEMILIK, nama: 'Pemilik' });
     const { id: penggunaId } = (await db.prepare('SELECT id FROM pengguna').first<{ id: string }>())!;
     const id = await kirimPendaftaran(db, PEMILIK, isi);
-    await hapusAkun(db, { id: penggunaId, email: PEMILIK, nama: 'Pemilik' });
-    expect((await bacaPengajuan(db, id))!.email).toBeNull();
+    await hapusAkun(db, { id: penggunaId, identitas: PEMILIK, nama: 'Pemilik' });
+    expect((await bacaPengajuan(db, id))!.identitas).toBeNull();
     await putuskan(db, A, id, setuju);
     expect(await daftarUsaha(db)).toHaveLength(1);
     expect(await usahaSaya(db, PEMILIK)).toEqual([]);
@@ -165,8 +166,9 @@ describe('pengajuan', () => {
 });
 
 describe('akun pemilik', () => {
-  it('dihubungkan admin saat menambah usaha atau setelahnya, lalu bisa dilepas', async () => {
-    const id = await tambahUsaha(db, A, isi, { persetujuanPada: WAKTU, catatanAdmin: null, emailPemilik: PEMILIK });
+  it('dihubungkan admin, lalu bisa dilepas', async () => {
+    const id = await tambahUsaha(db, A, isi, { persetujuanPada: WAKTU, catatanAdmin: null });
+    await ubahAkunUsaha(db, A, id, PEMILIK, true);
     expect(await milikSaya(db, PEMILIK, id)).toBe(true);
     await expect(ubahAkunUsaha(db, A, id, PEMILIK, true)).rejects.toThrow(Bentrok);
     await ubahAkunUsaha(db, A, id, 'anak@contoh.id', true);
@@ -179,7 +181,7 @@ describe('akun pemilik', () => {
 describe('admin', () => {
   it('mempertahankan minimal dua admin dan langsung mencabut akses (T-12, T-16)', async () => {
     expect(await keluarkanAdmin(db, A, B.id)).toMatch(/dua admin/);
-    await tambahAdmin(db, A, { nama: 'Tiga', email: 'Tiga@Contoh.id' });
+    await tambahAdmin(db, A, { nama: 'Tiga', identitas: 'Tiga@Contoh.id' });
     const token = await mulaiSesi(db, { googleId: 'g3', email: 'tiga@contoh.id', nama: 'Tiga' });
     expect((await bacaSesi(db, token))?.admin?.nama).toBe('Tiga');
     const tiga = (await daftarAdmin(db)).find((admin) => admin.nama === 'Tiga')!;
@@ -191,6 +193,53 @@ describe('admin', () => {
   });
 
   it('menolak email yang sudah menjadi admin', async () => {
-    await expect(tambahAdmin(db, A, { nama: 'Dua lagi', email: 'DUA@contoh.id' })).rejects.toThrow(Bentrok);
+    await expect(tambahAdmin(db, A, { nama: 'Dua lagi', identitas: 'DUA@contoh.id' })).rejects.toThrow(Bentrok);
+  });
+});
+
+describe('akun admin dengan kata sandi', () => {
+  it('langsung bisa dipakai masuk, dan hilang setelah dikeluarkan (T-29)', async () => {
+    await tambahAdmin(db, A, { nama: 'Karang Taruna', identitas: 'karangtaruna', kunci: 'sementara' });
+    const masuk = await masukSandi(db, 'karangtaruna', 'sementara');
+    expect(masuk).toMatchObject({ admin: true, sementara: true });
+    const { token } = masuk as { token: string };
+    const sesi = (await bacaSesi(db, token))!;
+    expect(sesi).toMatchObject({ wajibGanti: true, admin: { nama: 'Karang Taruna' } });
+    expect(await hapusAkun(db, sesi.pengguna)).toBe(false);
+
+    const kt = (await daftarAdmin(db)).find((admin) => admin.identitas === 'karangtaruna')!;
+    expect(await sandiAdmin(db, A, kt.id, 'sementara-dua')).toMatchObject({ identitas: 'karangtaruna' });
+    expect(await bacaSesi(db, token)).toBeNull();
+    expect(await masukSandi(db, 'karangtaruna', 'sementara')).toBe('salah');
+    expect(await sandiAdmin(db, A, B.id, 'x')).toBeNull();
+
+    expect(await keluarkanAdmin(db, A, kt.id)).toBeNull();
+    expect(await masukSandi(db, 'karangtaruna', 'sementara-dua')).toBe('salah');
+    await tambahAdmin(db, A, { nama: 'Pengurus baru', identitas: 'karangtaruna', kunci: 'sementara-tiga' });
+    expect(await masukSandi(db, 'karangtaruna', 'sementara-tiga')).toMatchObject({ admin: true });
+  });
+
+  it('tidak menyimpan kata sandi di riwayat', async () => {
+    await tambahAdmin(db, A, { nama: 'Karang Taruna', identitas: 'karangtaruna', kunci: 'rahasia-sekali' });
+    expect(JSON.stringify(await bacaRiwayat(db))).not.toContain('rahasia');
+  });
+});
+
+describe('akun pemilik dengan nomor WhatsApp', () => {
+  const NOMOR = '628000000001';
+
+  it('dibuatkan pengurus, dan mengambil alih akun yang lebih dulu dibuat orang lain', async () => {
+    const id = await tambah();
+    const penyusup = await buatAkun(db, { identitas: NOMOR, nama: 'Orang lain', kunci: 'kunci-penyusup' });
+    await sandiPemilik(db, A, id, { identitas: NOMOR, kunci: 'sementara' });
+    expect(await bacaSesi(db, penyusup)).toBeNull();
+    expect(await masukSandi(db, NOMOR, 'kunci-penyusup')).toBe('salah');
+    expect(await masukSandi(db, NOMOR, 'sementara')).toMatchObject({ sementara: true });
+    expect(await milikSaya(db, NOMOR, id)).toBe(true);
+
+    await sandiPemilik(db, A, id, { identitas: NOMOR, kunci: 'sementara-dua' });
+    expect(await akunUsaha(db, id)).toEqual([NOMOR]);
+    const { baris } = await bacaRiwayat(db);
+    expect(baris.slice(0, 2).map((b) => b.tindakan)).toEqual(['sandi_baru', 'hubungkan_akun']);
   });
 });

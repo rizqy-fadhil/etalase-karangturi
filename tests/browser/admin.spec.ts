@@ -62,18 +62,18 @@ test('tambah, ubah, sembunyikan, dan tayangkan usaha (T-14, T-15, T-18)', async 
   for (const [tombol, status] of [['Sembunyikan', 404], ['Tayangkan', 200]] as const) {
     await page.getByRole('button', { name: tombol }).first().click();
     await page.getByRole('dialog').getByRole('button', { name: tombol }).click();
-    await expect(page.locator('.lencana')).toHaveText(tombol === 'Sembunyikan' ? 'Disembunyikan' : 'Tayang');
+    await expect(page.locator('header p')).toHaveText(tombol === 'Sembunyikan' ? /^Disembunyikan/ : /^Tayang/);
     // Cache halaman umum sampai satu menit, jadi alamatnya dibuat berbeda.
     expect((await page.request.get(`/usaha/warung-uji-coba?${tombol}`)).status()).toBe(status);
     expect(page.url()).toBe(sekarang);
   }
 
   await page.goto('/admin/riwayat');
-  await expect(page.locator('main ol > li h2')).toContainText([
-    'Menayangkan usaha',
-    'Menyembunyikan usaha',
-    'Mengubah data',
-    'Menambahkan usaha',
+  await expect(page.locator('main ol > li > p:first-child')).toContainText([
+    'Admin Satu menayangkan Warung Uji Coba',
+    'Admin Satu menyembunyikan Warung Uji Coba',
+    'Admin Satu mengubah data Warung Uji Coba',
+    'Admin Satu menambahkan Warung Uji Coba',
   ]);
   await page.getByText('1 isian berubah').click();
   await expect(page.getByText('Harga Keripik')).toBeVisible();
@@ -81,12 +81,24 @@ test('tambah, ubah, sembunyikan, dan tayangkan usaha (T-14, T-15, T-18)', async 
 
 test('kelola admin mempertahankan dua admin (T-16)', async ({ page }) => {
   await masuk(page, 'admin1@contoh.id', '/admin/kelola');
-  await expect(page.getByRole('button', { name: /^Keluarkan/ })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Tambah admin' }).click();
+  await expect(page.getByRole('button', { name: /^Atur/ })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Tambahkan akun Google' }).click();
   await page.getByLabel('Nama pengurus').fill('Admin Tiga');
   await page.getByLabel('Email akun Google').fill('admin3@contoh.id');
   await page.getByRole('button', { name: 'Tambah', exact: true }).click();
-  await page.getByRole('button', { name: 'Keluarkan Admin Tiga' }).click();
+  await page.getByRole('button', { name: 'Atur Admin Tiga' }).click();
+  await page.getByRole('button', { name: 'Keluarkan' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Keluarkan' }).click();
-  await expect(page.getByText('admin3@contoh.id', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Akun Google admin3@contoh.id')).toHaveCount(0);
+});
+
+test('ringkasan menampilkan keadaan terbaru dan membuka daftar yang perlu dilengkapi', async ({ page }) => {
+  await masuk(page, 'admin1@contoh.id', '/admin');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Admin Satu');
+  await expect(page.getByRole('heading', { name: 'Menunggu diperiksa' })).toBeVisible();
+  await page.getByRole('link', { name: /^Jam buka kosong/ }).click();
+  await expect(page.getByRole('link', { name: 'Es Siwalan Segar' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Krawu Pojok' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Tampilkan semua' }).click();
+  await expect(page.getByRole('link', { name: 'Krawu Pojok' })).toBeVisible();
 });

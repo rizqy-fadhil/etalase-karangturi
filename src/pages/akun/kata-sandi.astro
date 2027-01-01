@@ -1,0 +1,33 @@
+---
+import FormAkun from '../../components/FormAkun.astro';
+import IsianSandi from '../../components/IsianSandi.astro';
+import KepalaHalaman from '../../components/KepalaHalaman.astro';
+import Publik from '../../layouts/Publik.astro';
+import { tujuanAman } from '../../lib/google';
+import { SANDI_MINIMAL } from '../../lib/sandi';
+
+const { pengguna, wajibGanti, admin } = Astro.locals;
+if (!pengguna) return Astro.redirect('/masuk?ke=/akun/kata-sandi');
+// Akun Google tidak punya kata sandi di website ini.
+if (!pengguna.bersandi) return Astro.redirect('/akun');
+const asal = admin ? '/admin/akun' : '/akun';
+const ke = Astro.url.searchParams.has('ke') ? tujuanAman(Astro.url.searchParams.get('ke'), Astro.url.origin) : `${asal}?kabar=sandi`;
+const ket = `Minimal ${SANDI_MINIMAL} huruf atau angka.`;
+---
+
+<Publik judul="Ganti kata sandi" aktif="/akun" tanpaNav>
+  <KepalaHalaman
+    judul={wajibGanti ? 'Buat kata sandi Anda' : 'Ganti kata sandi'}
+    ket={wajibGanti ? 'Kata sandi sementara hanya berlaku sekali.' : 'HP lain yang masih masuk akan keluar sendiri.'}
+    kembali={wajibGanti ? '/' : asal}
+  />
+  <div class="isi isi-sempit">
+    <FormAkun jenis="ganti" api="/api/akun/sandi" ke={ke} tombol="Simpan kata sandi" identitas={pengguna.identitas}>
+      {/* Membantu pengelola kata sandi di browser mengenali akunnya. */}
+      <input type="text" name="username" value={pengguna.identitas} autocomplete="username" hidden readonly />
+      {!wajibGanti && <IsianSandi nama="sandiLama" label="Kata sandi sekarang" />}
+      <IsianSandi nama="sandi" label="Kata sandi baru" ket={ket} baru />
+      {wajibGanti && <IsianSandi nama="ulang" label="Ulangi kata sandi baru" baru />}
+    </FormAkun>
+  </div>
+</Publik>

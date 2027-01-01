@@ -1,0 +1,107 @@
+---
+/** Layar setelah akun admin dibuat. Diisi oleh src/lib/klien/admin.ts. */
+---
+
+<dialog id="akun-siap" aria-labelledby="akun-siap-judul">
+  <div class="malam">
+    <h2 id="akun-siap-judul" data-judul></h2>
+    <dl>
+      <div>
+        <dt>Nama pengguna</dt>
+        <dd data-identitas></dd>
+      </div>
+      <div>
+        <dt>Kata sandi sementara</dt>
+        <dd data-sandi></dd>
+      </div>
+    </dl>
+  </div>
+  <form method="dialog">
+    <p>
+      Kata sandi ini hanya tampil sekali dan berlaku 7 hari. Kirim langsung ke pengurusnya, jangan lewat grup.
+    </p>
+    <button class="tombol" type="button" data-salin>Salin nama dan kata sandi</button>
+    <button class="tombol garis">Selesai</button>
+  </form>
+</dialog>
+
+<style is:global>
+  /* Dipakai juga oleh SiapKirim. */
+  dialog:has(> .malam) {
+    width: min(460px, 100vw);
+    max-width: none;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 32px;
+    color: var(--tinta);
+  }
+
+  dialog:has(> .malam)::backdrop {
+    background: rgb(18 24 63 / 60%);
+  }
+
+  dialog .malam {
+    padding: 36px 20px 26px;
+    border-radius: 0 0 32px 32px;
+    background: var(--malam);
+    color: var(--putih);
+  }
+
+  dialog .malam h2 {
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2143;
+    letter-spacing: -0.035em;
+  }
+
+  dialog .malam p {
+    margin-top: 10px;
+    color: #c9d0ff;
+  }
+
+  dialog .malam + form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 22px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  dialog .malam + form > p {
+    margin-bottom: 10px;
+    color: var(--redup);
+  }
+
+  @media (max-width: 767px) {
+    dialog:has(> .malam) {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+    }
+  }
+</style>
+
+<style>
+  dl {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  dl div {
+    padding: 14px 18px;
+    border-radius: 20px;
+    background: #1d2452;
+  }
+
+  dt {
+    color: #c9d0ff;
+    font-size: 0.8125rem;
+  }
+
+  dd {
+    font-size: 1.125rem;
+    font-weight: 600;
+    user-select: all;
+  }
+</style>

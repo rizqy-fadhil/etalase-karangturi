@@ -31,7 +31,7 @@ export function statusBuka(jam: JamBuka | null, waktu = new Date()): StatusBuka 
     if (selesai <= mulai) selesai += SEHARI;
     if (kini.menit >= mulai && kini.menit < selesai) {
       const sehari = selesai - mulai === SEHARI;
-      return { buka: true, teks: sehari ? 'Buka 24 jam' : `Buka, sampai ${tulisJam(rentang[1])}` };
+      return { buka: true, teks: sehari ? 'Buka 24 jam' : `Buka sampai ${tulisJam(rentang[1])}` };
     }
   }
 
@@ -39,8 +39,8 @@ export function statusBuka(jam: JamBuka | null, waktu = new Date()): StatusBuka 
     const hari = (kini.hari + maju) % 7;
     const rentang = jam[hari];
     if (!rentang || (maju === 0 && menit(rentang[0]) <= kini.menit)) continue;
-    const kapan = maju === 0 ? '' : maju === 1 ? 'besok ' : `${HARI[hari]} `;
-    return { buka: false, teks: `Tutup, buka ${kapan}${tulisJam(rentang[0])}` };
+    const kapan = maju === 0 ? 'pukul ' : maju === 1 ? 'besok ' : `${HARI[hari]} `;
+    return { buka: false, teks: `Buka ${kapan}${tulisJam(rentang[0])}` };
   }
   return { buka: false, teks: 'Tutup' };
 }
@@ -98,6 +98,23 @@ export function tulisLalu(iso: string, waktu = new Date()) {
   if (lewat < 2 * SEHARI) return 'kemarin';
   return tulisTanggal(iso);
 }
+
+const HARI_MS = SEHARI * 60_000;
+
+/** Tujuh tanggal terakhir menurut WIB, dari yang paling lama. */
+export const tujuhHari = (waktu = new Date()) =>
+  Array.from({ length: 7 }, (_, i) => {
+    const wib = new Date(waktu.getTime() + WIB - (6 - i) * HARI_MS);
+    return { tanggal: wib.toISOString().slice(0, 10), hari: HARI[wib.getUTCDay()].slice(0, 3) };
+  });
+
+export function salam(waktu = new Date()) {
+  const jam = sekarangWib(waktu).menit / 60;
+  return `Selamat ${jam < 3 ? 'malam' : jam < 11 ? 'pagi' : jam < 15 ? 'siang' : jam < 18 ? 'sore' : 'malam'}`;
+}
+
+export const tulisHariIni = (waktu = new Date()) =>
+  `${HARI[sekarangWib(waktu).hari]}, ${tulisTanggal(waktu.toISOString())}`;
 
 export const tulisTanggal = (iso: string) => tanggal.format(new Date(iso));
 export const tulisWaktu = (iso: string) => `${tanggalJam.format(new Date(iso))} WIB`;

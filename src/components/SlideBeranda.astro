@@ -1,0 +1,172 @@
+---
+const SLIDE = [
+  {
+    warna: 'kuning',
+    gambar: 'nasi-krawu',
+    judul: 'Rasa khas Gresik',
+    teks: 'Dimasak tetangga sendiri.',
+    tombol: 'Lihat makanan',
+    ke: '/jelajahi?kategori=Makanan',
+  },
+  {
+    warna: 'warna-oleh-oleh',
+    gambar: 'pudak',
+    judul: 'Oleh-oleh buat dibawa pulang',
+    teks: 'Pudak, jubung, dan lainnya.',
+    tombol: 'Lihat oleh-oleh',
+    ke: '/jelajahi?kategori=Oleh-oleh',
+  },
+  {
+    warna: 'warna-minuman',
+    gambar: 'es-siwalan',
+    judul: 'Gerah? Cari yang dingin',
+    teks: 'Es, kopi, dan legen.',
+    tombol: 'Lihat minuman',
+    ke: '/jelajahi?kategori=Minuman',
+  },
+];
+---
+
+<section aria-label="Pilihan">
+  <div class="geser" tabindex="0" role="group" aria-label="Geser untuk melihat pilihan lain" data-geser>
+    {
+      SLIDE.map(({ warna, gambar, judul, teks, tombol, ke }, i) => (
+        <a href={ke} class:list={['slide', warna, gambar]}>
+          <strong>{judul}</strong>
+          <span>{teks}</span>
+          <span class="tombol ringkas tinta">{tombol}</span>
+          <img
+            src={`/images/potongan/${gambar}.webp`}
+            alt=""
+            loading={i ? 'lazy' : 'eager'}
+            fetchpriority={i ? undefined : 'high'}
+          />
+        </a>
+      ))
+    }
+  </div>
+  <div class="titik" aria-hidden="true">{SLIDE.map((_, i) => <i class:list={[{ kini: !i }]} />)}</div>
+</section>
+
+<script>
+  const geser = document.querySelector<HTMLElement>('[data-geser]');
+  const titik = [...document.querySelectorAll('.titik i')];
+  const amati = new IntersectionObserver(
+    (daftar) => {
+      for (const { target, isIntersecting } of daftar) {
+        if (!isIntersecting) continue;
+        const ke = [...geser!.children].indexOf(target);
+        titik.forEach((satu, i) => satu.classList.toggle('kini', i === ke));
+      }
+    },
+    { root: geser, threshold: 0.7 },
+  );
+  for (const slide of geser?.children ?? []) amati.observe(slide);
+</script>
+
+<style>
+  .geser {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    margin: 0 -20px;
+    padding: 4px 20px;
+    scroll-padding: 0 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .slide {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+    width: min(304px, 84vw);
+    min-height: 228px;
+    padding: 22px;
+    border-radius: 32px;
+    background: var(--pastel);
+    color: var(--tinta);
+    text-decoration: none;
+    scroll-snap-align: start;
+  }
+
+  .kuning {
+    --pastel: var(--kuning);
+  }
+
+  strong {
+    max-width: 210px;
+    font-size: 1.4375rem;
+    font-weight: 800;
+    line-height: 1.1739;
+    letter-spacing: -0.03em;
+  }
+
+  span:not(.tombol) {
+    max-width: 150px;
+    margin: 8px 0 14px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4615;
+  }
+
+  .slide > :not(img) {
+    position: relative;
+    z-index: 1;
+  }
+
+  img {
+    position: absolute;
+    right: -46px;
+    bottom: -34px;
+    width: 196px;
+  }
+
+  .es-siwalan img {
+    right: 12px;
+    bottom: -28px;
+    width: 118px;
+  }
+
+  .titik {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  i {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--garis-tegas);
+  }
+
+  i.kini {
+    width: 20px;
+    background: var(--tinta);
+  }
+
+  @media (min-width: 768px) {
+    .geser {
+      margin: 0 -24px;
+      padding: 4px 24px;
+      scroll-padding: 0 24px;
+    }
+  }
+
+  /* Di laptop ketiganya muat berdampingan, jadi tidak perlu digeser. */
+  @media (min-width: 900px) {
+    .slide {
+      flex: 1;
+      width: auto;
+    }
+
+    .titik {
+      display: none;
+    }
+  }
+</style>

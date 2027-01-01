@@ -1,15 +1,17 @@
 ---
 import { env } from 'cloudflare:workers';
+import BarisTaut from '../../components/BarisTaut.astro';
 import KotakInfo from '../../components/KotakInfo.astro';
 import Qr from '../../components/Qr.astro';
 import TidakAda from '../../components/TidakAda.astro';
 import Admin from '../../layouts/Admin.astro';
-import { bacaUsaha } from '../../lib/data/usaha';
+import { bacaUsaha, daftarUsahaAdmin } from '../../lib/data/usaha';
 
 const id = Astro.url.searchParams.get('usaha');
 const usaha = id ? await bacaUsaha(env.DB, id) : null;
 if (id && !usaha) Astro.response.status = 404;
 const alamat = usaha ? `${Astro.url.origin}/usaha/${usaha.slug}` : Astro.url.origin;
+const lain = id ? [] : (await daftarUsahaAdmin(env.DB)).filter((u) => u.status === 'tayang');
 const saring = id ? `usaha=${id}&` : '';
 ---
 
@@ -19,14 +21,18 @@ const saring = id ? `usaha=${id}&` : '';
   ) : (
     <Admin
       judul={usaha ? `QR ${usaha.isi.nama}` : 'QR beranda'}
+      ket={usaha ? 'Membuka halaman usaha ini saja.' : 'Membuka beranda, tempat semua usaha bisa dicari.'}
       kembali={usaha ? `/admin/umkm/${usaha.id}` : '/admin/akun'}
       aktif={usaha ? '/admin/umkm' : '/admin/akun'}
     >
-      <section class="kartu">
-        <div class="qr">
-          <Qr teks={alamat} />
+      <section>
+        <div class="poster">
+          <div class="qr">
+            <Qr teks={alamat} />
+          </div>
+          <p class="ajak">{usaha ? 'Lihat menu dan harga di sini' : 'Jajan tetangga, lihat di sini'}</p>
         </div>
-        <p class="alamat">
+        <p class="alamat kecil">
           Membuka <strong>{alamat}</strong>
         </p>
         <a class="tombol" href={`/admin/cetak?${saring}ukuran=a6`}>
@@ -43,17 +49,62 @@ const saring = id ? `usaha=${id}&` : '';
         Alamat di atas harus sudah final sebelum dicetak. Kalau alamat website berganti, QR yang sudah
         dicetak tidak berfungsi lagi. Coba pindai satu cetakan dulu.
       </KotakInfo>
+      {lain.length > 0 && (
+        <section>
+          <h2>QR untuk satu usaha</h2>
+          <div>
+            {lain.map((u) => (
+              <BarisTaut ke={`/admin/qr?usaha=${u.id}`} nama={u.nama} ket={u.kategori} foto={u.foto} kategori={u.kategori} ringkas />
+            ))}
+          </div>
+        </section>
+      )}
     </Admin>
   )
 }
 
 <style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    max-width: 480px;
+  }
+
+  .poster {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: 26px;
+    border-radius: 32px;
+    background: var(--kuning);
+  }
+
   .qr {
-    width: min(260px, 100%);
-    margin: 0 auto;
+    width: min(240px, 100%);
+    padding: 16px;
+    border-radius: 28px;
+    background: var(--putih);
+  }
+
+  .ajak {
+    max-width: 12em;
+    text-wrap: balance;
+    font-size: 1.4375rem;
+    font-weight: 800;
+    line-height: 1.1739;
+    letter-spacing: -0.03em;
+    text-align: center;
   }
 
   .alamat {
+    margin: 4px 0 8px;
     text-align: center;
+  }
+
+  h2 {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
   }
 </style>

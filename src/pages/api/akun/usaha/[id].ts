@@ -9,11 +9,11 @@ export const POST: APIRoute = (konteks) =>
   aman(async () => {
     const { locals, params } = konteks;
     if (!locals.pengguna) return belumMasuk();
-    if (!(await milikSaya(env.DB, locals.pengguna.email, params.id!))) {
+    if (!(await milikSaya(env.DB, locals.pengguna.identitas, params.id!))) {
       return galat('TIDAK_DITEMUKAN', 'Usaha ini belum dihubungkan ke akun Anda.');
     }
     const kiriman = await terimaKiriman(env.DB, konteks, locals.pengguna, false);
     if (kiriman instanceof Response) return kiriman;
-    await kirimPerubahan(env.DB, params.id!, locals.pengguna.email, kiriman.versi, kiriman.isi);
+    await kirimPerubahan(env.DB, params.id!, locals.pengguna.identitas, kiriman.versi, kiriman.isi);
     return Response.json({}, { status: 201 });
   });

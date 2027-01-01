@@ -44,6 +44,8 @@ Status: sebagian besar test case sudah berjalan otomatis di lingkungan lokal. Ha
 | T-26 | Spam | Kirim formulir berulang dari satu akun, dan kirim tanpa masuk | Kiriman berulang dibatasi, dan kiriman tanpa akun ditolak | MIT-03 |
 | T-27 | Login pengunjung | Masuk sebagai pengunjung dan mitra, lalu keluar | Tersimpan ikut ke akun; semua fitur pengunjung tetap jalan tanpa masuk | AUTH-02 |
 | T-28 | Uji pengurus | Minta satu calon pengurus menyetujui pengajuan dan mengubah harga hanya dengan panduan | Kedua tugas selesai tanpa bantuan tim | OPS-01, OPS-02 |
+| T-29 | Akun admin dengan kata sandi | Buat akun admin, masuk dengan kata sandi sementara, buka panel sebelum menggantinya, ganti, lalu keluarkan akunnya | Panel tertutup sampai kata sandi diganti, dan langsung tertutup setelah dikeluarkan | AUTH-01, ADM-03 |
+| T-30 | Akun warga | Buat akun dengan nomor WhatsApp, pakai nomor yang sama dari HP lain, lalu hubungkan nomornya ke usaha dari panel | Nomor yang sama ditolak; kata sandi lama tidak berlaku setelah pengurus mengirim yang baru | AUTH-02, MIT-02 |
 
 ## Mencatat hasil
 

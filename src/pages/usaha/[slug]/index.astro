@@ -1,8 +1,9 @@
 ---
 import { env } from 'cloudflare:workers';
-import { AtSign, ChevronLeft, Clock, MapPin, Music2, Share2, Wallet } from '@lucide/astro';
+import { ChevronLeft, Clock, MapPin, MessageCircle, Share2, Wallet } from '@lucide/astro';
 import DaftarProduk from '../../../components/DaftarProduk.astro';
 import FotoAtauIkon from '../../../components/FotoAtauIkon.astro';
+import StatusBuka from '../../../components/StatusBuka.astro';
 import TidakAda from '../../../components/TidakAda.astro';
 import TombolSimpan from '../../../components/TombolSimpan.astro';
 import Publik from '../../../layouts/Publik.astro';
@@ -10,13 +11,12 @@ import { profilUsaha } from '../../../lib/data/publik';
 import { tautanWhatsapp } from '../../../lib/format';
 import { alamatFoto } from '../../../lib/foto';
 import { dataTerstruktur, deskripsiUsaha } from '../../../lib/usaha/seo';
-import { ringkasJam, statusBuka, tulisTanggal } from '../../../lib/waktu';
+import { ringkasJam, tulisTanggal } from '../../../lib/waktu';
 
 const TAMPIL = 6;
 const usaha = await profilUsaha(env.DB, Astro.params.slug!);
 if (!usaha) Astro.response.status = 404;
 
-const status = usaha && statusBuka(usaha.jamBuka);
 const jam = usaha ? ringkasJam(usaha.jamBuka) : [];
 const gabung = new Intl.ListFormat('id-ID').format(usaha?.metodeBayar ?? []);
 const jalur = `/usaha/${usaha?.slug}`;
@@ -36,7 +36,7 @@ const jalur = `/usaha/${usaha?.slug}`;
     >
       <article>
         <div class="gambar">
-          <div class="foto" tabindex={usaha.foto.length > 1 ? 0 : undefined}>
+          <div class="foto" tabindex={usaha.foto.length > 1 ? 0 : undefined} data-foto>
             {usaha.foto.length ? (
               usaha.foto.map((id, i) => (
                 <FotoAtauIkon
@@ -53,72 +53,82 @@ const jalur = `/usaha/${usaha?.slug}`;
           </div>
           <div class="alat">
             <a href="/jelajahi" data-kembali aria-label="Kembali">
-              <ChevronLeft size={24} aria-hidden="true" />
+              <ChevronLeft size={22} aria-hidden="true" />
             </a>
-            <TombolSimpan slug={usaha.slug} nama={usaha.nama} />
             <button type="button" data-bagikan={usaha.nama} aria-label={`Bagikan ${usaha.nama}`}>
-              <Share2 size={22} aria-hidden="true" />
+              <Share2 size={19} aria-hidden="true" />
             </button>
+            <TombolSimpan slug={usaha.slug} nama={usaha.nama} />
           </div>
-          {usaha.foto.length > 1 && <p class="jumlah">{usaha.foto.length} foto</p>}
+          {usaha.foto.length > 1 && (
+            <p class="jumlah">
+              <span data-foto-ke>1</span> dari {usaha.foto.length}
+            </p>
+          )}
         </div>
 
         <div class="isi">
-          <section class="kartu utama">
+          <section>
+            <StatusBuka jam={usaha.jamBuka} />
             <h1>{usaha.nama}</h1>
             <p class="kecil">{usaha.kategori}</p>
             {usaha.deskripsi && <p class="deskripsi">{usaha.deskripsi}</p>}
-            <ul class="fakta">
-              {status && (
-                <li>
-                  <Clock size={20} aria-hidden="true" />
-                  <details>
-                    <summary class:list={[{ buka: status.buka }]}>{status.teks}</summary>
-                    <dl>
-                      {jam.map((baris) => (
-                        <div>
-                          <dt>{baris.hari}</dt>
-                          <dd>{baris.jam}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </details>
-                </li>
-              )}
-              <li>
-                <MapPin size={20} aria-hidden="true" />
-                <span>{usaha.alamat}</span>
-              </li>
-              {gabung && (
-                <li>
-                  <Wallet size={20} aria-hidden="true" />
-                  <span>{gabung}</span>
-                </li>
-              )}
-              {usaha.instagram && (
-                <li>
-                  <AtSign size={20} aria-hidden="true" />
-                  <a href={`https://www.instagram.com/${usaha.instagram}/`} rel="nofollow noopener">
-                    Instagram {usaha.instagram}
-                  </a>
-                </li>
-              )}
-              {usaha.tiktok && (
-                <li>
-                  <Music2 size={20} aria-hidden="true" />
-                  <a href={`https://www.tiktok.com/@${usaha.tiktok}`} rel="nofollow noopener">
-                    TikTok {usaha.tiktok}
-                  </a>
-                </li>
-              )}
-            </ul>
           </section>
 
-          <section class="kartu">
-            <h2>Produk dan harga</h2>
-            <DaftarProduk produk={usaha.produk.slice(0, TAMPIL)} kategori={usaha.kategori} />
+          <ul class="fakta">
+            {jam.length > 0 && (
+              <li class="jam">
+                <Clock size={20} aria-hidden="true" />
+                <dl>
+                  {jam.map((baris) => (
+                    <div>
+                      <dt>{baris.hari}</dt>
+                      <dd>{baris.jam}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            )}
+            <li class="alamat">
+              <MapPin size={20} aria-hidden="true" />
+              <strong>{usaha.alamat}</strong>
+              {usaha.titikMaps ? (
+                <a href={usaha.titikMaps} target="_blank" rel="noopener">
+                  Buka peta
+                </a>
+              ) : (
+                <span>Alamat</span>
+              )}
+            </li>
+            {gabung && (
+              <li class="bayar">
+                <Wallet size={20} aria-hidden="true" />
+                <strong>{gabung}</strong>
+                <span>Cara bayar</span>
+              </li>
+            )}
+          </ul>
+
+          {(usaha.instagram || usaha.tiktok) && (
+            <p class="deretan">
+              {usaha.instagram && (
+                <a class="pil" href={`https://www.instagram.com/${usaha.instagram}/`} rel="nofollow noopener">
+                  Instagram {usaha.instagram}
+                </a>
+              )}
+              {usaha.tiktok && (
+                <a class="pil" href={`https://www.tiktok.com/@${usaha.tiktok}`} rel="nofollow noopener">
+                  TikTok {usaha.tiktok}
+                </a>
+              )}
+            </p>
+          )}
+
+          <section>
+            <h2>Menu dan harga</h2>
+            <DaftarProduk produk={usaha.produk.slice(0, TAMPIL)} />
             {usaha.produk.length > TAMPIL && (
-              <a class="tombol lembut" href={`${jalur}/menu`}>
+              <a class="tombol garis lebar semua" href={`${jalur}/menu`}>
                 Lihat semua, {usaha.produk.length} produk
               </a>
             )}
@@ -132,13 +142,8 @@ const jalur = `/usaha/${usaha?.slug}`;
 
         <div class="pesan">
           <div>
-            {usaha.titikMaps && (
-              <a class="tombol garis" href={usaha.titikMaps} target="_blank" rel="noopener">
-                Maps
-              </a>
-            )}
             <a
-              class="tombol hijau"
+              class="tombol"
               target="_blank"
               rel="noopener"
               href={tautanWhatsapp(
@@ -146,7 +151,7 @@ const jalur = `/usaha/${usaha?.slug}`;
                 `Halo ${usaha.nama}, saya melihat usaha ini di Etalase Karangturi. Saya mau bertanya tentang produknya.`,
               )}
             >
-              Pesan lewat WhatsApp
+              <MessageCircle size={20} aria-hidden="true" /> Pesan lewat WhatsApp
             </a>
           </div>
         </div>
@@ -161,23 +166,31 @@ const jalur = `/usaha/${usaha?.slug}`;
 
   pasangBagikan();
   pasangKembali();
+
+  // Nomor foto mengikuti foto yang sedang terlihat.
+  const foto = document.querySelector<HTMLElement>('[data-foto]');
+  foto?.addEventListener('scroll', () => {
+    const ke = document.querySelector('[data-foto-ke]');
+    if (ke) ke.textContent = String(Math.round(foto.scrollLeft / foto.clientWidth) + 1);
+  });
 </script>
 
 <style>
   article {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
   }
 
   .gambar {
     position: relative;
-    max-width: 1040px;
+    max-width: 760px;
     margin: 0 auto;
   }
 
   .foto {
     display: flex;
     overflow-x: auto;
-    height: min(64vw, 380px);
+    height: min(92vw, 420px);
+    border-radius: 0 0 32px 32px;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
@@ -207,104 +220,136 @@ const jalur = `/usaha/${usaha?.slug}`;
     height: 44px;
     border: 0;
     border-radius: 999px;
-    background: var(--netral-0);
-    color: var(--teks-utama);
-  }
-
-  .alat > :global(*) {
-    box-shadow: 0 1px 6px rgb(23 36 43 / 20%);
+    background: var(--putih);
+    color: var(--tinta);
   }
 
   .jumlah {
     position: absolute;
     right: 16px;
-    bottom: 40px;
-    padding: 3px 10px;
+    bottom: 16px;
+    padding: 5px 12px;
     border-radius: 999px;
-    background: rgb(23 36 43 / 75%);
-    color: var(--netral-0);
-    font-size: 0.8125rem;
+    background: var(--tinta);
+    color: var(--putih);
+    font-size: 0.75rem;
     font-weight: 600;
+    line-height: 1.3333;
   }
 
-  .utama {
-    position: relative;
-    margin-top: -44px;
-    gap: 8px;
+  .isi {
+    max-width: 760px;
+    gap: 22px;
+  }
+
+  h1 {
+    margin-top: 10px;
+  }
+
+  .isi .kecil {
+    margin-top: 4px;
   }
 
   .deskripsi {
-    color: var(--teks-redup);
+    max-width: 640px;
+    margin-top: 10px;
   }
 
   .fakta {
     display: grid;
-    gap: 4px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
   .fakta li {
     display: flex;
-    gap: 10px;
-    min-height: 32px;
-    padding: 4px 0;
-  }
-
-  .fakta li > :global(svg) {
-    flex: none;
-    margin-top: 1px;
-    color: var(--primer-600);
-  }
-
-  .fakta li > :global(:last-child) {
+    flex-direction: column;
     min-width: 0;
+    padding: 14px;
+    border-radius: 20px;
+    background: var(--langit-muda);
+  }
+
+  .fakta .jam {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 14px;
+    background: var(--kuning-muda);
+  }
+
+  .fakta .bayar {
+    background: #ffe3ee;
+  }
+
+  .fakta .alamat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .fakta :global(svg) {
+    flex: none;
+  }
+
+  .fakta strong {
+    margin: 12px 0 auto;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3846;
     overflow-wrap: anywhere;
   }
 
-  summary {
-    cursor: pointer;
+  .fakta li > :is(span, a) {
+    padding-top: 4px;
+    color: #4a4c5e;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4167;
   }
 
-  summary.buka {
-    color: var(--daun-800);
-    font-weight: 600;
+  .fakta li > a {
+    margin-bottom: -10px;
+    padding: 8px 0 10px;
+    color: var(--biru);
+    font-weight: 700;
   }
 
   dl {
     display: grid;
-    gap: 4px;
-    padding: 8px 0;
-    font-size: 0.8125rem;
+    flex: 1;
+    gap: 6px;
   }
 
   dl div {
     display: flex;
-    flex-wrap: wrap;
-    gap: 2px 12px;
+    flex-direction: column-reverse;
+    line-height: 1.3333;
   }
 
   dt {
-    min-width: 128px;
-    color: var(--teks-redup);
+    color: #4a4c5e;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  dd {
+    font-weight: 700;
+  }
+
+  .semua {
+    margin-top: 16px;
   }
 
   .pesan {
     position: fixed;
     inset: auto 0 0;
     z-index: 10;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    background: var(--netral-0);
-    box-shadow: 0 -1px 6px rgb(23 36 43 / 10%);
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+    background: var(--putih);
   }
 
   .pesan > div {
-    display: flex;
-    gap: 10px;
+    display: grid;
     max-width: 608px;
     margin: 0 auto;
-  }
-
-  .pesan .hijau {
-    flex: 1;
   }
 
   .kabar {
@@ -313,9 +358,37 @@ const jalur = `/usaha/${usaha?.slug}`;
     z-index: 11;
     width: fit-content;
     margin: 0 auto;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: var(--teks-utama);
-    color: var(--netral-0);
+    padding: 12px 18px;
+    border-radius: 20px;
+    background: var(--tinta);
+    color: var(--putih);
+  }
+
+  @media (min-width: 768px) {
+    .gambar {
+      margin-top: 24px;
+      padding: 0 24px;
+    }
+
+    .foto {
+      border-radius: 32px;
+    }
+
+    .alat {
+      inset: 16px 40px auto;
+    }
+
+    .jumlah {
+      right: 40px;
+    }
+
+    .fakta {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .fakta .jam,
+    .fakta .alamat:last-child {
+      grid-column: auto;
+    }
   }
 </style>

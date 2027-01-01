@@ -16,20 +16,22 @@ const { id, judul } = Astro.props;
   dialog {
     width: min(480px, calc(100vw - 32px));
     max-height: calc(100dvh - 32px);
-    padding: 20px;
+    padding: 28px 20px 20px;
     border: 0;
-    border-radius: 20px;
-    color: var(--teks-utama);
+    border-radius: 32px;
+    color: var(--tinta);
   }
 
   dialog::backdrop {
-    background: rgb(8 54 74 / 55%);
+    background: rgb(18 24 63 / 60%);
   }
 
   h2 {
-    margin-bottom: 12px;
-    font-size: 1.25rem;
-    line-height: 1.4;
+    margin-bottom: 14px;
+    font-size: 1.4375rem;
+    font-weight: 600;
+    line-height: 1.1739;
+    letter-spacing: -0.03em;
   }
 
   dialog :global(form) {
@@ -42,5 +44,16 @@ const { id, judul } = Astro.props;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+  }
+
+  /* Di HP, dialog muncul dari bawah supaya tombolnya dekat dengan ibu jari. */
+  @media (max-width: 767px) {
+    dialog {
+      width: 100%;
+      max-width: none;
+      margin: auto 0 0;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      border-radius: 32px 32px 0 0;
+    }
   }
 </style>

@@ -4,8 +4,8 @@
   "lang": "id",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F3F6F8",
-  "theme_color": "#0E4F6B",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2B45E0",
   "icons": [
     { "src": "/ikon-180.png", "sizes": "180x180", "type": "image/png" },
     { "src": "/ikon-512.png", "sizes": "512x512", "type": "image/png" }

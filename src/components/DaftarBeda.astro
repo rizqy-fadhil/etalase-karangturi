@@ -1,42 +1,38 @@
 ---
-import { ArrowRight } from '@lucide/astro';
 import type { Beda } from '../lib/usaha/beda';
 import { alamatFoto } from '../lib/foto';
 
 interface Props {
   beda: Beda[];
   tanpaFoto?: boolean;
+  /** Nama kotak lama dan baru. */
+  label?: [string, string];
 }
 
-const { beda, tanpaFoto } = Astro.props;
+const { beda, tanpaFoto, label = ['Sebelum', 'Sesudah'] } = Astro.props;
 ---
 
 <ul>
   {
     beda.map(({ judul, sebelum, sesudah, foto }) => (
-      <li class="kartu">
+      <li>
         <h3>{judul}</h3>
-        <div class="banding">
-          {(['sebelum', 'sesudah'] as const).map((sisi) => (
-            <>
-              {sisi === 'sesudah' && <ArrowRight size={20} aria-hidden="true" />}
-              <div class={sisi}>
-                <p class="kecil">{sisi === 'sebelum' ? 'Sebelum' : 'Sesudah'}</p>
-                {foto && !tanpaFoto && foto[sisi].length ? (
-                  <div class="deretan">
-                    {foto[sisi].map((id) => (
-                      <a href={alamatFoto(id, 'besar')} target="_blank" rel="noopener">
-                        <img src={alamatFoto(id)} alt={`${judul}, ${sisi}`} width="64" height="64" />
-                      </a>
-                    ))}
-                  </div>
-                ) : (
-                  <p class="nilai">{(sisi === 'sebelum' ? sebelum : sesudah) ?? 'Tidak ada'}</p>
-                )}
+        {(['sebelum', 'sesudah'] as const).map((sisi, i) => (
+          <div class={sisi}>
+            <p class="kecil">{label[i]}</p>
+            {foto && !tanpaFoto && foto[sisi].length ? (
+              <div class="deretan">
+                {foto[sisi].map((id) => (
+                  <a href={alamatFoto(id, 'besar')} target="_blank" rel="noopener">
+                    <img src={alamatFoto(id)} alt={`${judul}, ${sisi}`} width="72" height="72" />
+                  </a>
+                ))}
               </div>
-            </>
-          ))}
-        </div>
+            ) : (
+              <p class="nilai">{(i ? sesudah : sebelum) ?? 'Belum diisi'}</p>
+            )}
+          </div>
+        ))}
       </li>
     ))
   }
@@ -46,31 +42,24 @@ const { beda, tanpaFoto } = Astro.props;
   ul {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 24px;
   }
 
   h3 {
-    font-size: 0.9375rem;
+    margin-bottom: 10px;
     font-weight: 600;
-  }
-
-  .banding {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 10px;
   }
 
   .sebelum,
   .sesudah {
-    align-self: stretch;
-    padding: 10px 14px;
-    border-radius: 12px;
-    background: var(--netral-50);
+    margin-bottom: 8px;
+    padding: 14px 18px;
+    border-radius: 20px;
+    background: var(--panel);
   }
 
   .sesudah {
-    background: var(--daun-100);
+    background: var(--biru-muda);
   }
 
   .nilai {
@@ -78,13 +67,13 @@ const { beda, tanpaFoto } = Astro.props;
     white-space: pre-line;
   }
 
-  .sesudah .nilai,
-  .sesudah .kecil {
-    color: var(--daun-800);
+  .deretan {
+    margin-top: 6px;
   }
 
   img {
+    height: 72px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 14px;
   }
 </style>

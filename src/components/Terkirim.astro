@@ -1,27 +1,23 @@
 ---
-import { CircleCheck } from '@lucide/astro';
+import type { ComponentProps } from 'astro/types';
+import BlokWarna from './BlokWarna.astro';
 
 /** Menggantikan formulir setelah kiriman berhasil. Teks `{nama}` diisi nama usaha. */
-interface Props {
+interface Props extends ComponentProps<typeof BlokWarna> {
   judul: string;
   pesan: string;
-  langkah: string[];
 }
 
-const { judul, pesan, langkah } = Astro.props;
+const { judul, pesan, ...blok } = Astro.props;
 ---
 
-<section class="terkirim" data-terkirim hidden>
-  <CircleCheck size={64} stroke-width={1.5} aria-hidden="true" />
-  <h2 tabindex="-1">{judul}</h2>
-  <p class="redup" data-pesan>{pesan}</p>
-  <div class="kartu">
-    <h3>Setelah ini</h3>
-    <ol>
-      {langkah.map((satu) => <li>{satu}</li>)}
-    </ol>
+<section data-terkirim hidden>
+  <BlokWarna {...blok}><h1 tabindex="-1">{judul}</h1></BlokWarna>
+  <div class="isi isi-sempit">
+    <p data-pesan>{pesan}</p>
+    <a class="tombol" href="/akun">Lihat usaha saya</a>
+    <a class="tombol garis" href="/">Kembali ke beranda</a>
   </div>
-  <a class="tombol" href="/">Kembali ke beranda</a>
 </section>
 
 <script>
@@ -32,59 +28,19 @@ const { judul, pesan, langkah } = Astro.props;
     document.querySelectorAll<HTMLElement>('[data-sebelum-terkirim]').forEach((el) => (el.hidden = true));
     bagian.hidden = false;
     window.scrollTo(0, 0);
-    bagian.querySelector('h2')!.focus();
+    bagian.querySelector('h1')!.focus();
   });
 </script>
 
 <style>
-  .terkirim {
-    display: grid;
-    gap: 14px;
-    padding: 32px 8px;
-  }
-
-  .terkirim > :global(svg) {
-    color: var(--daun-600);
-  }
-
-  h2 {
-    outline: 0;
-    font-size: 1.625rem;
-    font-weight: 800;
-    line-height: 1.3077;
-  }
-
-  h3 {
-    font-size: 0.9375rem;
-  }
-
-  .redup {
-    color: var(--teks-redup);
-  }
-
-  ol {
-    display: grid;
+  .isi {
     gap: 10px;
-    counter-reset: langkah;
+    padding-top: 26px;
   }
 
-  li {
-    display: flex;
-    gap: 12px;
-    counter-increment: langkah;
-  }
-
-  li::before {
-    content: counter(langkah);
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 999px;
-    background: var(--primer-100);
-    color: var(--primer-700);
-    font-size: 0.8125rem;
-    font-weight: 700;
+  p {
+    margin-bottom: 14px;
+    font-size: 1rem;
+    line-height: 1.5625;
   }
 </style>

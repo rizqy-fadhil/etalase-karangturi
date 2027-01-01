@@ -7,7 +7,7 @@ import { milikSaya } from '../../../lib/data/akun';
 const id = Astro.params.id!;
 const { pengguna } = Astro.locals;
 if (!pengguna) return Astro.redirect(`/masuk?ke=${encodeURIComponent(Astro.url.pathname)}`);
-const boleh = await milikSaya(env.DB, pengguna.email, id);
+const boleh = await milikSaya(env.DB, pengguna.identitas, id);
 if (!boleh) Astro.response.status = 404;
 ---
 

@@ -5,34 +5,34 @@
     <clipPath id="c"><rect width="1280" height="360" rx="24"/></clipPath>
     <g id="kartu">
       <rect width="164" height="190" rx="16" fill="#FFFFFF"/>
-      <rect x="16" y="130" width="104" height="12" rx="6" fill="#17242B"/>
-      <rect x="16" y="154" width="70" height="10" rx="5" fill="#D3DCE1"/>
+      <rect x="16" y="130" width="104" height="12" rx="6" fill="#1B1B2F"/>
+      <rect x="16" y="154" width="70" height="10" rx="5" fill="#D9DAE3"/>
     </g>
   </defs>
   <g clip-path="url(#c)">
-    <rect width="1280" height="360" fill="#0E4F6B"/>
+    <rect width="1280" height="360" fill="#2B45E0"/>
     <g font-family="'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif">
-      <text x="64" y="92" fill="#E9B949" font-size="24" font-weight="700">Etalase Karangturi</text>
+      <text x="64" y="92" fill="#FFD94A" font-size="24" font-weight="700">Etalase Karangturi</text>
       <text x="64" y="172" fill="#FFFFFF" font-size="50" font-weight="800" letter-spacing="-1">Usaha warga,</text>
       <text x="64" y="232" fill="#FFFFFF" font-size="50" font-weight="800" letter-spacing="-1">mudah ditemukan</text>
-      <text x="64" y="288" fill="#DCEBF1" font-size="21">Katalog UMKM Kelurahan Karangturi, Gresik</text>
+      <text x="64" y="288" fill="#E6EAFF" font-size="21">Katalog UMKM Kelurahan Karangturi, Gresik</text>
     </g>
     <g transform="translate(664 0)">
-      <rect y="0" width="552" height="64" fill="#F0F6F9"/>
-      <g fill="#16698A"><rect x="0" width="92" height="64"/><rect x="184" width="92" height="64"/><rect x="368" width="92" height="64"/></g>
-      <g><circle cx="46" cy="64" r="46" fill="#16698A"/><circle cx="138" cy="64" r="46" fill="#F0F6F9"/><circle cx="230" cy="64" r="46" fill="#16698A"/><circle cx="322" cy="64" r="46" fill="#F0F6F9"/><circle cx="414" cy="64" r="46" fill="#16698A"/><circle cx="506" cy="64" r="46" fill="#F0F6F9"/></g>
+      <rect y="0" width="552" height="64" fill="#FFFFFF"/>
+      <g fill="#2036BD"><rect x="0" width="92" height="64"/><rect x="184" width="92" height="64"/><rect x="368" width="92" height="64"/></g>
+      <g><circle cx="46" cy="64" r="46" fill="#2036BD"/><circle cx="138" cy="64" r="46" fill="#FFFFFF"/><circle cx="230" cy="64" r="46" fill="#2036BD"/><circle cx="322" cy="64" r="46" fill="#FFFFFF"/><circle cx="414" cy="64" r="46" fill="#2036BD"/><circle cx="506" cy="64" r="46" fill="#FFFFFF"/></g>
     </g>
     <g transform="translate(674 140)">
-      <use href="#kartu"/><rect x="12" y="12" width="140" height="102" rx="10" fill="#FBF1D6"/>
-      <path d="M46 62h72a36 36 0 0 1-72 0zM66 30v18M82 26v22M98 30v18" fill="none" stroke="#6B4E09" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#kartu"/><rect x="12" y="12" width="140" height="102" rx="10" fill="#FFF1BF"/>
+      <path d="M46 62h72a36 36 0 0 1-72 0zM66 30v18M82 26v22M98 30v18" fill="none" stroke="#6A4B00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g transform="translate(858 140)">
-      <use href="#kartu"/><rect x="12" y="12" width="140" height="102" rx="10" fill="#E3F0E6"/>
-      <path d="M60 46h44l-6 50H66zM54 46h56M82 46l6-20h12" fill="none" stroke="#256340" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#kartu"/><rect x="12" y="12" width="140" height="102" rx="10" fill="#CDEFD3"/>
+      <path d="M60 46h44l-6 50H66zM54 46h56M82 46l6-20h12" fill="none" stroke="#17633F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <g transform="translate(1042 140)">
-      <use href="#kartu"/><rect x="12" y="12" width="140" height="102" rx="10" fill="#DCEBF1"/>
-      <path d="M50 54h64l-8 42H58zM42 54h80M62 54l14-26M102 54L88 28" fill="none" stroke="#16698A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#kartu"/><rect x="12" y="12" width="140" height="102" rx="10" fill="#E6EAFF"/>
+      <path d="M50 54h64l-8 42H58zM42 54h80M62 54l14-26M102 54L88 28" fill="none" stroke="#2036BD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </g>
 </svg>

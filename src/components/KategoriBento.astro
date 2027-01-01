@@ -1,0 +1,94 @@
+---
+import { KATEGORI, type Kategori } from '../lib/konstanta';
+
+const GAMBAR: Record<Kategori, string> = {
+  Makanan: 'otak-otak-bandeng',
+  Minuman: 'es-siwalan',
+  Camilan: 'rempeyek',
+  'Oleh-oleh': 'pudak',
+  Jasa: 'jahit',
+  Toko: 'sembako',
+};
+---
+
+<ul>
+  {
+    KATEGORI.map((nama) => (
+      <li>
+        <a href={`/jelajahi?kategori=${nama}`} class={`warna-${nama.toLowerCase()}`}>
+          {nama}
+          <img src={`/images/potongan/${GAMBAR[nama]}.webp`} alt="" loading="lazy" decoding="async" />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 104px;
+    padding: 14px 16px;
+    border-radius: 24px;
+    background: var(--pastel);
+    color: var(--tinta);
+    font-weight: 700;
+    line-height: 1.3333;
+    text-decoration: none;
+  }
+
+  img {
+    position: absolute;
+    right: -14px;
+    bottom: -20px;
+    width: 104px;
+    transition: transform 0.2s;
+  }
+
+  .warna-minuman img {
+    right: 10px;
+    bottom: -18px;
+    width: 62px;
+  }
+
+  .warna-jasa img {
+    bottom: -8px;
+  }
+
+  a:hover img {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+
+  @media (min-width: 768px) {
+    ul {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    a {
+      height: 168px;
+    }
+
+    img {
+      right: -10px;
+      width: 128px;
+    }
+
+    .warna-minuman img {
+      width: 84px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+  }
+</style>

@@ -13,13 +13,18 @@ interface Props {
   bahaya?: boolean;
   /** Halaman yang dibuka setelah berhasil. Tanpa ini, halaman dimuat ulang. */
   lalu?: string;
+  /**
+   * Ikut membuatkan kata sandi sementara di browser. Isinya pemilik kata sandi, atau `true` bila
+   * diambil dari isian `identitas`.
+   */
+  sandi?: string | true;
 }
 
-const { id, judul, api, metode = 'POST', isi, tombol, bahaya, lalu } = Astro.props;
+const { id, judul, api, metode = 'POST', isi, tombol, bahaya, lalu, sandi } = Astro.props;
 ---
 
 <Dialog id={id} judul={judul}>
-  <form data-api={api} data-metode={metode} data-isi={isi && JSON.stringify(isi)} data-lalu={lalu} novalidate>
+  <form data-api={api} data-metode={metode} data-isi={isi && JSON.stringify(isi)} data-lalu={lalu} data-sandi={sandi} novalidate>
     <slot />
     <p class="galat" role="alert" data-galat-umum hidden></p>
     <div class="aksi-dialog">

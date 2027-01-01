@@ -1,7 +1,6 @@
 import { buatSlug } from '../format';
 import type { Kategori, MetodeBayar } from '../konstanta';
 import type { IsiUsaha, JamBuka, Produk } from '../usaha/tipe';
-import { perintahHubungkan } from './akun';
 import { catat, type Tindakan } from './riwayat';
 import type { Admin } from './sesi';
 import { idBaru, jaga, jalankan, kini, type Db } from './umum';
@@ -89,12 +88,26 @@ export interface BarisUsahaAdmin {
   foto: string | null;
 }
 
-export async function daftarUsahaAdmin(db: Db, cari = '') {
+/** Data yang sebaiknya dilengkapi. Kuncinya dipakai di alamat /admin/umkm?kurang=... */
+export const KURANG = {
+  foto: { judul: 'Belum ada foto', syarat: 'NOT EXISTS (SELECT 1 FROM usaha_foto WHERE usaha_id = usaha.id)' },
+  peta: { judul: 'Titik peta belum ada', syarat: 'titik_maps IS NULL' },
+  akun: {
+    judul: 'Belum terhubung akun pemilik',
+    syarat: 'NOT EXISTS (SELECT 1 FROM usaha_akun WHERE usaha_id = usaha.id)',
+  },
+  jam: { judul: 'Jam buka kosong', syarat: 'jam_buka IS NULL' },
+  deskripsi: { judul: 'Deskripsi kosong', syarat: 'deskripsi IS NULL' },
+} as const;
+export type Kurang = keyof typeof KURANG;
+
+export async function daftarUsahaAdmin(db: Db, cari = '', kurang?: Kurang) {
   const { results } = await db
     .prepare(
       `SELECT id, nama, kategori, alamat, status,
         (SELECT foto_id FROM usaha_foto WHERE usaha_id = usaha.id ORDER BY urutan LIMIT 1) AS foto
-      FROM usaha WHERE instr(lower(nama), ?1) OR instr(lower(nama_pemilik), ?1) OR ?1 = ''
+      FROM usaha WHERE (instr(lower(nama), ?1) OR instr(lower(nama_pemilik), ?1) OR ?1 = '')
+      ${kurang ? `AND ${KURANG[kurang].syarat}` : ''}
       ORDER BY nama COLLATE NOCASE`,
     )
     .bind(cari.trim().toLowerCase())
@@ -200,14 +213,12 @@ export async function tambahUsaha(
   db: Db,
   admin: Admin,
   isi: IsiUsaha,
-  lain: { persetujuanPada: string; catatanAdmin: string | null; emailPemilik?: string | null },
+  lain: { persetujuanPada: string; catatanAdmin: string | null },
 ) {
   const id = idBaru();
-  const { emailPemilik, ...usaha } = lain;
   await denganSlug(db, isi.nama, (slug) =>
     jalankan(db, [
-      ...perintahTambah(db, { id, slug, isi, ...usaha }),
-      ...(emailPemilik ? [perintahHubungkan(db, id, emailPemilik)] : []),
+      ...perintahTambah(db, { id, slug, isi, ...lain }),
       catat(db, admin, { tindakan: 'tambah', usahaId: id, judul: isi.nama, sesudah: isi }),
     ]),
   );

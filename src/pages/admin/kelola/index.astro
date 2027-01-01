@@ -1,0 +1,154 @@
+---
+import { env } from 'cloudflare:workers';
+import { ChevronRight, Plus } from '@lucide/astro';
+import AksiDialog from '../../../components/AksiDialog.astro';
+import Dialog from '../../../components/Dialog.astro';
+import Isian from '../../../components/Isian.astro';
+import Admin from '../../../layouts/Admin.astro';
+import { daftarAdmin, MINIMAL_ADMIN } from '../../../lib/data/admin';
+import { inisial } from '../../../lib/format';
+import { identitasGoogle } from '../../../lib/identitas';
+
+const saya = Astro.locals.admin!;
+const semua = await daftarAdmin(env.DB);
+const bisaKeluar = semua.length > MINIMAL_ADMIN;
+const daftar = semua.map((admin, i) => {
+  const google = identitasGoogle(admin.identitas);
+  const lain = admin.id !== saya.id;
+  return { ...admin, i, google, lain, bisaDiatur: lain && (bisaKeluar || !google) };
+});
+---
+
+<Admin judul="Kelola admin" ket="Siapa saja yang bisa membuka panel ini." kembali="/admin/akun" aktif="/admin/akun">
+  <a class="tombol tinta" href="/admin/kelola/buat"><Plus size={18} aria-hidden="true" /> Buat akun admin</a>
+  <ul>
+    {
+      daftar.map(({ i, nama, identitas, google, lain, bisaDiatur }) => (
+        <li>
+          <span class="inisial" aria-hidden="true">{inisial(nama)}</span>
+          <div>
+            <h2>
+              {nama} {!lain && '(Anda)'}
+            </h2>
+            <p class="kecil">{google ? `Akun Google ${identitas}` : identitas}</p>
+          </div>
+          {bisaDiatur && (
+            <button type="button" data-buka={`atur-${i}`} aria-label={`Atur ${nama}`}>
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="kartu">
+    Minimal harus ada dua admin. Buat akun pengganti dulu sebelum mengeluarkan yang lama.
+  </p>
+  <button class="tombol garis" type="button" data-buka="tambah-google">Tambahkan akun Google</button>
+
+  <AksiDialog id="tambah-google" judul="Tambahkan akun Google" api="/api/admin/admin" tombol="Tambah">
+    <Isian nama="nama" label="Nama pengurus" maxlength={60} />
+    <Isian
+      nama="email"
+      label="Email akun Google"
+      type="email"
+      autocapitalize="none"
+      ket="Pakai akun milik pengurus sendiri, bukan akun bersama."
+    />
+  </AksiDialog>
+  {
+    daftar
+      .filter((admin) => admin.bisaDiatur)
+      .map(({ i, id, nama, identitas, google }) => (
+        <>
+          <Dialog id={`atur-${i}`} judul={nama}>
+            <div class="pilihan">
+              {!google && (
+                <button class="tombol" type="button" data-buka={`sandi-${i}`}>
+                  Buat kata sandi baru
+                </button>
+              )}
+              {bisaKeluar && (
+                <button class="tombol garis bahaya" type="button" data-buka={`keluarkan-${i}`}>
+                  Keluarkan
+                </button>
+              )}
+              <button class="tombol garis" type="button" data-tutup>
+                Batal
+              </button>
+            </div>
+          </Dialog>
+          {!google && (
+            <AksiDialog
+              id={`sandi-${i}`}
+              judul={`Buat kata sandi baru untuk ${nama}?`}
+              api={`/api/admin/admin/${id}/sandi`}
+              sandi={identitas}
+              tombol="Buat"
+            >
+              <p>Kata sandi lama langsung tidak berlaku, dan HP yang masih masuk dikeluarkan.</p>
+            </AksiDialog>
+          )}
+          {bisaKeluar && (
+            <AksiDialog
+              id={`keluarkan-${i}`}
+              judul={`Keluarkan ${nama}?`}
+              api={`/api/admin/admin/${id}/keluarkan`}
+              tombol="Keluarkan"
+              bahaya
+            >
+              <p>
+                {google
+                  ? `Akun ${identitas} langsung kehilangan akses ke panel admin.`
+                  : `Akun ${identitas} dihapus dan langsung tidak bisa dipakai masuk.`}
+              </p>
+            </AksiDialog>
+          )}
+        </>
+      ))
+  }
+</Admin>
+
+<style>
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 70px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--garis);
+  }
+
+  li > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  li button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--redup);
+  }
+
+  .kartu {
+    font-size: 0.875rem;
+  }
+
+  .pilihan {
+    display: grid;
+    gap: 10px;
+  }
+</style>

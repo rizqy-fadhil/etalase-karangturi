@@ -1,19 +1,21 @@
 ---
-import { BookOpen, Database, Globe, LogOut, QrCode, Users } from '@lucide/astro';
+import { ArrowUpRight, BookOpen, Download, Lock, LogOut, QrCode, Users } from '@lucide/astro';
 import DaftarMenu from '../../components/DaftarMenu.astro';
 import Admin from '../../layouts/Admin.astro';
+import { tulisIdentitas } from '../../lib/identitas';
 
-const { nama, email } = Astro.locals.admin!;
+const { nama, identitas } = Astro.locals.admin!;
 const menu = [
-  { ke: '/admin/kelola', nama: 'Kelola admin', ket: 'Tambah atau keluarkan pengurus', ikon: Users },
-  { ke: '/admin/data', nama: 'Data dan cadangan', ket: 'Unduh, impor, dan cadangkan', ikon: Database },
-  { ke: '/admin/qr', nama: 'QR beranda', ket: 'Poster dan stiker siap cetak', ikon: QrCode },
-  { ke: '/admin/panduan', nama: 'Panduan pengurus', ket: 'Bisa dicetak', ikon: BookOpen },
-  { ke: '/', nama: 'Buka website', ikon: Globe },
+  { ke: '/admin/kelola', nama: 'Kelola admin', ikon: Users },
+  { ke: '/admin/qr', nama: 'Cetak QR', ikon: QrCode },
+  { ke: '/admin/data', nama: 'Data dan cadangan', ikon: Download },
+  { ke: '/admin/panduan', nama: 'Panduan pengurus', ikon: BookOpen },
+  ...(Astro.locals.pengguna!.bersandi ? [{ ke: '/akun/kata-sandi', nama: 'Ganti kata sandi', ikon: Lock }] : []),
+  { ke: '/', nama: 'Lihat website', ikon: ArrowUpRight },
 ];
 ---
 
-<Admin judul={nama} ket={email} aktif="/admin/akun">
+<Admin judul={nama} ket={`Masuk sebagai ${tulisIdentitas(identitas)}`} aktif="/admin/akun">
   <DaftarMenu menu={menu}>
     <li>
       <form method="post" action="/api/keluar">

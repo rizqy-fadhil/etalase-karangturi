@@ -11,7 +11,7 @@ Proyek ini bagian dari KKN BBK 9 Universitas Airlangga, 9 sampai 29 Januari 2027
 | Tampilan | Untuk | Yang bisa dilakukan |
 | --- | --- | --- |
 | Pengunjung | Pembeli | Mencari, melihat menu dan harga, menyimpan, memesan lewat WhatsApp |
-| Mitra UMKM | Pemilik usaha | Mendaftar dan mengubah data dengan akun Google |
+| Mitra UMKM | Pemilik usaha | Mendaftar dan mengubah data dengan akun sendiri |
 | Admin | Tim KKN, lalu pengurus | Memeriksa pengajuan, mengelola data, mengganti admin |
 
 ## Prinsip
@@ -23,7 +23,7 @@ Proyek ini bagian dari KKN BBK 9 Universitas Airlangga, 9 sampai 29 Januari 2027
 
 ## Status
 
-Per 30 Desember 2026, desain di Figma dan dokumen perencanaan sudah tersedia. Semua halaman pengunjung, mitra, dan admin sudah dibuat dan lulus pengujian lokal. Yang belum: penayangan di Cloudflare, login Google sungguhan, uji di HP, dan data usaha asli.
+Per 1 Januari 2027, desain di Figma dan dokumen perencanaan sudah tersedia. Semua halaman pengunjung, mitra, dan admin sudah dibuat dan lulus pengujian lokal. Yang belum: penayangan di Cloudflare, login Google sungguhan, uji di HP, dan data usaha asli.
 
 ## Mulai dari mana
 

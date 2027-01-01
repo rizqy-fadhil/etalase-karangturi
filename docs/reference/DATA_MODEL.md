@@ -43,13 +43,14 @@ erDiagram
 | produk | usaha, nama, harga, satuan, urutan | Minimal 1 per usaha; harga boleh kosong |
 | foto | jenis, isi besar, isi kecil | Disimpan sebagai teks base64, karena BLOB dari D1 lebih mahal dibaca Worker (sekitar 8 ms dibanding 0,3 ms untuk 300 KB di laptop) |
 | usaha_foto | usaha, foto, urutan | Paling banyak 3 foto per usaha. Foto produk menempel di tabel produk |
-| pengajuan | jenis, usaha, email pengirim, isi, dasar, status, putaran, catatan, pemutus | Jenis: pendaftaran atau perubahan. `dasar` menyimpan data saat perubahan dibuat. Email dikosongkan bila akunnya dihapus |
+| pengajuan | jenis, usaha, identitas pengirim, isi, dasar, status, putaran, catatan, pemutus | Jenis: pendaftaran atau perubahan. `dasar` menyimpan data saat perubahan dibuat. Identitas dikosongkan bila akunnya dihapus |
 | pengajuan_foto | pengajuan, foto | Menjaga foto yang masih diperiksa |
-| admin | email, nama, aktif | Minimal dua admin aktif |
-| pengguna | ID Google, email, nama | Semua akun yang pernah masuk, admin maupun bukan |
+| admin | identitas, nama, aktif | Minimal dua admin aktif |
+| pengguna | kunci, identitas, nama | Semua akun, admin maupun bukan. `identitas` berisi email Google, nomor WhatsApp `628...`, atau nama pengguna admin. `kunci` diawali `google:` atau `sandi:` |
+| sandi | pengguna, hash, sementara_sampai | Hanya untuk akun berkata sandi. Tidak ikut cadangan |
 | sesi | pengguna, hash token, berakhir_pada | Dihapus saat keluar. Izin admin diperiksa ulang di setiap permintaan |
 | tersimpan | pengguna, usaha | Paling banyak 200 per akun. Tanpa akun, daftar hanya ada di HP |
-| usaha_akun | usaha, email | Akun pemilik. Terisi saat pendaftaran disetujui, atau dihubungkan admin |
+| usaha_akun | usaha, identitas | Akun pemilik. Terisi saat pendaftaran disetujui, atau dihubungkan admin |
 | riwayat | pelaku, tindakan, usaha, sebelum, sesudah, waktu | Hanya ditambah, tidak diubah |
 | batas_kiriman | hash akun atau alamat jaringan, jumlah, berakhir_pada | Hash berganti setiap jendela waktu |
 | penjaga | syarat | Selalu kosong. Membatalkan transaksi bila data sudah berubah |

@@ -1,18 +1,45 @@
 ---
-import Dialog from './Dialog.astro';
+import { CircleCheck } from '@lucide/astro';
+
+/** Layar setelah keputusan pengurus, dengan pesan siap kirim. Gayanya ada di AkunSiap. */
 ---
 
-<Dialog id="siap-kirim" judul="Kabari pemilik usaha">
+<dialog id="siap-kirim" aria-labelledby="siap-kirim-judul">
+  <div class="malam">
+    <CircleCheck size={44} stroke-width={1.5} color="#c9d0ff" aria-hidden="true" />
+    <h2 id="siap-kirim-judul">Tersimpan</h2>
+    <p>Kabari pemiliknya lewat WhatsApp. Pesannya sudah disiapkan.</p>
+  </div>
   <form method="dialog">
-    <p>Tersimpan. Pesan ini siap dikirim ke WhatsApp pemilik.</p>
     <div class="isian">
       <label for="isi-pesan">Isi pesan</label>
-      <textarea id="isi-pesan" rows="9" readonly></textarea>
+      <textarea id="isi-pesan" rows="6" readonly></textarea>
     </div>
-    <a class="tombol hijau" target="_blank" rel="noopener noreferrer" data-wa>Kirim lewat WhatsApp</a>
-    <div class="aksi-dialog">
+    <a class="tombol" target="_blank" rel="noopener noreferrer" data-wa autofocus>Kirim lewat WhatsApp</a>
+    <a class="tombol garis" target="_blank" data-halaman hidden>Lihat halaman usaha</a>
+    <div class="dua">
       <button class="tombol garis" type="button" data-salin-pesan>Salin pesan</button>
       <button class="tombol lembut">Selesai</button>
     </div>
   </form>
-</Dialog>
+</dialog>
+
+<style>
+  h2 {
+    margin-top: 16px;
+  }
+
+  .isian {
+    margin-bottom: 6px;
+  }
+
+  .dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .dua .tombol {
+    padding-inline: 10px;
+  }
+</style>

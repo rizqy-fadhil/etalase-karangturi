@@ -19,3 +19,9 @@ export const BATAS = {
   satuan: 20,
   harga: 100_000_000,
 } as const;
+
+/**
+ * Nomor WhatsApp pengurus untuk umum, misalnya '6281234567890'. Selama kosong, halaman bantuan
+ * meminta warga menemui pengurus langsung.
+ */
+export const WHATSAPP_PENGURUS = '';

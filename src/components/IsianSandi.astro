@@ -1,0 +1,62 @@
+---
+import { Eye, EyeOff } from '@lucide/astro';
+
+interface Props {
+  nama: string;
+  label: string;
+  ket?: string;
+  baru?: boolean;
+}
+
+const { nama, label, ket, baru } = Astro.props;
+const id = `isian-${nama}`;
+---
+
+<div class="isian">
+  <label for={id}>{label}</label>
+  <div class="kotak">
+    <input
+      id={id}
+      name={nama}
+      type="password"
+      maxlength="200"
+      autocomplete={baru ? 'new-password' : 'current-password'}
+      autocapitalize="none"
+      spellcheck="false"
+      aria-describedby={[ket && `${id}-ket`, `${id}-galat`].filter(Boolean).join(' ')}
+    />
+    <button type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" aria-controls={id} data-intip>
+      <Eye size={20} aria-hidden="true" /><EyeOff size={20} aria-hidden="true" />
+    </button>
+  </div>
+  {ket && <p class="kecil" id={`${id}-ket`}>{ket}</p>}
+  <p class="galat" id={`${id}-galat`} data-galat={nama} hidden></p>
+</div>
+
+<style>
+  .kotak {
+    position: relative;
+  }
+
+  .kotak input {
+    padding-right: 56px !important;
+  }
+
+  button {
+    position: absolute;
+    inset: 5px 6px auto auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--redup);
+  }
+
+  button[aria-pressed='false'] > :global(:last-child),
+  button[aria-pressed='true'] > :global(:first-child) {
+    display: none;
+  }
+</style>

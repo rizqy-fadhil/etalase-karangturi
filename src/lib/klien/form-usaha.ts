@@ -201,8 +201,10 @@ export function pasangFormUsaha(form: HTMLFormElement) {
 
     const gambar = cari<HTMLImageElement>('img', baris);
     const teks = cari('[data-teks-foto]', baris);
+    const kabarFoto = cari('[data-kabar-foto]', baris);
     const buangFoto = cari<HTMLButtonElement>('[data-buang-foto]', baris);
     const pasangFoto = (id: string | null) => {
+      cari<HTMLInputElement>('[data-foto-produk]', baris).title = id ? 'Ganti foto' : 'Tambah foto';
       baris.dataset.foto = id ?? '';
       if (id) gambar.src = alamatFoto(id);
       gambar.hidden = !id;
@@ -219,7 +221,10 @@ export function pasangFormUsaha(form: HTMLFormElement) {
       const masukan = kejadian.currentTarget as HTMLInputElement;
       const berkas = masukan.files?.[0];
       if (!berkas) return;
+      kabarFoto.textContent = 'Mengunggah foto...';
+      kabarFoto.hidden = false;
       const id = await unggah(berkas, 'produk', teks, cari('[data-galat-foto]', baris));
+      kabarFoto.hidden = true;
       masukan.value = '';
       if (id) pasangFoto(id);
       simpanDraf();
@@ -344,7 +349,6 @@ export function pasangFormUsaha(form: HTMLFormElement) {
       setuju: setuju?.checked,
       versi: versi ? Number(versi) : undefined,
       catatanAdmin: lain.get('catatanAdmin'),
-      emailPemilik: lain.get('emailPemilik') ?? undefined,
     });
     tombolKirim.disabled = false;
     tombolKirim.textContent = semula;

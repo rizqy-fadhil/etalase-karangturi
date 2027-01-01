@@ -1,0 +1,29 @@
+---
+interface Props {
+  /** Nama berkas di public/images/potongan. */
+  gambar: string;
+  /** Kategori yang warnanya dipakai sebagai latar. */
+  warna: string;
+}
+
+const { gambar, warna } = Astro.props;
+---
+
+<div class={`warna-${warna}`}><img src={`/images/potongan/${gambar}.webp`} alt="" /></div>
+
+<style>
+  div {
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 200px;
+    border-radius: 999px;
+    background: var(--pastel);
+  }
+
+  img {
+    width: auto;
+    max-width: 136px;
+    max-height: 110px;
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import FormAkun from '../components/FormAkun.astro';
+import Isian from '../components/Isian.astro';
+import IsianSandi from '../components/IsianSandi.astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import MasukGoogle from '../components/MasukGoogle.astro';
+import Publik from '../layouts/Publik.astro';
+import { tujuanAman } from '../lib/google';
+import { SANDI_MINIMAL } from '../lib/sandi';
+
+const ke = tujuanAman(Astro.url.searchParams.get('ke'), Astro.url.origin);
+if (Astro.locals.pengguna) return Astro.redirect(ke);
+---
+
+<Publik judul="Buat akun" aktif="/akun" tanpaNav>
+  <KepalaHalaman judul="Buat akun" ket="Cukup sekali, lalu bisa mendaftarkan usaha." kembali="/daftar" />
+  <div class="isi isi-sempit">
+    <FormAkun jenis="buat" api="/api/akun" ke={ke} tombol="Buat akun">
+      <Isian nama="nama" label="Nama Anda" autocomplete="name" maxlength={60} />
+      <Isian
+        nama="identitas"
+        label="Nomor WhatsApp"
+        type="tel"
+        autocomplete="username tel"
+        placeholder="0812 3456 7890"
+        maxlength={24}
+        ket="Dipakai untuk masuk dan menerima kabar."
+      />
+      <IsianSandi nama="sandi" label="Kata sandi" ket={`Minimal ${SANDI_MINIMAL} huruf atau angka.`} baru />
+    </FormAkun>
+    <p class="kecil tengah">Dengan membuat akun, Anda menyetujui <a href="/privasi">kebijakan privasi</a>.</p>
+    <MasukGoogle ke={ke} teks="Lanjut dengan Google" />
+    <p class="tengah">Sudah punya akun? <a href={`/masuk?ke=${encodeURIComponent(ke)}`}>Masuk</a></p>
+  </div>
+</Publik>

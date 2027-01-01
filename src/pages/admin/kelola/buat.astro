@@ -1,0 +1,34 @@
+---
+import Isian from '../../../components/Isian.astro';
+import Admin from '../../../layouts/Admin.astro';
+---
+
+<Admin judul="Buat akun admin" ket="Tidak perlu akun Google." kembali="/admin/kelola" aktif="/admin/akun">
+  <form data-api="/api/admin/admin" data-metode="POST" data-sandi="true" data-lalu="/admin/kelola" novalidate>
+    <Isian nama="nama" label="Nama pengurus" maxlength={60} ket="Nama ini tampil di riwayat." />
+    <Isian
+      nama="identitas"
+      label="Nama pengguna"
+      maxlength={30}
+      autocapitalize="none"
+      spellcheck="false"
+      placeholder="karangtaruna"
+      ket="Huruf kecil dan angka, tanpa spasi. Dipakai untuk masuk."
+    />
+    <p class="kartu">Kata sandi sementara dibuat otomatis dan wajib diganti saat pertama masuk.</p>
+    <p class="galat" role="alert" data-galat-umum hidden></p>
+    <button class="tombol" type="submit">Buat akun</button>
+  </form>
+</Admin>
+
+<style>
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .kartu {
+    font-size: 0.875rem;
+  }
+</style>

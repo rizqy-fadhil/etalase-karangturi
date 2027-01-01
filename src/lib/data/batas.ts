@@ -8,6 +8,9 @@ export const BATAS_KIRIMAN = {
   pengajuan: { jumlah: 20, menit: 60 },
   foto: { jumlah: 300, menit: 60 },
   masuk: { jumlah: 30, menit: 15 },
+  /** Percobaan kata sandi untuk satu akun, dari jaringan mana pun. */
+  sandi: { jumlah: 20, menit: 15 },
+  akun: { jumlah: 30, menit: 60 },
 } as const;
 
 /** Mencatat satu kiriman dan mengembalikan false bila batasnya terlewati. */

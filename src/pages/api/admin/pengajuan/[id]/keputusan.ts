@@ -35,5 +35,17 @@ export const POST: APIRoute = ({ locals, params, request, url }) =>
           : hasil.jenis === 'pendaftaran'
             ? PESAN.tayang(hasil.nama, halaman, akun)
             : PESAN.berubah(hasil.nama, halaman);
-    return Response.json({ kirim: siapKirim(hasil.whatsapp, pesan) });
+    const judul =
+      keputusan === 'tolak'
+        ? `Pengajuan ${hasil.nama} ditolak`
+        : keputusan === 'minta_perbaikan'
+          ? `Catatan untuk ${hasil.nama} tersimpan`
+          : hasil.jenis === 'pendaftaran'
+            ? `${hasil.nama} sudah tayang`
+            : `Perubahan ${hasil.nama} sudah tampil`;
+    return Response.json({
+      judul,
+      halaman: keputusan === 'setujui' ? halaman : undefined,
+      kirim: siapKirim(hasil.whatsapp, pesan),
+    });
   });
