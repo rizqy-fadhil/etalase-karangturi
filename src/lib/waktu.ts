@@ -31,7 +31,7 @@ export function statusBuka(jam: JamBuka | null, waktu = new Date()): StatusBuka 
     if (selesai <= mulai) selesai += SEHARI;
     if (kini.menit >= mulai && kini.menit < selesai) {
       const sehari = selesai - mulai === SEHARI;
-      return { buka: true, teks: sehari ? 'Buka 24 jam' : `Buka, sampai ${tulisJam(rentang[1])}` };
+      return { buka: true, teks: sehari ? 'Buka 24 jam' : `Buka sampai ${tulisJam(rentang[1])}` };
     }
   }
 
@@ -39,8 +39,8 @@ export function statusBuka(jam: JamBuka | null, waktu = new Date()): StatusBuka 
     const hari = (kini.hari + maju) % 7;
     const rentang = jam[hari];
     if (!rentang || (maju === 0 && menit(rentang[0]) <= kini.menit)) continue;
-    const kapan = maju === 0 ? '' : maju === 1 ? 'besok ' : `${HARI[hari]} `;
-    return { buka: false, teks: `Tutup, buka ${kapan}${tulisJam(rentang[0])}` };
+    const kapan = maju === 0 ? 'pukul ' : maju === 1 ? 'besok ' : `${HARI[hari]} `;
+    return { buka: false, teks: `Buka ${kapan}${tulisJam(rentang[0])}` };
   }
   return { buka: false, teks: 'Tutup' };
 }

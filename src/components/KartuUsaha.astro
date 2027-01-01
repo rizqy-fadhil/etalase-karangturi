@@ -1,8 +1,9 @@
 ---
 import type { RingkasanUsaha } from '../lib/data/publik';
 import { rupiah } from '../lib/format';
-import { statusBuka } from '../lib/waktu';
 import FotoAtauIkon from './FotoAtauIkon.astro';
+import StatusBuka from './StatusBuka.astro';
+import TombolSimpan from './TombolSimpan.astro';
 
 interface Props {
   usaha: RingkasanUsaha;
@@ -10,67 +11,33 @@ interface Props {
 }
 
 const { usaha, utama } = Astro.props;
-const status = statusBuka(usaha.jamBuka);
 ---
 
 <article>
   <div class="foto">
     <FotoAtauIkon foto={usaha.foto} kategori={usaha.kategori} utama={utama} ikon={36} />
-    {
-      status && (
-        <span class:list={['status', { buka: status.buka }]}>{status.buka ? 'Buka' : 'Tutup'}</span>
-      )
-    }
   </div>
-  <div class="teks">
-    <h3><a href={`/usaha/${usaha.slug}`}>{usaha.nama}</a></h3>
-    <p class="kecil">{usaha.kategori}</p>
-    {usaha.hargaMulai !== null && <p class="harga">Mulai {rupiah(usaha.hargaMulai)}</p>}
-  </div>
+  <h3><a href={`/usaha/${usaha.slug}`}>{usaha.nama}</a></h3>
+  <p class="kecil">{usaha.kategori}</p>
+  {usaha.hargaMulai !== null && <p class="harga">Mulai {rupiah(usaha.hargaMulai)}</p>}
+  <StatusBuka jam={usaha.jamBuka} />
+  <div class="simpan"><TombolSimpan slug={usaha.slug} nama={usaha.nama} /></div>
 </article>
 
 <style>
   article {
     position: relative;
-    overflow: hidden;
-    height: 100%;
-    border-radius: 16px;
-    background: var(--putih);
-    box-shadow: 0 1px 4px rgb(27 27 47 / 8%);
   }
 
   .foto {
-    position: relative;
-    aspect-ratio: 174 / 122;
-  }
-
-  .status {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: var(--putih);
-    color: var(--redup);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.3846;
-  }
-
-  .status.buka {
-    color: var(--hijau-tua);
-  }
-
-  .teks {
-    display: grid;
-    gap: 2px;
-    padding: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    margin-bottom: 10px;
+    border-radius: 24px;
   }
 
   h3 {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.4667;
+    line-height: 1.3333;
   }
 
   h3 a {
@@ -83,7 +50,7 @@ const status = statusBuka(usaha.jamBuka);
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 16px;
+    border-radius: 24px;
   }
 
   h3 a:focus-visible {
@@ -92,12 +59,22 @@ const status = statusBuka(usaha.jamBuka);
 
   h3 a:focus-visible::after {
     outline: 3px solid var(--biru);
-    outline-offset: -3px;
+    outline-offset: 2px;
   }
 
   .harga {
-    color: var(--biru);
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.4615;
+  }
+
+  .simpan {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+
+  article > :global(.lencana) {
+    margin-top: 8px;
   }
 </style>

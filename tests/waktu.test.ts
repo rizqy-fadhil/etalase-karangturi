@@ -9,10 +9,10 @@ const setiap = (buka: string, tutup: string): JamBuka => Array(7).fill([buka, tu
 describe('statusBuka', () => {
   it('buka tepat di jam buka dan tutup tepat di jam tutup', () => {
     const jam = setiap('05:30', '11:00');
-    expect(statusBuka(jam, wib(1, '05:29'))).toEqual({ buka: false, teks: 'Tutup, buka 05.30' });
-    expect(statusBuka(jam, wib(1, '05:30'))).toEqual({ buka: true, teks: 'Buka, sampai 11.00' });
+    expect(statusBuka(jam, wib(1, '05:29'))).toEqual({ buka: false, teks: 'Buka pukul 05.30' });
+    expect(statusBuka(jam, wib(1, '05:30'))).toEqual({ buka: true, teks: 'Buka sampai 11.00' });
     expect(statusBuka(jam, wib(1, '10:59'))?.buka).toBe(true);
-    expect(statusBuka(jam, wib(1, '11:00'))).toEqual({ buka: false, teks: 'Tutup, buka besok 05.30' });
+    expect(statusBuka(jam, wib(1, '11:00'))).toEqual({ buka: false, teks: 'Buka besok 05.30' });
   });
 
   it('memakai WIB walau server memakai UTC', () => {
@@ -25,7 +25,7 @@ describe('statusBuka', () => {
     const hanyaSabtu: JamBuka = [null, null, null, null, null, null, ['15:00', '01:00']];
     expect(statusBuka(hanyaSabtu, wib(6, '23:00'))?.buka).toBe(true);
     expect(statusBuka(hanyaSabtu, wib(7, '00:59'))?.buka).toBe(true);
-    expect(statusBuka(hanyaSabtu, wib(7, '01:00'))).toEqual({ buka: false, teks: 'Tutup, buka Sabtu 15.00' });
+    expect(statusBuka(hanyaSabtu, wib(7, '01:00'))).toEqual({ buka: false, teks: 'Buka Sabtu 15.00' });
     expect(statusBuka(hanyaSabtu, wib(6, '00:30'))?.buka).toBe(false);
   });
 

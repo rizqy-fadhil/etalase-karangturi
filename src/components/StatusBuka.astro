@@ -1,0 +1,12 @@
+---
+import type { JamBuka } from '../lib/usaha/tipe';
+import { statusBuka } from '../lib/waktu';
+
+interface Props {
+  jam: JamBuka | null;
+}
+
+const status = statusBuka(Astro.props.jam);
+---
+
+{status && <span class:list={['lencana', { hijau: status.buka }]}>{status.teks}</span>}

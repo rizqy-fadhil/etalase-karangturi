@@ -19,4 +19,4 @@ const { kategori, ukuran = 24 } = Astro.props;
 const Ikon = IKON[kategori];
 ---
 
-<span class="ikon-kategori"><Ikon size={ukuran} aria-hidden="true" /></span>
+<span class={`ikon-kategori warna-${kategori.toLowerCase()}`}><Ikon size={ukuran} aria-hidden="true" /></span>
