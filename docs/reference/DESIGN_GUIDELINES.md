@@ -4,70 +4,74 @@ Acuan utama adalah [design system di Figma](https://www.figma.com/design/xA1V6Ft
 
 ## Prinsip
 
+- Ceria di warna, tenang di tata letak. Latar putih, satu warna aksi, dan pastel hanya untuk kategori dan ajakan.
 - Dibuat untuk HP lebih dulu, lalu menyesuaikan layar lebar.
 - Foto produk menjadi daya tarik utama. Warna dan hiasan tidak bersaing dengannya.
 - Satu tindakan utama per layar.
 - Informasi yang tidak ada disembunyikan, bukan diisi tanda kosong.
+- Halaman pengurus memakai dasar yang sama, tetapi hampir tanpa pastel dan dengan judul yang lebih tipis.
 
 ## Warna
 
-![Palet warna](../assets/screenshots/design-system-warna.png)
+Nilai di kode ada di `src/styles/global.css`.
 
 | Token | Nilai | Pemakaian |
 | --- | --- | --- |
-| primer/50 | `#F0F6F9` | Latar biru sangat lembut |
-| primer/100 | `#DCEBF1` | Tombol kedua dan kotak info |
-| primer/600 | `#16698A` | Tautan dan ikon |
-| primer/700 | `#0E4F6B` | Warna utama: kepala dan tombol |
-| primer/900 | `#08364A` | Latar gelap banner |
-| aksen/100 | `#FBF1D6` | Latar status menunggu |
-| aksen/500 | `#E9B949` | Aksen kecil di logo |
-| aksen/800 | `#6B4E09` | Teks di atas kuning |
-| daun/100 | `#E3F0E6` | Latar status tayang |
-| daun/600 | `#2F7A4F` | Tombol WhatsApp dan berhasil |
-| daun/800 | `#256340` | Teks di atas hijau muda |
-| netral/0 | `#FFFFFF` | Kartu dan formulir |
-| netral/50 | `#F3F6F8` | Latar halaman |
-| netral/200 | `#D3DCE1` | Garis tepi |
-| teks/utama | `#17242B` | Judul dan isi |
-| teks/redup | `#55646D` | Keterangan |
-| bahaya/100 | `#FBE9E7` | Latar tombol tolak |
-| bahaya/600 | `#B3372B` | Teks tolak dan galat |
+| biru | `#2B45E0` | Tombol utama dan tautan |
+| biru-tua | `#2036BD` | Tombol utama saat disentuh |
+| biru-muda | `#E6EAFF` | Menu aktif, tombol kedua, kotak perubahan |
+| tinta | `#1B1B2F` | Teks utama, tombol gelap, pilihan aktif |
+| redup | `#5E6072` | Teks pendamping |
+| malam | `#12183F` | Panel utama di halaman pengurus |
+| abu, panel | `#F3F3F7`, `#F6F6F9` | Kolom isian dan kotak lembut |
+| garis, garis-tegas | `#E9E9F0`, `#D9DAE3` | Garis pemisah dan tepi tombol |
+| kuning | `#FFD94A` | Sorotan dan poster QR |
+| kuning-muda, kuning-tua | `#FFF1BF`, `#6A4B00` | Status menunggu |
+| hijau-muda, hijau-tua | `#D4F5E2`, `#17633F` | Status buka dan tayang |
+| merah-muda, merah | `#FDE8E6`, `#B3261E` | Galat dan tindakan berbahaya |
+| hati | `#D6336C` | Tanda usaha tersimpan |
 
-Kuning `aksen/500` tidak dipakai untuk teks di atas putih karena kontrasnya rendah.
+| Kategori | Pastel |
+| --- | --- |
+| Makanan | `#CDEFD3` |
+| Minuman | `#BFE3FF` |
+| Camilan | `#FFD3AE` |
+| Oleh-oleh | `#FFC4DC` |
+| Jasa | `#DCCBFF` |
+| Toko | `#FFE88A` |
+
+Teks di atas warna apa pun minimal punya kontras 4,5:1. Di atas pastel, pakai warna tinta.
 
 ## Huruf
 
 Satu keluarga huruf: **Plus Jakarta Sans**. Berkas huruf disajikan dari situs sendiri.
 
-![Skala huruf](../assets/screenshots/design-system-huruf.png)
-
 | Gaya | Ukuran / tinggi baris | Ketebalan |
 | --- | --- | --- |
-| Judul Besar | 26 / 34 | ExtraBold |
-| Judul | 20 / 28 | Bold |
-| Subjudul | 16 / 24 | Bold |
+| Judul layar | 34 / 38 | ExtraBold |
+| Judul halaman pengurus | 30 / 36, di laptop 34 / 41 | Medium |
+| Judul bagian | 20 / 26 | ExtraBold |
 | Isi | 15 / 23 | Regular |
-| Isi Tebal | 15 / 22 | SemiBold |
-| Tombol | 15 / 22 | Bold |
-| Kecil | 13 / 19 | Medium |
-| Kecil Tebal | 13 / 18 | SemiBold |
-| Label Navigasi | 11 / 14 | SemiBold |
+| Tombol | 15 | Bold |
+| Keterangan | 13 / 19 | Medium |
+| Label navigasi | 11 / 14 | SemiBold |
 
-## Jarak dan sudut
+## Bentuk
 
-- Jarak: 4, 8, 12, 16, 24, dan 32 px.
-- Sudut: 8, 12, 16, 20, dan 999 px untuk bentuk pil.
+- Tombol dan pilihan berbentuk pil, tinggi 52 px atau 44 px untuk yang ringkas.
+- Sudut foto dan panel 24 sampai 32 px, kolom isian 18 px.
 - Area sentuh minimal 44 x 44 px.
+- Dialog muncul dari bawah layar di HP.
 
 ## Navigasi
 
-| Tampilan | Isi navigasi bawah |
+| Tampilan | Isi navigasi |
 | --- | --- |
 | Pengunjung | Beranda, Jelajahi, Daftar Usaha, Tersimpan, Akun |
-| Admin | Pengajuan, UMKM, Riwayat, Akun |
+| Pengurus di HP | Ringkasan, Pengajuan, UMKM, Riwayat, Akun |
+| Pengurus di laptop (mulai 1024 px) | Menu samping: Ringkasan, Pengajuan, UMKM, Cetak QR, Riwayat, Data dan cadangan |
 
-Formulir mitra tidak memakai navigasi bawah agar pengisi tidak keluar tanpa sengaja.
+Formulir tidak memakai navigasi bawah agar pengisi tidak keluar tanpa sengaja.
 
 ## Ikon
 
@@ -79,7 +83,8 @@ Ikon di Figma berasal dari [Lucide](https://lucide.dev/), ukuran 24 px dengan ga
 | --- | --- | --- |
 | `public/images/logo/` | Logo kelompok KKN dan lambang Kabupaten Gresik | Jangan mengubah warna, bentuk, atau perbandingan ukuran |
 | `database/seed/foto/` | Foto produk contoh | Gambar buatan AI, hanya dipasang `npm run db:seed` di laptop dan tidak ikut ditayangkan |
-| `public/images/banner/` | Gambar banner beranda | Gambar buatan AI, diganti atau disetujui sebelum tayang |
+| `public/images/potongan/` | Potongan gambar untuk banner dan kategori | Gambar buatan AI, diganti atau disetujui sebelum tayang |
+| `public/images/tim-bbk9.webp` | Foto tim di halaman pembuat website | Hanya dengan izin orang di dalamnya |
 | `docs/assets/` | Gambar dokumentasi | Tidak ikut tayang di website |
 
 [Indeks reference](README.md) · [Beranda dokumentasi](../README.md)

@@ -9,6 +9,6 @@ Indeks seluruh dokumentasi proyek **Etalase Karangturi**.
 | **[Reference](reference/README.md)** | Arsitektur, model data, kontrak API, desain, bahasa, dan privasi. |
 | **[Operations](operations/README.md)** | Penayangan, cadangan, dan serah terima. |
 | **[Planning](planning/README.md)** | PRD, backlog, sprint, keputusan, test plan, dan Definition of Done. |
-| **[Galeri tampilan](assets/screenshots/README.md)** | Rancangan setiap layar dari Figma. |
+| **[Galeri tampilan](assets/screenshots/README.md)** | Tangkapan layar aplikasi dengan data contoh. |
 
 [Kembali ke README](../README.md) · [Kontribusi](../CONTRIBUTING.md) · [Lisensi MIT](../LICENSE)
