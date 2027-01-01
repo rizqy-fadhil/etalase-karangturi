@@ -1,21 +1,38 @@
 ---
 import { env } from 'cloudflare:workers';
-import { Search } from '@lucide/astro';
+import { Plus, Search } from '@lucide/astro';
 import BarisTaut from '../../../components/BarisTaut.astro';
 import Kosong from '../../../components/Kosong.astro';
 import Admin from '../../../layouts/Admin.astro';
-import { daftarUsahaAdmin } from '../../../lib/data/usaha';
+import { daftarUsahaAdmin, KURANG, type Kurang } from '../../../lib/data/usaha';
 
 const cari = Astro.url.searchParams.get('q')?.slice(0, 60) ?? '';
-const usaha = await daftarUsahaAdmin(env.DB, cari);
+const pilih = Astro.url.searchParams.get('kurang') ?? '';
+const kurang = Object.hasOwn(KURANG, pilih) ? (pilih as Kurang) : undefined;
+const usaha = await daftarUsahaAdmin(env.DB, cari, kurang);
+const sembunyi = usaha.filter((u) => u.status !== 'tayang').length;
+const ket = cari
+  ? `${usaha.length} usaha cocok`
+  : `${usaha.length - sembunyi} tayang${sembunyi ? `, ${sembunyi} disembunyikan` : ''}`;
 ---
 
-<Admin judul="UMKM" ket={cari ? `${usaha.length} usaha cocok` : `${usaha.length} usaha terdaftar`} aktif="/admin/umkm">
+<Admin judul="UMKM" ket={ket} aktif="/admin/umkm">
   <form slot="kepala" role="search">
     <Search size={20} aria-hidden="true" />
+    {kurang && <input type="hidden" name="kurang" value={kurang} />}
     <input type="search" name="q" value={cari} placeholder="Cari nama usaha atau pemilik" aria-label="Cari nama usaha atau pemilik" enterkeyhint="search" />
   </form>
-  <a class="tombol lembut" href="/admin/umkm/tambah">Tambah UMKM</a>
+  <a class="tombol tinta" href="/admin/umkm/tambah"><Plus size={18} aria-hidden="true" /> Tambah UMKM</a>
+  {
+    kurang && (
+      <p class="saring">
+        <span>
+          Hanya menampilkan: <strong>{KURANG[kurang].judul.toLowerCase()}</strong>
+        </span>
+        <a href="/admin/umkm">Tampilkan semua</a>
+      </p>
+    )
+  }
   <div>
     {
       usaha.map((u) => (
@@ -26,12 +43,13 @@ const usaha = await daftarUsahaAdmin(env.DB, cari);
           foto={u.foto}
           kategori={u.kategori}
           lencana={u.status === 'tayang' ? { teks: 'Tayang', warna: 'hijau' } : { teks: 'Disembunyikan', warna: 'abu' }}
+          ringkas
         />
       ))
     }
   </div>
   {!usaha.length && (
-    <Kosong judul={cari ? 'Belum ada usaha yang cocok' : 'Belum ada usaha'}>
+    <Kosong judul={cari || kurang ? 'Belum ada usaha yang cocok' : 'Belum ada usaha'}>
       <p>{cari ? 'Coba kata yang lebih pendek.' : 'Tambahkan usaha pertama, atau tunggu pendaftaran masuk.'}</p>
     </Kosong>
   )}
@@ -42,11 +60,11 @@ const usaha = await daftarUsahaAdmin(env.DB, cari);
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 52px;
-    margin-top: 12px;
-    padding: 0 16px;
+    height: 54px;
+    margin-top: 18px;
+    padding: 0 20px;
     border-radius: 999px;
-    background: var(--putih);
+    background: var(--abu);
     color: var(--redup);
   }
 
@@ -62,7 +80,23 @@ const usaha = await daftarUsahaAdmin(env.DB, cari);
   }
 
   form:focus-within {
-    outline: 3px solid var(--kuning);
+    outline: 3px solid var(--biru);
     outline-offset: 2px;
+  }
+
+  .saring {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: var(--kuning-muda);
+    color: var(--kuning-tua);
+    font-size: 0.875rem;
+  }
+
+  .saring a {
+    color: inherit;
   }
 </style>

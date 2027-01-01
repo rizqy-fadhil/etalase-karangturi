@@ -1,9 +1,10 @@
 ---
 import { env } from 'cloudflare:workers';
 import DaftarBeda from '../../components/DaftarBeda.astro';
+import KalimatRiwayat from '../../components/KalimatRiwayat.astro';
 import Kosong from '../../components/Kosong.astro';
 import Admin from '../../layouts/Admin.astro';
-import { bacaRiwayat, TINDAKAN, type BarisRiwayat } from '../../lib/data/riwayat';
+import { bacaPelaku, bacaRiwayat, type BarisRiwayat } from '../../lib/data/riwayat';
 import { bedaIsi } from '../../lib/usaha/beda';
 import { tulisWaktu } from '../../lib/waktu';
 
@@ -22,7 +23,7 @@ const lagi = new URLSearchParams({ ...(usahaId && { usaha: usahaId }), sebelum: 
 
 <Admin
   judul={usahaId ? `Riwayat ${baris[0]?.judul ?? 'usaha'}` : 'Riwayat'}
-  ket="Semua tindakan pengurus, terbaru lebih dulu"
+  ket="Semua tindakan pengurus, terbaru lebih dulu."
   kembali={usahaId && `/admin/umkm/${usahaId}`}
   aktif="/admin/riwayat"
 >
@@ -30,14 +31,13 @@ const lagi = new URLSearchParams({ ...(usahaId && { usaha: usahaId }), sebelum: 
     {
       baris.map((catatan) => {
         const isi = beda(catatan);
+        const { akun } = bacaPelaku(catatan.pelaku);
         return (
-          <li class="kartu">
-            <h2>
-              {TINDAKAN[catatan.tindakan]}:{' '}
-              {catatan.usahaId ? <a href={`/admin/umkm/${catatan.usahaId}`}>{catatan.judul}</a> : catatan.judul}
-            </h2>
+          <li>
+            <KalimatRiwayat catatan={catatan} />
             <p class="kecil">
-              {catatan.pelaku}, {tulisWaktu(catatan.waktu)}
+              {tulisWaktu(catatan.waktu)}
+              {akun && `, ${akun}`}
             </p>
             {teks(catatan) && <p class="teks">{teks(catatan)}</p>}
             {isi.length > 0 && (
@@ -64,21 +64,21 @@ const lagi = new URLSearchParams({ ...(usahaId && { usaha: usahaId }), sebelum: 
 </Admin>
 
 <style>
-  ol {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+  li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--garis);
   }
 
-  .kartu {
-    gap: 6px;
-  }
-
-  h2 {
-    font-size: 0.9375rem;
+  .kecil {
+    overflow-wrap: anywhere;
   }
 
   .teks {
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--panel);
+    font-size: 0.875rem;
     white-space: pre-line;
   }
 

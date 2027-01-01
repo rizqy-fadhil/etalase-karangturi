@@ -4,7 +4,7 @@ import BarisTaut from '../../../components/BarisTaut.astro';
 import Kosong from '../../../components/Kosong.astro';
 import Admin from '../../../layouts/Admin.astro';
 import { daftarPengajuan, jumlahPengajuan, type StatusPengajuan } from '../../../lib/data/pengajuan';
-import { bedaIsi } from '../../../lib/usaha/beda';
+import { ringkasPengajuan } from '../../../lib/usaha/beda';
 import { tulisLalu } from '../../../lib/waktu';
 
 const TAB: { nama: string; ke: string; status: StatusPengajuan[]; kosong: string }[] = [
@@ -12,9 +12,8 @@ const TAB: { nama: string; ke: string; status: StatusPengajuan[]; kosong: string
   { nama: 'Perbaikan', ke: 'perbaikan', status: ['perlu_perbaikan'], kosong: 'Tidak ada yang sedang diperbaiki' },
   { nama: 'Selesai', ke: 'selesai', status: ['disetujui', 'ditolak'], kosong: 'Belum ada pengajuan selesai' },
 ];
-const LENCANA: Record<StatusPengajuan, { teks: string; warna: string }> = {
-  menunggu: { teks: 'Menunggu', warna: 'kuning' },
-  perlu_perbaikan: { teks: 'Perlu perbaikan', warna: 'biru' },
+const LENCANA: Partial<Record<StatusPengajuan, { teks: string; warna: string }>> = {
+  perlu_perbaikan: { teks: 'Diperbaiki', warna: 'abu' },
   disetujui: { teks: 'Disetujui', warna: 'hijau' },
   ditolak: { teks: 'Ditolak', warna: 'merah' },
 };
@@ -23,11 +22,6 @@ const tab = TAB.find(({ ke }) => ke === Astro.url.searchParams.get('status')) ??
 const [daftar, jumlah] = await Promise.all([daftarPengajuan(env.DB, tab.status), jumlahPengajuan(env.DB)]);
 const selesai = tab.ke === 'selesai';
 
-const jenis = (p: (typeof daftar)[number]) => {
-  if (p.jenis === 'pendaftaran') return 'Pendaftaran baru';
-  const beda = bedaIsi(p.dasar!, p.isi);
-  return beda.length === 1 ? `Ubah ${beda[0].judul.toLowerCase()}` : `Ubah ${beda.length} isian`;
-};
 ---
 
 <Admin judul="Pengajuan" ket={`${jumlah('menunggu')} menunggu diperiksa`} aktif="/admin/pengajuan">
@@ -46,10 +40,11 @@ const jenis = (p: (typeof daftar)[number]) => {
         <BarisTaut
           ke={`/admin/pengajuan/${p.id}`}
           nama={p.isi.nama}
-          ket={`${jenis(p)}, ${tulisLalu(selesai ? p.diputuskanPada! : p.dikirimPada)}`}
+          ket={`${ringkasPengajuan(p)}, ${tulisLalu(selesai ? p.diputuskanPada! : p.dikirimPada)}`}
           foto={selesai ? null : p.isi.foto[0]}
           kategori={p.isi.kategori}
-          lencana={p.status === 'menunggu' && p.jenis === 'perubahan' ? { teks: 'Perubahan', warna: 'biru' } : LENCANA[p.status]}
+          lencana={LENCANA[p.status] ?? (p.jenis === 'perubahan' ? { teks: 'Ubah', warna: 'biru' } : { teks: 'Baru', warna: 'kuning' })}
+          ringkas
         />
       ))
     }

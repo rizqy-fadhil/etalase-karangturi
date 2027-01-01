@@ -10,18 +10,51 @@ interface Props {
   foto: string | null;
   kategori: Kategori;
   lencana?: { teks: string; warna: string };
+  /** Foto kecil dengan lencana di kanan, untuk daftar panjang di panel pengurus. */
+  ringkas?: boolean;
 }
 
-const { ke, nama, ket, foto, kategori, lencana } = Astro.props;
+const { ke, nama, ket, foto, kategori, lencana, ringkas } = Astro.props;
 ---
 
-<article class="baris">
+<article class:list={['baris', { ringkas }]}>
   <div class="foto"><FotoAtauIkon foto={foto} kategori={kategori} /></div>
   <div class="teks">
     <h2><a href={ke}>{nama}</a></h2>
     <p class="kecil">{ket}</p>
-    {lencana && <span class={`lencana ${lencana.warna}`}>{lencana.teks}</span>}
+    {lencana && !ringkas && <span class={`lencana ${lencana.warna}`}>{lencana.teks}</span>}
     <slot />
   </div>
-  <span class="aksi"><ChevronRight size={20} aria-hidden="true" /></span>
+  {
+    ringkas && lencana ? (
+      <span class={`lencana ${lencana.warna}`}>{lencana.teks}</span>
+    ) : (
+      <span class="aksi">
+        <ChevronRight size={20} aria-hidden="true" />
+      </span>
+    )
+  }
 </article>
+
+<style>
+  .ringkas {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--garis);
+  }
+
+  .ringkas .foto {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .ringkas h2 {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .ringkas .lencana {
+    flex: none;
+    margin: 0;
+  }
+</style>
