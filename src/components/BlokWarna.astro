@@ -1,0 +1,68 @@
+---
+/** Judul besar di atas warna kategori, dengan potongan gambar di pojok. */
+interface Props {
+  warna: string;
+  gambar: string;
+}
+
+const { warna, gambar } = Astro.props;
+---
+
+<div class={`blok warna-${warna}`}>
+  <div>
+    <slot />
+    <img src={`/images/potongan/${gambar}.webp`} alt="" width="420" height="420" />
+  </div>
+</div>
+
+<style>
+  .blok {
+    overflow: hidden;
+    border-radius: 0 0 36px 36px;
+    background: var(--pastel);
+  }
+
+  .blok > div {
+    position: relative;
+    max-width: 640px;
+    min-height: 320px;
+    margin: 0 auto;
+    padding: 28px 20px;
+  }
+
+  .blok :global(h1) {
+    position: relative;
+    z-index: 1;
+    max-width: 8em;
+    outline: 0;
+  }
+
+  img {
+    position: absolute;
+    right: -24px;
+    bottom: -22px;
+    width: 210px;
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    .blok {
+      max-width: 1000px;
+      margin: 20px auto 0;
+      border-radius: 36px;
+    }
+
+    .blok > div {
+      padding: 40px 24px;
+    }
+
+    .blok :global(h1) {
+      font-size: 3rem;
+    }
+
+    img {
+      right: 0;
+      width: 250px;
+    }
+  }
+</style>

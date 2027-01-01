@@ -181,7 +181,7 @@ const awal = {
   </section>
 
   <section data-langkah="2" hidden={berlangkah}>
-    <h2 class="judul-bagian">Produk dan harga</h2>
+    <h2 class:list={['judul-bagian', { 'khusus-pembaca': berlangkah }]}>Produk dan harga</h2>
     <ol data-daftar-produk></ol>
     <p class="galat" id="isian-produk-galat" data-galat="produk" tabindex="-1" hidden></p>
     <button class="tombol putus" type="button" data-tambah-produk>
@@ -227,7 +227,7 @@ const awal = {
   </section>
 
   <section data-langkah="3" hidden={berlangkah}>
-    <h2 class="judul-bagian">Foto usaha</h2>
+    <h2 class:list={['judul-bagian', { 'khusus-pembaca': berlangkah }]}>Foto usaha</h2>
     <template data-contoh-foto>
       <li>
         <img alt="Foto usaha" />
