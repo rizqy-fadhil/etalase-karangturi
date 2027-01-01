@@ -2,7 +2,7 @@
 
 Panduan ini juga bisa dibuka dan dicetak dari panel admin: **Akun**, lalu **Panduan pengurus**.
 
-Masuk lewat halaman **Akun** di website, pilih **Masuk (opsional)**, lalu pakai akun Google Anda yang sudah terdaftar. Setelah itu pilih **Panel admin**.
+Masuk lewat halaman **Akun** di website, pilih **Masuk dengan Google**, lalu pakai akun Google Anda yang sudah terdaftar. Setelah itu pilih **Panel admin**.
 
 ## Memeriksa pendaftaran baru
 
@@ -16,7 +16,16 @@ Masuk lewat halaman **Akun** di website, pilih **Masuk (opsional)**, lalu pakai 
    - **Tolak**: tulis alasannya.
 4. Muncul pesan siap kirim. Tekan **Kirim lewat WhatsApp**, lalu kirim ke pemilik.
 
-Tautan khusus di dalam pesan hanya tampil satu kali. Kirim atau salin sebelum menekan Selesai.
+Pendaftaran selalu dikirim dari akun Google, dan emailnya tampil di bawah nama usaha. Setelah disetujui, akun itu menjadi akun pemilik. Bila ragu apakah pengirimnya benar pemilik usaha, hubungi nomor WhatsApp usahanya dulu.
+
+## Mendaftarkan usaha untuk warga
+
+Pakai cara ini saat kunjungan, atau bila pemilik tidak punya akun Google.
+
+1. Buka menu **UMKM**, lalu tekan **Tambah UMKM**. Jangan memakai halaman Daftarkan usaha, karena usahanya akan tercatat milik akun Anda.
+2. Isi data dan foto, lalu minta persetujuan pemilik sebelum mencentang.
+3. Isi email akun Google pemilik bila ada. Bisa juga dikosongkan dan dihubungkan nanti.
+4. Tekan **Simpan dan tayangkan**.
 
 ## Memeriksa perubahan data
 
@@ -33,7 +42,7 @@ Tautan khusus di dalam pesan hanya tampil satu kali. Kirim atau salin sebelum me
 1. Buka menu **UMKM**, cari nama usahanya, lalu pilih.
 2. Tekan **Ubah data** untuk mengganti harga, foto, atau isian lain. Perubahan dari pengurus langsung tampil.
 3. Tekan **Sembunyikan** bila usaha tutup atau pemiliknya meminta. Datanya tetap tersimpan dan bisa ditayangkan lagi.
-4. Bila pemilik kehilangan tautan khusus, tekan **Buat tautan baru**. Tautan lama langsung tidak berlaku.
+4. Supaya pemilik bisa mengajukan perubahan sendiri, tekan **Hubungkan akun** dan isi email Google miliknya. Tekan **Lepas** bila emailnya salah atau berganti.
 
 ## Mengganti pengurus
 
@@ -63,7 +72,7 @@ Tautan khusus di dalam pesan hanya tampil satu kali. Kirim atau salin sebelum me
 
 ## Yang tidak boleh dilakukan
 
-- Membagikan tautan khusus satu usaha ke orang lain.
+- Menghubungkan akun yang bukan milik pemilik usaha.
 - Memakai satu akun Google bersama untuk semua pengurus.
 - Menyetujui usaha tanpa izin pemiliknya.
 

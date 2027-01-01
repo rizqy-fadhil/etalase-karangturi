@@ -11,4 +11,4 @@ const boleh = await milikSaya(env.DB, pengguna.email, id);
 if (!boleh) Astro.response.status = 404;
 ---
 
-{boleh ? <UbahData api={`/api/akun/usaha/${id}`} usahaId={id} lewatAkun /> : <TidakAda />}
+{boleh ? <UbahData api={`/api/akun/usaha/${id}`} usahaId={id} /> : <TidakAda />}

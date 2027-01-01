@@ -45,16 +45,14 @@ const STATUS = {
           {STATUS[pengajuan.status]}. Dikirim {tulisWaktu(pengajuan.dikirimPada)}
           {pengajuan.putaran > 1 && `, kiriman ke-${pengajuan.putaran}`}.
         </p>
+        <p class="kecil pengirim">
+          {pengajuan.email ? `Dikirim dari akun ${pengajuan.email}.` : 'Akun pengirim sudah tidak ada.'}
+        </p>
       </div>
       {pengajuan.catatan && (
         <KotakInfo>
           <p class="catatan">Catatan pengurus sebelumnya: {pengajuan.catatan}</p>
         </KotakInfo>
-      )}
-      {pengajuan.status === 'perlu_perbaikan' && !perubahan && (
-        <button class="tombol lembut" type="button" data-buka="tautan-perbaikan">
-          Buat ulang tautan perbaikan
-        </button>
       )}
       {usaha && !menunggu && (
         <a class="tombol lembut" href={`/admin/umkm/${usaha.id}`}>
@@ -88,9 +86,11 @@ const STATUS = {
               <button class="tombol" type="button" data-buka="setujui">
                 {setujui}
               </button>
-              <button class="tombol garis" type="button" data-buka="minta-perbaikan">
-                Minta perbaikan
-              </button>
+              {(perubahan || pengajuan.email) && (
+                <button class="tombol garis" type="button" data-buka="minta-perbaikan">
+                  Minta perbaikan
+                </button>
+              )}
               <button class="tombol bahaya" type="button" data-buka="tolak">
                 Tolak
               </button>
@@ -101,7 +101,7 @@ const STATUS = {
           <p>
             {perubahan
               ? 'Data baru langsung menggantikan data lama di website.'
-              : 'Pastikan nomor WhatsApp, harga, dan fotonya sudah benar. Usaha langsung tampil di website.'}
+              : 'Pastikan nomor WhatsApp, harga, dan fotonya sudah benar. Usaha langsung tampil di website, dan akun pengirim menjadi akun pemiliknya.'}
           </p>
         </AksiDialog>
         <AksiDialog
@@ -112,18 +112,10 @@ const STATUS = {
           tombol="Simpan"
           lalu={lalu}
         >
-          <Isian nama="catatan" label="Apa yang perlu diperbaiki?" baris={3} maxlength={500} ket="Catatan ini dikirim ke pemilik usaha." />
+          <Isian nama="catatan" label="Apa yang perlu diperbaiki?" baris={3} maxlength={500} ket="Catatan ini dikirim ke pemilik usaha dan tampil di menu Akun miliknya." />
         </AksiDialog>
         <AksiDialog id="tolak" judul="Tolak pengajuan?" api={api} isi={{ ...lihat, keputusan: 'tolak' }} tombol="Tolak" bahaya lalu={lalu}>
           <Isian nama="catatan" id="alasan" label="Alasan" baris={3} maxlength={500} ket="Alasan ini dikirim ke pemilik usaha." />
-        </AksiDialog>
-        <AksiDialog
-          id="tautan-perbaikan"
-          judul="Buat ulang tautan perbaikan?"
-          api={`/api/admin/pengajuan/${pengajuan.id}/tautan`}
-          tombol="Buat tautan"
-        >
-          <p>Tautan sebelumnya langsung tidak berlaku.</p>
         </AksiDialog>
       </Fragment>
     </Admin>
@@ -134,6 +126,10 @@ const STATUS = {
   .nama {
     font-size: 1.25rem;
     line-height: 1.4;
+  }
+
+  .pengirim {
+    overflow-wrap: anywhere;
   }
 
   .catatan {

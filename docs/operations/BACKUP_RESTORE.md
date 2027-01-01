@@ -31,7 +31,7 @@ Database tujuan harus kosong. Buat database baru, jangan menimpa yang lama.
 3. Cocokkan jumlah baris yang ditampilkan dengan angka saat cadangan diunduh.
 4. Arahkan `DB` di `cloudflare.config.ts` ke database baru, tayangkan ke lingkungan uji, lalu buka tiga profil sebagai contoh.
 
-Tautan khusus tetap berlaku setelah pulih. Semua orang perlu masuk ulang.
+Akun pemilik tetap terhubung setelah pulih. Semua orang perlu masuk ulang.
 
 Untuk latihan di laptop, tambahkan `--local` dan pakai ID bebas, misalnya `00000000-0000-4000-8000-0000000000b2`.
 

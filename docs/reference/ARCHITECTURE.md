@@ -28,7 +28,7 @@ Pesan dan pembayaran terjadi langsung antara pembeli dan penjual. Website hanya 
 | Bagian | Tugas | Aturan |
 | --- | --- | --- |
 | Halaman publik | Beranda, Jelajahi, Profil, Tersimpan, Tentang | Dirender di server, JavaScript seperlunya, hanya membaca usaha tayang |
-| Formulir mitra | Pendaftaran dan perubahan lewat tautan khusus | Hanya membuat pengajuan, tidak pernah mengubah data tayang |
+| Formulir mitra | Pendaftaran dan perubahan dari akun pemilik | Wajib masuk. Hanya membuat pengajuan, tidak pernah mengubah data tayang |
 | Panel admin | Pengajuan, UMKM, Riwayat, Akun | Setiap permintaan memeriksa sesi di server |
 | Lapisan data | Satu-satunya bagian yang membaca dan menulis database | Memisahkan fungsi data publik dan data admin |
 | Foto | Mengecilkan di HP, memeriksa di server, menyajikan dengan cache | Alamat foto berubah bila isinya berubah |
@@ -41,12 +41,12 @@ sequenceDiagram
   participant W as Website
   participant D as Database
   participant A as Admin
-  M->>W: Kirim pendaftaran
+  M->>W: Masuk dengan Google, lalu kirim pendaftaran
   W->>D: Simpan pengajuan berstatus menunggu
   W-->>M: Layar Pendaftaran terkirim
   A->>W: Periksa dan setujui
-  W->>D: Simpan usaha, produk, foto, dan riwayat dalam satu transaksi
-  W-->>A: Pesan WhatsApp siap kirim berisi tautan khusus
+  W->>D: Simpan usaha, produk, foto, akun pemilik, dan riwayat dalam satu transaksi
+  W-->>A: Pesan WhatsApp siap kirim berisi alamat halaman usaha
   A->>M: Kirim lewat WhatsApp
 ```
 

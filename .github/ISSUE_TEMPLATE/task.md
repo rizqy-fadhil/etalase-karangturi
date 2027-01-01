@@ -32,4 +32,4 @@ Jelaskan hasil yang harus tersedia dan file atau modul yang terkait.
 - **Hasil yang diharapkan dan hasil sebenarnya:**
 - **Bagian yang belum diuji:**
 
-Jangan melampirkan data warga, tautan khusus, atau secret.
+Jangan melampirkan data warga atau secret.

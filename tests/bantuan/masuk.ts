@@ -2,7 +2,10 @@ import type { Page } from '@playwright/test';
 
 export async function masuk(page: Page, email = 'admin1@contoh.id', ke = '/admin/umkm') {
   await page.goto(`/masuk?ke=${encodeURIComponent(ke)}`);
-  await page.getByLabel(/Masuk untuk pengembangan/).selectOption(email);
+  const pilihan = page.getByLabel(/Masuk untuk pengembangan/);
+  // Akun lain ditambahkan ke daftar supaya tiap test memakai pemilik yang berbeda.
+  await pilihan.evaluate((el, isi) => void el.appendChild(new Option(isi)), email);
+  await pilihan.selectOption(email);
   await page.getByRole('button', { name: 'Masuk dengan akun contoh' }).click();
 }
 

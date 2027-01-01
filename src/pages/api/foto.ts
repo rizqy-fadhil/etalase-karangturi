@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { bolehKirim } from '../../lib/data/batas';
 import { simpanFoto } from '../../lib/data/foto';
 import { BATAS_FOTO, periksaFoto } from '../../lib/foto';
-import { alamatPengirim, bacaJson, galat, objek } from '../../lib/http';
+import { bacaJson, belumMasuk, galat, objek } from '../../lib/http';
 
 const POLA = /^[A-Za-z0-9+/]+={0,2}$/;
 
@@ -21,8 +21,9 @@ function bacaFoto(nilai: unknown, batas: number) {
   }
 }
 
-export const POST: APIRoute = async (konteks) => {
-  const { untuk, besar, kecil } = objek(await bacaJson(konteks.request, 600 * 1024));
+export const POST: APIRoute = async ({ locals, request }) => {
+  if (!locals.pengguna) return belumMasuk();
+  const { untuk, besar, kecil } = objek(await bacaJson(request, 600 * 1024));
   if (untuk !== 'usaha' && untuk !== 'produk') {
     return galat('ISIAN_TIDAK_SAH', 'Foto tidak dikenali. Unggah lagi.');
   }
@@ -32,7 +33,7 @@ export const POST: APIRoute = async (konteks) => {
     const alasan = [hasilBesar, hasilKecil].find((hasil) => hasil && !hasil.sah);
     return galat('ISIAN_TIDAK_SAH', alasan?.sah === false ? alasan.alasan : 'Foto tidak bisa dibaca.');
   }
-  if (!konteks.locals.admin && !(await bolehKirim(env.DB, 'foto', alamatPengirim(konteks)))) {
+  if (!locals.admin && !(await bolehKirim(env.DB, 'foto', locals.pengguna.id))) {
     return galat('TERLALU_SERING', 'Terlalu banyak foto dikirim. Coba lagi satu jam lagi.');
   }
   const id = await simpanFoto(env.DB, {

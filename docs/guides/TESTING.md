@@ -43,6 +43,7 @@ Dijalankan 30 Desember 2026 di Linux, Node.js 22.24, dan Chrome, dengan data con
 | T-24 | Dipulihkan ke database lokal kedua | Lulus, isi tabel sama |
 | T-25 | Skrip untuk kontras, label, fokus, dan teks 200% pada 18 halaman di 360 px | Lulus, belum dengan pembaca layar |
 | T-26, T-27 | Browser otomatis | Lulus |
+| D-10 (wajib masuk) | Test unit dan browser: tamu, akun lain, dan akun pemilik pada semua endpoint mitra | Lulus, belum dengan Google sungguhan |
 | T-20 | Website uji di Cloudflare | Lulus sebagian untuk halaman umum, lihat di bawah |
 | T-07, T-21, T-28 | - | **Belum diuji**, perlu website tayang, HP, atau calon pengurus |
 

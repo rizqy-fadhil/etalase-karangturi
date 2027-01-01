@@ -25,4 +25,4 @@ Jelaskan dampaknya bagi pengunjung, mitra, atau admin.
 
 ## Bukti dan tindak lanjut
 
-Periksa screenshot dan log agar tidak memuat nama pemilik, nomor telepon, alamat lengkap, tautan khusus, atau secret. Usulkan prioritas P0, P1, atau P2.
+Periksa screenshot dan log agar tidak memuat nama pemilik, nomor telepon, alamat lengkap, atau secret. Usulkan prioritas P0, P1, atau P2.

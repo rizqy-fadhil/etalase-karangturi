@@ -2,10 +2,13 @@ import { env } from 'cloudflare:workers';
 import type { APIRoute } from 'astro';
 import { terimaKiriman } from '../../lib/data/kiriman';
 import { kirimPendaftaran } from '../../lib/data/pengajuan';
+import { belumMasuk } from '../../lib/http';
 
 export const POST: APIRoute = async (konteks) => {
-  const kiriman = await terimaKiriman(env.DB, konteks, true);
+  const { pengguna } = konteks.locals;
+  if (!pengguna) return belumMasuk();
+  const kiriman = await terimaKiriman(env.DB, konteks, pengguna, true);
   if (kiriman instanceof Response) return kiriman;
-  await kirimPendaftaran(env.DB, kiriman.isi);
+  await kirimPendaftaran(env.DB, pengguna.email, kiriman.isi);
   return Response.json({}, { status: 201 });
 };

@@ -6,13 +6,24 @@ import DaftarMenu from '../../components/DaftarMenu.astro';
 import Pesan from '../../components/Pesan.astro';
 import Publik from '../../layouts/Publik.astro';
 import { usahaSaya } from '../../lib/data/akun';
+import { semuaPendaftaranSaya } from '../../lib/data/pengajuan';
+import { tulisTanggal } from '../../lib/waktu';
 
 const { pengguna, admin } = Astro.locals;
-const milik = pengguna ? await usahaSaya(env.DB, pengguna.email) : [];
+const [milik, pendaftaran] = pengguna
+  ? await Promise.all([usahaSaya(env.DB, pengguna.email), semuaPendaftaranSaya(env.DB, pengguna.email)])
+  : [[], []];
+const punya = milik.length + pendaftaran.length > 0;
+const LENCANA = {
+  tayang: { teks: 'Tayang', warna: 'hijau' },
+  disembunyikan: { teks: 'Disembunyikan', warna: 'abu' },
+  menunggu: { teks: 'Sedang diperiksa', warna: 'biru' },
+  perlu_perbaikan: { teks: 'Perlu diperbaiki', warna: 'kuning' },
+};
 const pesan = Astro.url.searchParams.get('pesan');
 const menu = [
   ...(admin ? [{ ke: '/admin/pengajuan', nama: 'Panel admin', ket: 'Hanya tampil untuk pengurus terdaftar', ikon: ShieldCheck }] : []),
-  { ke: '/daftar', nama: milik.length ? 'Daftarkan usaha lain' : 'Daftarkan usaha', ket: 'Gratis, tanpa akun', ikon: Store },
+  { ke: '/daftar', nama: punya ? 'Daftarkan usaha lain' : 'Daftarkan usaha', ket: 'Gratis, pakai akun Google', ikon: Store },
   { ke: '/tentang#bantuan', nama: 'Bantuan', ikon: CircleHelp },
   { ke: '/tentang', nama: 'Tentang Etalase Karangturi', ikon: Info },
 ];
@@ -41,17 +52,37 @@ const menu = [
         <section class="kartu">
           <h2>Anda memakai Etalase sebagai tamu</h2>
           <p class="redup">
-            Semua usaha tetap bisa dilihat dan dihubungi. Masuk hanya perlu untuk membuka daftar
-            tersimpan di perangkat lain atau mengelola usaha.
+            Semua usaha tetap bisa dilihat dan dihubungi. Masuk perlu untuk mendaftarkan dan mengubah
+            usaha, atau membuka daftar tersimpan di perangkat lain.
           </p>
-          <a class="tombol lembut" href="/masuk">Masuk (opsional)</a>
+          <a class="tombol lembut" href="/masuk">Masuk dengan Google</a>
         </section>
       )
     }
     {
-      milik.length > 0 && (
+      punya && (
         <section>
           <h2 class="judul">Usaha saya</h2>
+          {pendaftaran.map(({ id, isi, status, catatan, dikirimPada }) =>
+            status === 'ditolak' ? (
+              <article class="kartu ditolak">
+                <h3>{isi.nama}</h3>
+                <p>
+                  <span class="lencana merah">Belum bisa ditampilkan</span>
+                </p>
+                <p class="alasan">Alasan: {catatan}</p>
+              </article>
+            ) : (
+              <BarisTaut
+                ke={`/akun/pendaftaran/${id}`}
+                nama={isi.nama}
+                ket={`Pendaftaran dikirim ${tulisTanggal(dikirimPada)}`}
+                foto={isi.foto[0] ?? null}
+                kategori={isi.kategori}
+                lencana={LENCANA[status as 'menunggu' | 'perlu_perbaikan']}
+              />
+            ),
+          )}
           {milik.map((usaha) => (
             <BarisTaut
               ke={`/akun/usaha/${usaha.id}`}
@@ -59,8 +90,14 @@ const menu = [
               ket={`${usaha.kategori}, ${usaha.alamat}`}
               foto={usaha.foto}
               kategori={usaha.kategori}
-              lencana={usaha.status === 'tayang' ? { teks: 'Tayang', warna: 'hijau' } : { teks: 'Disembunyikan', warna: 'abu' }}
-            />
+              lencana={LENCANA[usaha.status]}
+            >
+              {usaha.perubahan && (
+                <span class={`lencana ${LENCANA[usaha.perubahan].warna}`}>
+                  Perubahan {LENCANA[usaha.perubahan].teks.toLowerCase()}
+                </span>
+              )}
+            </BarisTaut>
           ))}
         </section>
       )
@@ -88,7 +125,8 @@ const menu = [
           <form class="kartu" method="post" action="/api/akun/hapus">
             <p>
               Akun dan daftar tersimpan di akun dihapus permanen. Data usaha yang tayang tidak ikut
-              terhapus, minta pengurus bila ingin menghapusnya.
+              terhapus, minta pengurus bila ingin menghapusnya. Setelah ini Anda tidak bisa mengubah data
+              usaha sampai pengurus menghubungkannya lagi.
               {admin && ' Akses pengurus Anda tetap ada sampai dikeluarkan pengurus lain.'}
             </p>
             <button class="tombol bahaya" type="submit">Hapus akun saya</button>
@@ -102,6 +140,14 @@ const menu = [
 <style>
   .judul {
     margin-bottom: 12px;
+  }
+
+  .ditolak {
+    margin-bottom: 12px;
+  }
+
+  .alasan {
+    white-space: pre-line;
   }
 
   summary {

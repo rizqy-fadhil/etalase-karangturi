@@ -8,14 +8,12 @@ import TidakAda from '../../../../components/TidakAda.astro';
 import Admin from '../../../../layouts/Admin.astro';
 import { akunUsaha } from '../../../../lib/data/akun';
 import { pengajuanTerbuka } from '../../../../lib/data/pengajuan';
-import { tautanAktif } from '../../../../lib/data/tautan';
 import { bacaUsaha } from '../../../../lib/data/usaha';
 import { tulisTanggal, tulisWaktu } from '../../../../lib/waktu';
 
 const id = Astro.params.id!;
-const [usaha, tautan, terbuka, akun] = await Promise.all([
+const [usaha, terbuka, akun] = await Promise.all([
   bacaUsaha(env.DB, id),
-  tautanAktif(env.DB, id),
   pengajuanTerbuka(env.DB, id),
   akunUsaha(env.DB, id),
 ]);
@@ -66,27 +64,12 @@ const api = `/api/admin/usaha/${id}`;
       </section>
 
       <section class="kartu">
-        <h2>Tautan khusus pemilik</h2>
+        <h2>Akun pemilik</h2>
         <p>
-          {tautan
-            ? `Aktif sejak ${tulisTanggal(tautan)}. Pemilik memakainya untuk mengajukan perubahan tanpa akun.`
-            : 'Belum ada tautan yang aktif. Buat tautan supaya pemilik bisa mengajukan perubahan tanpa akun.'}
+          {akun.length
+            ? 'Akun ini bisa mengajukan perubahan dari menu Akun.'
+            : 'Belum ada akun yang terhubung. Selama belum ada, perubahan data dilakukan pengurus lewat Ubah data.'}
         </p>
-        <div class="dua">
-          <button class="tombol lembut" type="button" data-buka="buat-tautan">
-            {tautan ? 'Buat tautan baru' : 'Buat tautan'}
-          </button>
-          {tautan && (
-            <button class="tombol garis" type="button" data-buka="cabut-tautan">
-              Cabut tautan
-            </button>
-          )}
-        </div>
-      </section>
-
-      <section class="kartu">
-        <h2>Akun pemilik (opsional)</h2>
-        <p>Pemilik yang akunnya dihubungkan melihat usaha ini di menu Akun dan bisa mengajukan perubahan dari sana.</p>
         {akun.map((email, i) => (
           <div class="akun">
             <span>{email}</span>
@@ -103,7 +86,7 @@ const api = `/api/admin/usaha/${id}`;
       <DataUsaha isi={usaha.isi} />
 
       <AksiDialog id="hubungkan-akun" judul="Hubungkan akun pemilik" api={`${api}/akun`} tombol="Hubungkan">
-        <Isian nama="email" label="Email akun Google pemilik" type="email" autocapitalize="none" />
+        <Isian nama="email" label="Email akun Google pemilik" type="email" autocapitalize="none" ket="Pastikan email ini milik pemilik usahanya." />
       </AksiDialog>
       {akun.map((email, i) => (
         <AksiDialog
@@ -131,23 +114,6 @@ const api = `/api/admin/usaha/${id}`;
             ? 'Halamannya tidak bisa dibuka pengunjung. Datanya tetap tersimpan dan bisa ditayangkan lagi.'
             : 'Halaman usaha langsung bisa dibuka pengunjung.'}
         </p>
-      </AksiDialog>
-      <AksiDialog id="buat-tautan" judul="Buat tautan khusus?" api={`${api}/tautan`} tombol="Buat tautan">
-        <p>
-          {tautan
-            ? 'Tautan lama langsung tidak berlaku. Kirim tautan baru ke pemilik lewat WhatsApp.'
-            : 'Tautan dikirim ke pemilik lewat WhatsApp.'}
-        </p>
-      </AksiDialog>
-      <AksiDialog
-        id="cabut-tautan"
-        judul="Cabut tautan khusus?"
-        api={`${api}/tautan`}
-        metode="DELETE"
-        tombol="Cabut"
-        bahaya
-      >
-        <p>Pemilik tidak bisa mengajukan perubahan sampai Anda membuat tautan baru.</p>
       </AksiDialog>
     </Admin>
   )

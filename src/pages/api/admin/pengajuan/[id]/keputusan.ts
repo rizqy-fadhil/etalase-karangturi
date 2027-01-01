@@ -26,14 +26,14 @@ export const POST: APIRoute = ({ locals, params, request, url }) =>
     if (!hasil) return galat('TIDAK_DITEMUKAN', 'Pengajuan tidak ditemukan.');
 
     const halaman = `${url.origin}/usaha/${hasil.slug}`;
-    const ubah = hasil.token && `${url.origin}/ubah/${hasil.token}`;
+    const akun = `${url.origin}/akun`;
     const pesan =
       keputusan === 'tolak'
         ? PESAN.tolak(hasil.nama, catatan!)
         : keputusan === 'minta_perbaikan'
-          ? PESAN.perbaikan(hasil.nama, catatan!, ubah)
-          : ubah
-            ? PESAN.tayang(hasil.nama, halaman, ubah)
+          ? PESAN.perbaikan(hasil.nama, catatan!, akun)
+          : hasil.jenis === 'pendaftaran'
+            ? PESAN.tayang(hasil.nama, halaman, akun)
             : PESAN.berubah(hasil.nama, halaman);
     return Response.json({ kirim: siapKirim(hasil.whatsapp, pesan) });
   });

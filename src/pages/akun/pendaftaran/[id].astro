@@ -1,0 +1,14 @@
+---
+import { env } from 'cloudflare:workers';
+import TidakAda from '../../../components/TidakAda.astro';
+import UbahData from '../../../components/UbahData.astro';
+import { pendaftaranSaya } from '../../../lib/data/pengajuan';
+
+const id = Astro.params.id!;
+const { pengguna } = Astro.locals;
+if (!pengguna) return Astro.redirect(`/masuk?ke=${encodeURIComponent(Astro.url.pathname)}`);
+const pendaftaran = await pendaftaranSaya(env.DB, pengguna.email, id);
+if (!pendaftaran) Astro.response.status = 404;
+---
+
+{pendaftaran ? <UbahData api={`/api/akun/pendaftaran/${id}`} pendaftaran={pendaftaran} /> : <TidakAda />}

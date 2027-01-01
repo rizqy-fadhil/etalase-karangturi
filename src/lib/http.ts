@@ -40,6 +40,9 @@ export const alamatPengirim = (konteks: Pick<APIContext, 'request'>) =>
 export const teksIsian = (nilai: unknown, batas: number) =>
   typeof nilai === 'string' ? nilai.trim().slice(0, batas) || null : null;
 
+export const belumMasuk = () =>
+  galat('BELUM_MASUK', 'Sesi Anda berakhir. Muat ulang halaman ini, lalu masuk lagi.');
+
 export const isianSalah = (kolom: Record<string, string>) =>
   galat('ISIAN_TIDAK_SAH', 'Periksa lagi isian yang ditandai.', kolom);
 

@@ -6,12 +6,16 @@ import { tujuanAman } from '../lib/google';
 
 const PESAN: Record<string, string> = {
   gagal: 'Belum berhasil masuk. Coba lagi.',
-  'belum-siap': 'Login Google belum disiapkan. Semua fitur lain tetap bisa dipakai.',
+  'belum-siap': 'Login Google belum disiapkan. Anda tetap bisa melihat dan menghubungi semua usaha.',
 };
 const ke = tujuanAman(Astro.url.searchParams.get('ke'), Astro.url.origin);
 if (Astro.locals.pengguna) return Astro.redirect(ke);
 
 const pesan = PESAN[Astro.url.searchParams.get('pesan') ?? ''];
+// Google menolak login dari browser di dalam aplikasi seperti Instagram.
+const dalamAplikasi = /Instagram|FBAN|FBAV|BytedanceWebview|musical_ly|Line\/|; wv\)/.test(
+  Astro.request.headers.get('user-agent') ?? '',
+);
 const pengembangan = import.meta.env.DEV && Astro.url.hostname === 'localhost';
 ---
 
@@ -23,6 +27,14 @@ const pengembangan = import.meta.env.DEV && Astro.url.hostname === 'localhost';
       Satu akun untuk pengunjung, mitra UMKM, dan pengurus. Tidak ada kata sandi yang perlu diingat.
     </p>
     {pesan && <Pesan jenis="galat">{pesan}</Pesan>}
+    {
+      dalamAplikasi && (
+        <Pesan jenis="galat">
+          Google tidak mengizinkan masuk dari dalam aplikasi ini. Buka menu titik tiga di pojok atas,
+          lalu pilih buka di Chrome atau browser.
+        </Pesan>
+      )
+    }
     <a class="tombol" href={`/api/masuk/google?ke=${encodeURIComponent(ke)}`}>Lanjut dengan Google</a>
     <a class="tombol garis" href="/">Lanjut tanpa masuk</a>
     <p class="kecil">Data yang kami simpan dijelaskan di <a href="/privasi">kebijakan privasi</a>.</p>

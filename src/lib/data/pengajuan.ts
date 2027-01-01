@@ -1,8 +1,8 @@
 import type { IsiUsaha } from '../usaha/tipe';
 import { gabungIsi } from '../usaha/beda';
+import { perintahHubungkan } from './akun';
 import { catat } from './riwayat';
 import type { Admin } from './sesi';
-import { perintahCabut, siapkanTautan } from './tautan';
 import { idBaru, jaga, jalankan, kini, type Db } from './umum';
 import { bacaUsaha, denganSlug, perintahTambah, perintahUbah } from './usaha';
 
@@ -13,6 +13,8 @@ export interface Pengajuan {
   id: string;
   jenis: 'pendaftaran' | 'perubahan';
   usahaId: string | null;
+  /** Akun Google pengirim. Kosong bila akunnya sudah dihapus. */
+  email: string | null;
   isi: IsiUsaha;
   dasar: IsiUsaha | null;
   status: StatusPengajuan;
@@ -22,7 +24,7 @@ export interface Pengajuan {
   diputuskanPada: string | null;
 }
 
-const KOLOM = `id, jenis, usaha_id AS usahaId, isi, dasar, status, catatan, putaran,
+const KOLOM = `id, jenis, usaha_id AS usahaId, email, isi, dasar, status, catatan, putaran,
   dikirim_pada AS dikirimPada, diputuskan_pada AS diputuskanPada`;
 
 const kePengajuan = (baris: Record<string, unknown>) =>
@@ -49,6 +51,30 @@ export async function pengajuanTerbuka(db: Db, usahaId: string) {
     .bind(usahaId)
     .first<Record<string, unknown>>();
   return baris && kePengajuan(baris);
+}
+
+/** Pendaftaran milik satu akun yang masih bisa diperbaiki. */
+export async function pendaftaranSaya(db: Db, email: string, id: string) {
+  const baris = await db
+    .prepare(
+      `SELECT ${KOLOM} FROM pengajuan WHERE id = ? AND email = ? AND jenis = 'pendaftaran'
+      AND status IN ('menunggu', 'perlu_perbaikan')`,
+    )
+    .bind(id, email)
+    .first<Record<string, unknown>>();
+  return baris && kePengajuan(baris);
+}
+
+/** Pendaftaran yang belum menjadi usaha, dari yang terbaru. */
+export async function semuaPendaftaranSaya(db: Db, email: string) {
+  const { results } = await db
+    .prepare(
+      `SELECT ${KOLOM} FROM pengajuan WHERE email = ? AND jenis = 'pendaftaran' AND status <> 'disetujui'
+      ORDER BY dikirim_pada DESC LIMIT 20`,
+    )
+    .bind(email)
+    .all<Record<string, unknown>>();
+  return results.map(kePengajuan);
 }
 
 /** Yang menunggu diurutkan dari yang paling lama, selain itu dari yang terbaru. */
@@ -80,15 +106,15 @@ const pasangFoto = (db: Db, id: string, isi: IsiUsaha) => [
     .bind(id, JSON.stringify([...new Set([...isi.foto, ...isi.produk.flatMap((p) => p.fotoId ?? [])])])),
 ];
 
-export async function kirimPendaftaran(db: Db, isi: IsiUsaha) {
+export async function kirimPendaftaran(db: Db, email: string, isi: IsiUsaha) {
   const id = idBaru();
   await db.batch([
     db
       .prepare(
-        `INSERT INTO pengajuan (id, jenis, isi, status, dikirim_pada)
-        VALUES (?, 'pendaftaran', ?, 'menunggu', ?)`,
+        `INSERT INTO pengajuan (id, jenis, email, isi, status, dikirim_pada)
+        VALUES (?, 'pendaftaran', ?, ?, 'menunggu', ?)`,
       )
-      .bind(id, JSON.stringify(isi), kini()),
+      .bind(id, email, JSON.stringify(isi), kini()),
     ...pasangFoto(db, id, isi),
   ]);
   return id;
@@ -98,6 +124,7 @@ export async function kirimPendaftaran(db: Db, isi: IsiUsaha) {
 export async function kirimUlang(
   db: Db,
   id: string,
+  email: string,
   isi: IsiUsaha,
   dasar: IsiUsaha | null = null,
   syarat: D1PreparedStatement[] = [],
@@ -111,22 +138,22 @@ export async function kirimUlang(
     ),
     db
       .prepare(
-        `UPDATE pengajuan SET isi = ?, dasar = ?, status = 'menunggu', putaran = putaran + 1,
+        `UPDATE pengajuan SET email = ?, isi = ?, dasar = ?, status = 'menunggu', putaran = putaran + 1,
         dikirim_pada = ? WHERE id = ?`,
       )
-      .bind(JSON.stringify(isi), dasar && JSON.stringify(dasar), kini(), id),
+      .bind(email, JSON.stringify(isi), dasar && JSON.stringify(dasar), kini(), id),
     ...pasangFoto(db, id, isi),
   ]);
 }
 
 /** Setiap usaha hanya punya satu perubahan terbuka. Kiriman berikutnya memperbaruinya. */
-export async function kirimPerubahan(db: Db, usahaId: string, versi: number, isi: IsiUsaha) {
+export async function kirimPerubahan(db: Db, usahaId: string, email: string, versi: number, isi: IsiUsaha) {
   const usaha = await bacaUsaha(db, usahaId);
   if (!usaha) return;
   const cocok = jaga(db, 'SELECT count(*) FROM usaha WHERE id = ? AND versi = ?', usahaId, versi);
   const terbuka = await pengajuanTerbuka(db, usahaId);
   if (terbuka) {
-    await kirimUlang(db, terbuka.id, isi, usaha.isi, cocok);
+    await kirimUlang(db, terbuka.id, email, isi, usaha.isi, cocok);
     return;
   }
   const id = idBaru();
@@ -134,10 +161,10 @@ export async function kirimPerubahan(db: Db, usahaId: string, versi: number, isi
     ...cocok,
     db
       .prepare(
-        `INSERT INTO pengajuan (id, jenis, usaha_id, isi, dasar, status, dikirim_pada)
-        VALUES (?, 'perubahan', ?, ?, ?, 'menunggu', ?)`,
+        `INSERT INTO pengajuan (id, jenis, usaha_id, email, isi, dasar, status, dikirim_pada)
+        VALUES (?, 'perubahan', ?, ?, ?, ?, 'menunggu', ?)`,
       )
-      .bind(id, usahaId, JSON.stringify(isi), JSON.stringify(usaha.isi), kini()),
+      .bind(id, usahaId, email, JSON.stringify(isi), JSON.stringify(usaha.isi), kini()),
     ...pasangFoto(db, id, isi),
   ]);
 }
@@ -147,8 +174,6 @@ export interface HasilKeputusan {
   whatsapp: string;
   jenis: Pengajuan['jenis'];
   slug: string | null;
-  /** Token tautan khusus baru, bila keputusan ini membuatnya. */
-  token: string | null;
 }
 
 /**
@@ -201,51 +226,35 @@ export async function putuskan(
         ...tandai(usahaId),
         catat(db, admin, { tindakan: 'setujui_perubahan', usahaId, judul: baru.nama, sebelum: usaha.isi, sesudah: baru }),
       ]);
-      return { ...hasil, slug, token: null };
+      return { ...hasil, slug };
     }
     await jalankan(db, [
       ...awal,
       ...tandai(usahaId),
       catat(db, admin, { tindakan: minta.keputusan, usahaId, judul: usaha.isi.nama, sesudah: { teks: minta.catatan ?? '' } }),
     ]);
-    return { ...hasil, slug, token: null };
+    return { ...hasil, slug };
   }
 
   if (minta.keputusan === 'setujui') {
     const usahaId = idBaru();
-    const { token, perintah } = await siapkanTautan(db, { usahaId });
     return denganSlug(db, isi.nama, async (slug) => {
       await jalankan(db, [
         ...awal,
         ...perintahTambah(db, { id: usahaId, slug, isi, persetujuanPada: pengajuan.dikirimPada }),
         ...tandai(usahaId),
-        perintahCabut(db, { pengajuanId: id }),
-        ...perintah,
+        // Akun yang mendaftarkan langsung menjadi akun pemilik.
+        ...(pengajuan.email ? [perintahHubungkan(db, usahaId, pengajuan.email)] : []),
         catat(db, admin, { tindakan: 'setujui_pendaftaran', usahaId, judul: isi.nama, sesudah: isi }),
       ]);
-      return { ...hasil, slug, token };
+      return { ...hasil, slug };
     });
   }
 
-  const tautan = minta.keputusan === 'minta_perbaikan' ? await siapkanTautan(db, { pengajuanId: id }) : null;
   await jalankan(db, [
     ...awal,
     ...tandai(null),
-    ...(tautan?.perintah ?? [perintahCabut(db, { pengajuanId: id })]),
     catat(db, admin, { tindakan: minta.keputusan, judul: isi.nama, sesudah: { teks: minta.catatan ?? '' } }),
   ]);
-  return { ...hasil, slug: null, token: tautan?.token ?? null };
-}
-
-/** Membuat ulang tautan perbaikan, misalnya karena pesan sebelumnya tidak sempat dikirim. */
-export async function tautanPerbaikan(db: Db, admin: Admin, id: string) {
-  const pengajuan = await bacaPengajuan(db, id);
-  if (!pengajuan || pengajuan.jenis !== 'pendaftaran') return null;
-  const { token, perintah } = await siapkanTautan(db, { pengajuanId: id });
-  await jalankan(db, [
-    ...jaga(db, "SELECT count(*) FROM pengajuan WHERE id = ? AND status = 'perlu_perbaikan'", id),
-    ...perintah,
-    catat(db, admin, { tindakan: 'buat_tautan', judul: pengajuan.isi.nama }),
-  ]);
-  return { token, nama: pengajuan.isi.nama, whatsapp: pengajuan.isi.whatsapp, catatan: pengajuan.catatan };
+  return { ...hasil, slug: null };
 }

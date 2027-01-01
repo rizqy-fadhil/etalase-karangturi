@@ -31,8 +31,8 @@ Status per 30 Desember 2026: 33 paket pekerjaan dalam empat sprint. Kode semua p
 | COM-01 | Video perkenalan dan cuplikan prototipe | 1 | P1 / S | Mirza | QA-01 | Backlog | [#16](https://github.com/rizqy-fadhil/etalase-karangturi/issues/16) |
 | BRAND-01 | Logo Etalase dan izin pemakaian lambang | 2 | P1 / S | Fadhil | PLAN-01 | Ready | [#17](https://github.com/rizqy-fadhil/etalase-karangturi/issues/17) |
 | ADM-04 | Antrean pengajuan dan keputusan admin | 2 | P0 / L | Fadhil | ADM-02, DATA-01 | In review | [#18](https://github.com/rizqy-fadhil/etalase-karangturi/issues/18) |
-| MIT-01 | Formulir pendaftaran mitra 3 langkah tanpa akun | 2 | P0 / L | Mirza | UI-01, DATA-02, ADM-04 | In review | [#19](https://github.com/rizqy-fadhil/etalase-karangturi/issues/19) |
-| MIT-02 | Ubah data lewat tautan khusus | 2 | P0 / L | Fadhil | MIT-01, ADM-04 | In review | [#20](https://github.com/rizqy-fadhil/etalase-karangturi/issues/20) |
+| MIT-01 | Formulir pendaftaran mitra 3 langkah | 2 | P0 / L | Mirza | UI-01, DATA-02, ADM-04 | In review | [#19](https://github.com/rizqy-fadhil/etalase-karangturi/issues/19) |
+| MIT-02 | Ubah data lewat akun pemilik | 2 | P0 / L | Fadhil | MIT-01, ADM-04 | In review | [#20](https://github.com/rizqy-fadhil/etalase-karangturi/issues/20) |
 | MIT-03 | Penyaring spam pada formulir publik | 2 | P1 / S | Fadhil | MIT-01 | In review | [#21](https://github.com/rizqy-fadhil/etalase-karangturi/issues/21) |
 | DATA-03 | Impor dan ekspor spreadsheet | 2 | P0 / M | Mirza | ADM-01 | In review | [#22](https://github.com/rizqy-fadhil/etalase-karangturi/issues/22) |
 | DATA-04 | Pendataan lapangan dan foto 15 sampai 25 UMKM | 2 | P0 / L | Lintang | DATA-03 | Backlog | [#23](https://github.com/rizqy-fadhil/etalase-karangturi/issues/23) |
@@ -45,7 +45,7 @@ Status per 30 Desember 2026: 33 paket pekerjaan dalam empat sprint. Kode semua p
 | OPS-02 | Peluncuran dan serah terima | 3 | P0 / S | Fadhil | QA-02 | Backlog | [#30](https://github.com/rizqy-fadhil/etalase-karangturi/issues/30) |
 | QA-03 | Evaluasi dan perbaikan setelah peluncuran | 4 | P1 / M | Lintang | OPS-02 | Backlog | [#31](https://github.com/rizqy-fadhil/etalase-karangturi/issues/31) |
 | OPS-03 | Serah terima akun dan kepemilikan | 4 | P0 / S | Fadhil | OPS-02, OPS-01 | Backlog | [#32](https://github.com/rizqy-fadhil/etalase-karangturi/issues/32) |
-| AUTH-02 | Login Google opsional untuk pengunjung dan mitra | 4 | P2 / L | Fadhil | AUTH-01, UI-05, MIT-02 | In review | [#33](https://github.com/rizqy-fadhil/etalase-karangturi/issues/33) |
+| AUTH-02 | Login Google untuk pengunjung dan mitra | 4 | P2 / L | Fadhil | AUTH-01, UI-05, MIT-02 | In review | [#33](https://github.com/rizqy-fadhil/etalase-karangturi/issues/33) |
 
 Status terbaru mengikuti label dan keadaan issue di GitHub. Tabel ini diperbarui saat scope berubah.
 
@@ -252,10 +252,11 @@ Membuat antrean pendaftaran baru dan perubahan data, dengan perbandingan sebelum
 
 Requirement: FR-10. Test case: T-10, T-11.
 
-### MIT-01: Formulir pendaftaran mitra 3 langkah tanpa akun
+### MIT-01: Formulir pendaftaran mitra 3 langkah
 
-Membuat formulir yang bisa diisi pemilik usaha sendiri atau dibantu tim saat kunjungan.
+Membuat formulir untuk pemilik usaha. Tim yang membantu saat kunjungan memakai panel admin.
 
+- Pemilik wajib masuk dengan Google, dan akunnya menjadi akun pemilik setelah disetujui (D-10).
 - Langkah: data usaha, produk dan harga, foto dan persetujuan.
 - Isian tetap ada saat berpindah langkah, halaman dimuat ulang, atau pengiriman gagal.
 - Persetujuan tayang wajib dicentang dan waktunya disimpan.
@@ -264,14 +265,14 @@ Membuat formulir yang bisa diisi pemilik usaha sendiri atau dibantu tim saat kun
 
 Requirement: FR-07, NFR-01. Test case: T-08.
 
-### MIT-02: Ubah data lewat tautan khusus
+### MIT-02: Ubah data lewat akun pemilik
 
-Memberi setiap usaha tautan khusus untuk mengajukan perubahan tanpa akun, yang bisa dicabut dan dibuat ulang admin.
+Pemilik mengajukan perubahan dan memperbaiki pendaftaran dari menu Akun. Sebelumnya memakai tautan khusus, diganti oleh D-10.
 
-- Token acak minimal 128 bit dan hanya hash-nya yang disimpan di database.
+- Hanya akun yang terhubung ke usaha itu yang bisa membuka dan mengirim perubahan.
 - Data lama tetap tayang selama perubahan diperiksa.
-- Admin dapat mencabut dan membuat ulang tautan, dan tautan lama langsung tidak berlaku.
-- Halaman tautan khusus tidak diindeks dan tidak meneruskan alamatnya ke situs lain.
+- Admin dapat menghubungkan dan melepas akun, dan akun yang dilepas langsung kehilangan akses.
+- Pemilik melihat status dan catatan pengurus di menu Akun.
 
 Requirement: FR-08, NFR-02. Test case: T-09, T-10.
 
@@ -279,7 +280,7 @@ Requirement: FR-08, NFR-02. Test case: T-09, T-10.
 
 Mengurangi kiriman robot tanpa menyulitkan pemilik usaha.
 
-- Kolom jebakan dan pembatasan kiriman per alamat jaringan aktif di server.
+- Kiriman wajib masuk dan dibatasi per akun di server.
 - Kiriman sah dari beberapa usaha pada satu jaringan yang sama tetap diterima saat pendataan.
 - Kiriman yang ditahan tidak memenuhi antrean admin.
 
@@ -324,7 +325,7 @@ Membuat halaman mudah ditemukan untuk pencarian lokal dan menarik saat dibagikan
 
 - Judul dan deskripsi unik di beranda, kategori, dan setiap profil usaha.
 - Data terstruktur LocalBusiness hanya memuat data yang benar-benar ada.
-- Sitemap memuat usaha tayang saja, sedangkan admin dan tautan khusus tidak diindeks.
+- Sitemap memuat usaha tayang saja, sedangkan halaman admin dan akun tidak diindeks.
 - Situs didaftarkan ke Google Search Console dengan akun proyek.
 
 Requirement: NFR-05, FR-06. Test case: T-07, T-22.
@@ -405,13 +406,13 @@ Memastikan pengurus dapat menjalankan website setelah KKN selesai tanpa bergantu
 
 Requirement: NFR-04, NFR-07. Test case: T-16, T-24.
 
-### AUTH-02: Login Google opsional untuk pengunjung dan mitra
+### AUTH-02: Login Google untuk pengunjung dan mitra
 
-Menambah login yang tidak wajib supaya Tersimpan ikut ke HP lain dan mitra melihat usahanya. Pekerjaan ini boleh mundur tanpa mengganggu peluncuran.
+Menambah login supaya Tersimpan ikut ke HP lain dan mitra melihat usahanya. Pekerjaan ini boleh mundur tanpa mengganggu peluncuran.
 
-- Semua fitur publik dan formulir mitra tetap bekerja tanpa masuk.
+- Semua fitur pengunjung tetap bekerja tanpa masuk.
 - Usaha tersimpan di HP digabungkan ke akun setelah masuk.
-- Mitra hanya melihat usaha yang sudah dihubungkan admin ke akunnya.
+- Mitra hanya melihat usaha yang terhubung ke akunnya.
 - Pengguna dapat keluar dan meminta akunnya dihapus.
 
 Requirement: FR-16. Test case: T-27.

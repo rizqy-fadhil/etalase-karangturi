@@ -344,7 +344,7 @@ export function pasangFormUsaha(form: HTMLFormElement) {
       setuju: setuju?.checked,
       versi: versi ? Number(versi) : undefined,
       catatanAdmin: lain.get('catatanAdmin'),
-      situs: lain.get('situs'),
+      emailPemilik: lain.get('emailPemilik') ?? undefined,
     });
     tombolKirim.disabled = false;
     tombolKirim.textContent = semula;

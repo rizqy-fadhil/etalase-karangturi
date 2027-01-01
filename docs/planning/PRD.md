@@ -4,7 +4,7 @@ Status: baseline 30 Desember 2026. Perubahan scope dicatat di [keputusan](DECISI
 
 ## Ringkasan
 
-Etalase Karangturi adalah website katalog usaha warga Kelurahan Karangturi, Gresik. Pembeli menemukan usaha dan menghubungi penjual lewat WhatsApp. Pemilik usaha mendaftar lewat formulir tanpa akun. Pengurus memeriksa semua data sebelum tampil.
+Etalase Karangturi adalah website katalog usaha warga Kelurahan Karangturi, Gresik. Pembeli menemukan usaha dan menghubungi penjual lewat WhatsApp. Pemilik usaha mendaftar dengan akun Google, atau dibantu pengurus. Pengurus memeriksa semua data sebelum tampil.
 
 Website dibuat oleh mahasiswa KKN BBK 9 Universitas Airlangga dan dirancang untuk diteruskan pengurus UMKM serta Karang Taruna.
 
@@ -28,8 +28,8 @@ Website dibuat oleh mahasiswa KKN BBK 9 Universitas Airlangga dan dirancang untu
 
 | Pengguna | Kebutuhan | Cara masuk |
 | --- | --- | --- |
-| **Pengunjung** | Mencari usaha, melihat menu dan harga, lalu menghubungi penjual | Tanpa akun; login opsional menyusul |
-| **Mitra UMKM** | Mendaftarkan usaha dan mengubah data | Formulir tanpa akun, lalu tautan khusus per usaha |
+| **Pengunjung** | Mencari usaha, melihat menu dan harga, lalu menghubungi penjual | Tanpa akun; login opsional |
+| **Mitra UMKM** | Mendaftarkan usaha dan mengubah data | Login Google, atau diisi admin |
 | **Admin** | Memeriksa pengajuan dan menjaga data tetap benar | Login Google, hanya email terdaftar |
 
 Pada masa KKN, admin adalah tim mahasiswa. Setelah serah terima, admin adalah pengurus UMKM dan Karang Taruna.
@@ -41,7 +41,7 @@ flowchart LR
   A["Mitra mengisi formulir"] --> B["Masuk antrean admin"]
   B --> C{"Keputusan admin"}
   C -->|Setujui| D["Tayang di website"]
-  C -->|Minta perbaikan| E["Mitra memperbaiki lewat tautan khusus"]
+  C -->|Minta perbaikan| E["Mitra memperbaiki lewat menu Akun"]
   E --> B
   C -->|Tolak| F["Ditolak dengan alasan"]
   D --> G["Mitra mengajukan perubahan"]
@@ -63,8 +63,8 @@ Selama perubahan diperiksa, data lama tetap tayang.
 
 ### Mitra UMKM
 
-- **FR-07** Pendaftaran 3 langkah: data usaha, produk dan harga, lalu foto dan persetujuan. Tidak perlu akun.
-- **FR-08** Setiap usaha punya tautan khusus untuk mengajukan perubahan. Tautan dapat dicabut dan dibuat ulang.
+- **FR-07** Pendaftaran 3 langkah: data usaha, produk dan harga, lalu foto dan persetujuan. Wajib masuk dengan Google, dan akun pengirim menjadi akun pemilik.
+- **FR-08** Hanya akun pemilik yang dapat mengajukan perubahan dan melihat status pengajuannya. Admin dapat menghubungkan dan melepas akun. Pemilik tanpa akun Google mengubah data lewat admin.
 
 ### Admin
 
@@ -76,9 +76,9 @@ Selama perubahan diperiksa, data lama tetap tayang.
 - **FR-14** Data dapat diimpor dan diekspor sebagai spreadsheet.
 - **FR-15** Tersedia QR beranda dan QR untuk setiap usaha.
 
-### Login opsional
+### Login pengunjung
 
-- **FR-16** Pengunjung dan mitra dapat masuk dengan Google. Semua fitur di atas tetap berjalan tanpa masuk. Dikerjakan terakhir.
+- **FR-16** Pengunjung dapat masuk dengan Google supaya daftar tersimpan ikut ke HP lain. Fitur pengunjung lainnya tetap berjalan tanpa masuk.
 
 ## Requirement nonfungsional
 
@@ -110,7 +110,7 @@ Selama perubahan diperiksa, data lama tetap tayang.
 | Usaha | Satu UMKM yang punya satu halaman profil |
 | Pengajuan | Pendaftaran baru atau perubahan data yang menunggu keputusan admin |
 | Tayang | Usaha yang dapat dilihat umum |
-| Tautan khusus | Alamat rahasia milik satu usaha untuk mengajukan perubahan |
+| Akun pemilik | Akun Google yang boleh mengajukan perubahan untuk satu usaha |
 | Pengurus | Admin setelah serah terima |
 
 [Indeks planning](README.md) · [Beranda dokumentasi](../README.md)

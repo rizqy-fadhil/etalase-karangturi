@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
         GOOGLE_CLIENT_ID: bindings.secret(),
         GOOGLE_CLIENT_SECRET: bindings.secret(),
       },
-      // Tanpa log per permintaan, karena alamat `/ubah` memuat token milik usaha.
+      // Tanpa log per permintaan, karena alamat kembali dari Google memuat kode login.
       observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
     },
   };

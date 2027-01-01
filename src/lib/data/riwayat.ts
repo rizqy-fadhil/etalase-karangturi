@@ -11,6 +11,7 @@ export const TINDAKAN = {
   setujui_perubahan: 'Menyetujui perubahan',
   minta_perbaikan: 'Meminta perbaikan',
   tolak: 'Menolak pengajuan',
+  // Dua tindakan ini hanya ada di catatan lama.
   buat_tautan: 'Membuat tautan khusus baru',
   cabut_tautan: 'Mencabut tautan khusus',
   tambah_admin: 'Menambahkan admin',

@@ -21,4 +21,4 @@ Jelaskan masalah, perilaku akhir, dan scope perubahan.
 - [ ] Acceptance criteria dan Definition of Done sudah diperiksa.
 - [ ] Dokumentasi yang terdampak diperbarui.
 - [ ] Commit memakai Conventional Commits satu baris dan identitas GitHub anggota tim.
-- [ ] Tidak ada secret, data warga, atau tautan khusus dalam perubahan.
+- [ ] Tidak ada secret atau data warga dalam perubahan.

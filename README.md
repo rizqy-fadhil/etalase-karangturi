@@ -47,12 +47,12 @@ Proyek ini dibuat mahasiswa KKN BBK 9 Universitas Airlangga dan dirancang untuk 
 | :--- | :--- |
 | **Katalog usaha** | Banner geser, enam kategori, pencarian usaha atau produk, dan status buka. |
 | **Profil usaha** | Foto, menu dan harga, jam buka, alamat, metode bayar, WhatsApp, dan Maps. |
-| **Daftar tanpa akun** | Pemilik usaha mengisi formulir tiga langkah, sendiri atau dibantu tim. |
-| **Tautan khusus** | Pemilik mengajukan perubahan data tanpa kata sandi. |
+| **Pendaftaran usaha** | Pemilik masuk dengan Google lalu mengisi formulir tiga langkah. Warga tanpa akun Google dibantu admin. |
+| **Akun pemilik** | Hanya akun pemilik yang bisa mengajukan perubahan, dan statusnya terlihat di menu Akun. |
 | **Persetujuan admin** | Semua pengajuan diperiksa. Data lama tetap tayang sampai perubahan disetujui. |
 | **Mudah diteruskan** | Pengurus dapat berganti, data dapat diekspor, dan semua tindakan tercatat. |
 
-Semua fitur di atas sudah dibuat dan lulus [pengujian lokal](docs/guides/TESTING.md#hasil-pengujian-lokal). Website belum tayang. Kemajuannya ada di [issues](https://github.com/rizqy-fadhil/etalase-karangturi/issues) dan [milestones](https://github.com/rizqy-fadhil/etalase-karangturi/milestones).
+Semua fitur di atas sudah dibuat dan lulus [pengujian lokal](docs/guides/TESTING.md#hasil-pengujian-lokal). Website uji sudah tayang, website asli belum. Kemajuannya ada di [issues](https://github.com/rizqy-fadhil/etalase-karangturi/issues) dan [milestones](https://github.com/rizqy-fadhil/etalase-karangturi/milestones).
 
 ---
 
@@ -64,7 +64,7 @@ flowchart LR
   B --> C["3. Usaha tayang"]
   C --> D["4. Pembeli menemukan"]
   D --> E["5. Pesan lewat WhatsApp"]
-  C -. "ubah data lewat tautan khusus" .-> B
+  C -. "ubah data lewat akun pemilik" .-> B
 ```
 
 ---
