@@ -13,7 +13,7 @@ const KEPALA: Record<string, string> = {
 
 // Isi halaman ini sama untuk semua orang, jadi boleh disimpan di cache bersama Cloudflare.
 // Sesi sengaja tidak dibaca di sini, jadi data pribadi tidak mungkin ikut tersimpan.
-const UMUM = ['/', '/jelajahi', '/tersimpan', '/tentang', '/privasi', '/sitemap.xml', '/robots.txt'];
+const UMUM = ['/', '/jelajahi', '/tersimpan', '/tentang', '/kredit', '/privasi', '/sitemap.xml', '/robots.txt'];
 
 const diBawah = (jalur: string, awal: string) => jalur === awal || jalur.startsWith(`${awal}/`);
 

@@ -1,0 +1,119 @@
+---
+import { ChevronLeft } from '@lucide/astro';
+import Publik from '../layouts/Publik.astro';
+---
+
+<Publik
+  judul="Pembuat website"
+  deskripsi="Etalase Karangturi dibuat mahasiswa KKN BBK 9 Universitas Airlangga bersama warga Kelurahan Karangturi, Gresik."
+  kanonik="/kredit"
+  gambar="/images/tim-bbk9.webp"
+  tanpaNav
+>
+  <div class="biru">
+    <article>
+      <a class="kembali" href="/tentang" aria-label="Kembali"><ChevronLeft size={22} aria-hidden="true" /></a>
+      <h1 lang="en">Website originally created by BBK 9 Karangturi Gresik, UNAIR.</h1>
+      <img
+        class="tim"
+        src="/images/tim-bbk9.webp"
+        alt="Anggota kelompok KKN BBK 9 Karangturi berfoto bersama memakai jaket almamater Universitas Airlangga"
+        width="1280"
+        height="720"
+        fetchpriority="high"
+      />
+      <div class="teks">
+        <p>
+          Etalase ini dibuat mahasiswa KKN BBK 9 Universitas Airlangga bersama warga Kelurahan
+          Karangturi, Gresik, pada Januari 2027.
+        </p>
+        <p>Setelah KKN selesai, pengelolaannya dilanjutkan oleh Karang Taruna.</p>
+      </div>
+      <div class="logo">
+        <img src="/images/logo/logo-bbk9-karangturi.png" alt="Logo KKN BBK 9 Karangturi" width="657" height="339" />
+        <img src="/images/logo/lambang-kabupaten-gresik.png" alt="Lambang Kabupaten Gresik" width="407" height="384" />
+      </div>
+    </article>
+  </div>
+</Publik>
+
+<style>
+  .biru {
+    min-height: 100dvh;
+    background: var(--biru);
+    color: var(--putih);
+  }
+
+  article {
+    display: grid;
+    gap: 22px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 12px 12px;
+  }
+
+  .kembali {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: 8px;
+    border-radius: 999px;
+    background: var(--putih);
+    color: var(--tinta);
+  }
+
+  :focus-visible {
+    outline-color: var(--kuning);
+  }
+
+  h1 {
+    padding: 0 8px;
+    font-size: 2.375rem;
+    line-height: 1.0789;
+  }
+
+  .tim {
+    width: 100%;
+    border-radius: 32px;
+  }
+
+  .teks {
+    display: grid;
+    gap: 14px;
+    padding: 0 8px;
+    font-size: 1rem;
+    line-height: 1.5625;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 22px;
+    border-radius: 28px;
+    background: var(--putih);
+  }
+
+  .logo img {
+    width: auto;
+    height: 58px;
+  }
+
+  @media (min-width: 768px) {
+    article {
+      gap: 32px;
+      padding: 40px 24px 48px;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+    }
+
+    .teks {
+      max-width: 560px;
+      font-size: 1.125rem;
+    }
+  }
+</style>
