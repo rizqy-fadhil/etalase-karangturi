@@ -1,4 +1,7 @@
+import { identitasGoogle } from '../identitas';
+import { perintahHapusAkun } from './akun';
 import { catat } from './riwayat';
+import { perintahAkunSandi } from './sandi';
 import type { Admin } from './sesi';
 import { Bentrok, idBaru, jaga, jalankan, kini, type Db } from './umum';
 
@@ -11,7 +14,12 @@ export async function daftarAdmin(db: Db) {
   return results;
 }
 
-export async function tambahAdmin(db: Db, admin: Admin, baru: { identitas: string; nama: string }) {
+/** Tanpa `kunci`, admin masuk dengan akun Google. Dengan `kunci`, akunnya langsung dibuatkan. */
+export async function tambahAdmin(
+  db: Db,
+  admin: Admin,
+  baru: { identitas: string; nama: string; kunci?: string },
+) {
   const identitas = baru.identitas.toLowerCase();
   await jalankan(db, [
     ...jaga(db, 'SELECT count(*) = 0 FROM admin WHERE identitas = ? AND aktif = 1', identitas),
@@ -21,8 +29,23 @@ export async function tambahAdmin(db: Db, admin: Admin, baru: { identitas: strin
         ON CONFLICT (identitas) DO UPDATE SET aktif = 1, nama = excluded.nama`,
       )
       .bind(idBaru(), identitas, baru.nama, kini()),
+    ...(baru.kunci ? await perintahAkunSandi(db, { identitas, nama: baru.nama, kunci: baru.kunci }, true) : []),
     catat(db, admin, { tindakan: 'tambah_admin', judul: baru.nama, sesudah: { teks: identitas } }),
   ]);
+}
+
+/** Membuatkan kata sandi sementara untuk pengurus yang lupa. Mengembalikan null bila tidak bisa. */
+export async function sandiAdmin(db: Db, admin: Admin, id: string, kunci: string) {
+  const tujuan = await db
+    .prepare('SELECT identitas, nama FROM admin WHERE id = ? AND aktif = 1')
+    .bind(id)
+    .first<{ identitas: string; nama: string }>();
+  if (!tujuan || id === admin.id || identitasGoogle(tujuan.identitas)) return null;
+  await jalankan(db, [
+    ...(await perintahAkunSandi(db, { ...tujuan, kunci }, true)),
+    catat(db, admin, { tindakan: 'sandi_baru', judul: tujuan.nama, sesudah: { teks: tujuan.identitas } }),
+  ]);
+  return tujuan;
 }
 
 /** Mengembalikan alasan bila ditolak, atau null bila berhasil. */
@@ -43,6 +66,8 @@ export async function keluarkanAdmin(db: Db, admin: Admin, id: string): Promise<
       db
         .prepare('DELETE FROM sesi WHERE pengguna_id IN (SELECT id FROM pengguna WHERE identitas = ?)')
         .bind(tujuan.identitas),
+      // Akun yang dibuatkan di Kelola admin ikut dihapus, jadi nama penggunanya bisa dipakai lagi.
+      ...(identitasGoogle(tujuan.identitas) ? [] : perintahHapusAkun(db, tujuan.identitas)),
       catat(db, admin, { tindakan: 'keluarkan_admin', judul: tujuan.nama, sebelum: { teks: tujuan.identitas } }),
     ]);
     return null;

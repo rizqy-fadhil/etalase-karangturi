@@ -1,7 +1,6 @@
 import { buatSlug } from '../format';
 import type { Kategori, MetodeBayar } from '../konstanta';
 import type { IsiUsaha, JamBuka, Produk } from '../usaha/tipe';
-import { perintahHubungkan } from './akun';
 import { catat, type Tindakan } from './riwayat';
 import type { Admin } from './sesi';
 import { idBaru, jaga, jalankan, kini, type Db } from './umum';
@@ -200,14 +199,12 @@ export async function tambahUsaha(
   db: Db,
   admin: Admin,
   isi: IsiUsaha,
-  lain: { persetujuanPada: string; catatanAdmin: string | null; identitasPemilik?: string | null },
+  lain: { persetujuanPada: string; catatanAdmin: string | null },
 ) {
   const id = idBaru();
-  const { identitasPemilik, ...usaha } = lain;
   await denganSlug(db, isi.nama, (slug) =>
     jalankan(db, [
-      ...perintahTambah(db, { id, slug, isi, ...usaha }),
-      ...(identitasPemilik ? [perintahHubungkan(db, id, identitasPemilik)] : []),
+      ...perintahTambah(db, { id, slug, isi, ...lain }),
       catat(db, admin, { tindakan: 'tambah', usahaId: id, judul: isi.nama, sesudah: isi }),
     ]),
   );

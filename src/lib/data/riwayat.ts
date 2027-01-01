@@ -1,3 +1,4 @@
+import { tulisIdentitas } from '../identitas';
 import type { IsiUsaha } from '../usaha/tipe';
 import type { Admin } from './sesi';
 import { kini, type Db } from './umum';
@@ -18,6 +19,7 @@ export const TINDAKAN = {
   keluarkan_admin: 'Mengeluarkan admin',
   hubungkan_akun: 'Menghubungkan akun pemilik',
   lepas_akun: 'Melepas akun pemilik',
+  sandi_baru: 'Membuatkan kata sandi baru',
   impor: 'Mengimpor data',
 } as const;
 export type Tindakan = keyof typeof TINDAKAN;
@@ -38,7 +40,7 @@ export const catat = (db: Db, admin: Admin, catatan: Catatan) =>
       VALUES (?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
-      `${admin.nama} (${admin.identitas})`,
+      `${admin.nama} (${tulisIdentitas(admin.identitas)})`,
       catatan.tindakan,
       catatan.usahaId ?? null,
       catatan.judul,

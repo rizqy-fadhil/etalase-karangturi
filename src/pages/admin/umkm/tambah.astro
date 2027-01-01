@@ -12,13 +12,6 @@ import Admin from '../../../layouts/Admin.astro';
     lalu="/admin/umkm/{id}"
     setuju="Pemilik sudah diberi tahu data yang tampil dan menyetujui penayangannya."
   >
-    <Isian
-      nama="emailPemilik"
-      label="Email akun Google pemilik (opsional)"
-      type="email"
-      autocapitalize="none"
-      ket="Dengan akun ini, pemilik bisa mengajukan perubahan sendiri. Bisa juga dihubungkan nanti."
-    />
     <Isian nama="catatanAdmin" label="Catatan pengurus (opsional)" baris={2} maxlength={500} ket="Tidak tampil di website." />
   </FormUsaha>
 </Admin>

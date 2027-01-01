@@ -2,15 +2,16 @@ import { env } from 'cloudflare:workers';
 import type { APIRoute } from 'astro';
 import { ubahAkunUsaha } from '../../../../../lib/data/akun';
 import { Bentrok } from '../../../../../lib/data/umum';
-import { aman, bacaEmail, bacaJson, galat, isianSalah, objek } from '../../../../../lib/http';
+import { aman, bacaEmail, bacaJson, galat, isianSalah, objek, teksIsian } from '../../../../../lib/http';
 import { PESAN, siapKirim } from '../../../../../lib/usaha/pesan';
 
-/** Menghubungkan (POST) atau melepas (DELETE) akun Google pemilik. */
+/** Menghubungkan (POST) akun Google pemilik, atau melepas (DELETE) akun apa pun. */
 const tangani: APIRoute = ({ locals, params, request, url }) =>
   aman(async () => {
-    const email = bacaEmail(objek(await bacaJson(request)).email);
-    if (!email) return isianSalah({ email: 'Isi email akun Google yang lengkap.' });
+    const data = objek(await bacaJson(request));
     const hubungkan = request.method === 'POST';
+    const email = hubungkan ? bacaEmail(data.email) : teksIsian(data.identitas, 254);
+    if (!email) return isianSalah({ email: 'Isi email akun Google yang lengkap.' });
     try {
       const usaha = await ubahAkunUsaha(env.DB, locals.admin!, params.id!, email, hubungkan);
       if (!usaha) return galat('TIDAK_DITEMUKAN', 'Usaha tidak ditemukan.');
