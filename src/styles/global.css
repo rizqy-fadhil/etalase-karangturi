@@ -2,26 +2,53 @@
 
 /* Nilai disalin dari docs/reference/DESIGN_GUIDELINES.md */
 :root {
-  --primer-50: #f0f6f9;
-  --primer-100: #dcebf1;
-  --primer-600: #16698a;
-  --primer-700: #0e4f6b;
-  --primer-900: #08364a;
-  --aksen-100: #fbf1d6;
-  --aksen-500: #e9b949;
-  --aksen-800: #6b4e09;
-  --daun-100: #e3f0e6;
-  --daun-600: #2f7a4f;
-  --daun-800: #256340;
-  --netral-0: #ffffff;
-  --netral-50: #f3f6f8;
-  --netral-200: #d3dce1;
-  --teks-utama: #17242b;
-  --teks-redup: #55646d;
-  --bahaya-100: #fbe9e7;
-  --bahaya-600: #b3372b;
+  --biru: #2b45e0;
+  --biru-tua: #2036bd;
+  --biru-muda: #e6eaff;
+  --tinta: #1b1b2f;
+  --redup: #5e6072;
+  --malam: #12183f;
+  --putih: #ffffff;
+  --abu: #f3f3f7;
+  --panel: #f6f6f9;
+  --garis: #e9e9f0;
+  --garis-tegas: #d9dae3;
+  --kuning: #ffd94a;
+  --kuning-muda: #fff1bf;
+  --kuning-tua: #6a4b00;
+  --hijau-muda: #d4f5e2;
+  --hijau-tua: #17633f;
+  --merah-muda: #fde8e6;
+  --merah: #b3261e;
+  --hati: #d6336c;
+  /* Warna pastel per kategori, dipakai bersama kelas .warna-* di bawah. */
+  --pastel: var(--biru-muda);
   color-scheme: light;
   --huruf: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+}
+
+.warna-makanan {
+  --pastel: #cdefd3;
+}
+
+.warna-minuman {
+  --pastel: #bfe3ff;
+}
+
+.warna-camilan {
+  --pastel: #ffd3ae;
+}
+
+.warna-oleh-oleh {
+  --pastel: #ffc4dc;
+}
+
+.warna-jasa {
+  --pastel: #dccbff;
+}
+
+.warna-toko {
+  --pastel: #ffe88a;
 }
 
 *,
@@ -32,8 +59,8 @@
 
 body {
   margin: 0;
-  background: var(--netral-50);
-  color: var(--teks-utama);
+  background: var(--putih);
+  color: var(--tinta);
   font: 400 0.9375rem/1.5333 var(--huruf);
 }
 
@@ -62,15 +89,23 @@ fieldset {
 }
 
 h1 {
-  font-size: 1.625rem;
+  font-size: 2.125rem;
   font-weight: 800;
-  line-height: 1.3077;
+  line-height: 1.1177;
+  letter-spacing: -0.035em;
 }
 
 h2 {
-  font-size: 1rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 0.9375rem;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 h1,
@@ -82,7 +117,7 @@ dd {
 }
 
 a {
-  color: var(--primer-600);
+  color: var(--biru);
 }
 
 img {
@@ -107,12 +142,12 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--primer-600);
+  outline: 3px solid var(--biru);
   outline-offset: 2px;
 }
 
 .kecil {
-  color: var(--teks-redup);
+  color: var(--redup);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4615;
@@ -134,7 +169,7 @@ button {
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 20px;
 }
 
 .isi-sempit {
@@ -145,10 +180,9 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--netral-0);
-  box-shadow: 0 1px 4px rgb(23 36 43 / 8%);
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: var(--panel);
 }
 
 .tombol {
@@ -156,19 +190,34 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 10px 20px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: var(--primer-700);
-  color: var(--netral-0);
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: var(--biru);
+  color: var(--putih);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
 }
 
-.tombol:hover {
-  background: var(--primer-900);
+.tombol:not(.tinta, .putih, .lembut, .garis, .bahaya):hover {
+  background: var(--biru-tua);
+}
+
+.tombol.ringkas {
+  min-height: 44px;
+  padding: 8px 20px;
+  font-size: 0.875rem;
+}
+
+.tombol.tinta {
+  background: var(--tinta);
+}
+
+.tombol.putih {
+  background: var(--putih);
+  color: var(--tinta);
 }
 
 .tombol:disabled {
@@ -177,45 +226,39 @@ button {
 }
 
 .tombol.lembut {
-  background: var(--primer-100);
-  color: var(--primer-700);
+  background: var(--biru-muda);
+  color: var(--biru);
 }
 
 .tombol.garis {
-  border-color: var(--netral-200);
-  background: var(--netral-0);
-  color: var(--primer-700);
-}
-
-.tombol.hijau {
-  background: var(--daun-600);
-}
-
-.tombol.hijau:hover {
-  background: var(--daun-800);
+  border-color: var(--garis-tegas);
+  background: var(--putih);
+  color: var(--tinta);
 }
 
 .tombol.bahaya {
-  background: var(--bahaya-100);
-  color: var(--bahaya-600);
+  background: var(--merah);
 }
 
-.tombol.lembut:hover,
-.tombol.garis:hover,
-.tombol.bahaya:hover {
-  filter: brightness(0.96);
+.tombol.garis.bahaya {
+  background: var(--putih);
+  color: var(--merah);
+}
+
+.tombol:is(.tinta, .putih, .lembut, .garis, .bahaya):hover {
+  filter: brightness(0.94);
 }
 
 .pil {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--netral-200);
+  padding: 0 18px;
+  border: 0;
   border-radius: 999px;
-  background: var(--netral-0);
-  color: var(--teks-utama);
-  font-size: 0.8125rem;
+  background: var(--abu);
+  color: var(--tinta);
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -223,53 +266,52 @@ button {
 
 .pil[aria-current],
 .pil:has(input:checked) {
-  border-color: var(--primer-700);
-  background: var(--primer-700);
-  color: var(--netral-0);
+  background: var(--tinta);
+  color: var(--putih);
 }
 
 .lencana {
   display: inline-block;
-  padding: 3px 8px;
-  border-radius: 8px;
-  background: var(--netral-50);
-  color: var(--teks-redup);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.3846;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #f0f0f4;
+  color: var(--redup);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3333;
 }
 
 .lencana.hijau {
-  background: var(--daun-100);
-  color: var(--daun-800);
+  background: var(--hijau-muda);
+  color: var(--hijau-tua);
 }
 
 .lencana.kuning {
-  background: var(--aksen-100);
-  color: var(--aksen-800);
+  background: var(--kuning-muda);
+  color: var(--kuning-tua);
 }
 
 .lencana.biru {
-  background: var(--primer-100);
-  color: var(--primer-700);
+  background: var(--biru-muda);
+  color: var(--biru);
 }
 
 .lencana.merah {
-  background: var(--bahaya-100);
-  color: var(--bahaya-600);
+  background: var(--merah-muda);
+  color: var(--merah);
 }
 
 /* Kolom isian */
 .isian {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 6px;
+  gap: 8px;
 }
 
 .isian > label,
 .isian > legend {
   padding: 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -279,20 +321,25 @@ button {
 
 .isian :is(input, textarea, select):not([type='checkbox'], [type='radio'], [type='file']) {
   width: 100%;
-  min-height: 48px;
-  padding: 11px 14px;
-  border: 1px solid #84939b;
-  border-radius: 12px;
-  background: var(--netral-0);
+  min-height: 54px;
+  padding: 14px 18px;
+  border: 1.5px solid transparent;
+  border-radius: 18px;
+  background: var(--abu);
   /* Di bawah 16 px, iPhone memperbesar halaman saat kolom ditekan. */
   font-size: 1rem;
+}
+
+/* Di atas panel abu, kolom isian menjadi putih supaya batasnya tetap terlihat. */
+.kartu .isian :is(input, textarea, select):not([type='checkbox'], [type='radio'], [type='file']) {
+  background: var(--putih);
 }
 
 .isian input[type='file'] {
   width: 100%;
   padding: 10px;
-  border: 1px dashed #84939b;
-  border-radius: 12px;
+  border: 1.5px dashed #aeb8f3;
+  border-radius: 20px;
 }
 
 .isian input::file-selector-button {
@@ -300,20 +347,20 @@ button {
   margin-right: 12px;
   padding: 0 16px;
   border: 0;
-  border-radius: 10px;
-  background: var(--primer-100);
-  color: var(--primer-700);
+  border-radius: 999px;
+  background: var(--biru-muda);
+  color: var(--biru);
   font: inherit;
   font-weight: 700;
 }
 
 .isian [aria-invalid='true'] {
-  border-color: var(--bahaya-600) !important;
+  border-color: var(--merah) !important;
 }
 
 .isian .galat,
 .galat {
-  color: var(--bahaya-600);
+  color: var(--merah);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -331,7 +378,7 @@ button {
   width: 24px;
   height: 24px;
   margin: 0;
-  accent-color: var(--primer-700);
+  accent-color: var(--biru);
 }
 
 .deretan {
@@ -354,7 +401,7 @@ button {
 }
 
 .pil:has(input:focus-visible) {
-  outline: 3px solid var(--primer-600);
+  outline: 3px solid var(--biru);
   outline-offset: 2px;
 }
 
@@ -366,14 +413,14 @@ button {
 /* Kisi kartu usaha: dua kolom di HP, bertambah di layar lebar. */
 .kisi {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(156px, 100%), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+  gap: 24px 14px;
 }
 
 @media (min-width: 768px) {
   .kisi {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
+    gap: 32px 20px;
   }
 
   .isi {
@@ -388,19 +435,15 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
-  padding: 10px;
-  border-radius: 16px;
-  background: var(--netral-0);
-  box-shadow: 0 1px 4px rgb(23 36 43 / 8%);
+  padding: 10px 0;
 }
 
 .baris > .foto {
   flex: none;
   overflow: hidden;
-  width: 72px;
-  height: 72px;
-  border-radius: 12px;
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
 }
 
 .baris > .teks {
@@ -410,7 +453,9 @@ button {
 
 .baris h2 {
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.3333;
+  letter-spacing: 0;
 }
 
 .baris h2 a {
@@ -428,20 +473,19 @@ button {
 .baris .aksi {
   position: relative;
   flex: none;
-  color: var(--teks-redup);
+  color: var(--redup);
 }
 
 .baris .harga {
-  color: var(--primer-700);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .foto-isi {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: var(--primer-100);
+  background: var(--biru-muda);
 }
 
 .ikon-kategori {
@@ -449,8 +493,8 @@ button {
   place-items: center;
   width: 100%;
   height: 100%;
-  background: var(--primer-100);
-  color: var(--primer-600);
+  background: var(--pastel);
+  color: var(--tinta);
 }
 
 .tombol-simpan {
@@ -460,8 +504,12 @@ button {
   height: 44px;
   border: 0;
   border-radius: 999px;
-  background: var(--netral-0);
-  color: var(--primer-700);
+  background: var(--putih);
+  color: var(--tinta);
+}
+
+.tombol-simpan[aria-pressed='true'] {
+  color: var(--hati);
 }
 
 .tombol-simpan[aria-pressed='true'] svg {
