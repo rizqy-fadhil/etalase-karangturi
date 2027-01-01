@@ -3,6 +3,7 @@ import type { Db } from './umum';
 /** Urutan ini dipakai juga saat memulihkan, supaya tabel yang dirujuk terisi lebih dulu. */
 export const TABEL_CADANGAN = [
   'admin', 'pengguna', 'foto', 'usaha', 'usaha_foto', 'produk', 'pengajuan', 'pengajuan_foto', 'tautan_ubah', 'riwayat',
+  'tersimpan', 'usaha_akun',
 ] as const;
 export type TabelCadangan = (typeof TABEL_CADANGAN)[number];
 

@@ -1,4 +1,5 @@
 import cloudflare from '@astrojs/cloudflare';
+import { cacheCloudflare } from '@astrojs/cloudflare/cache';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
@@ -18,6 +19,12 @@ export default defineConfig({
       ],
     },
   },
+  // CSP menolak font yang ditanam sebagai data URL, jadi font selalu menjadi berkas sendiri.
+  vite: {
+    build: { assetsInlineLimit: (berkas) => (berkas.endsWith('.woff2') ? false : undefined) },
+  },
+  // Halaman umum disajikan dari cache Cloudflare tanpa memakai CPU. Aturannya ada di src/middleware.ts.
+  cache: { provider: cacheCloudflare() },
   // Foto sudah dikecilkan di HP sebelum diunggah (DATA-02).
   adapter: cloudflare({ imageService: 'passthrough' }),
 });

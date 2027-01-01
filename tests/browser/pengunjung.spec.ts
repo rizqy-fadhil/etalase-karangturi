@@ -31,6 +31,37 @@ test('pencarian menurut usaha, produk, dan tanpa hasil (T-02)', async ({ page })
   await expect(page.getByText(/^\d+ usaha$/)).toBeVisible();
 });
 
+test('pencarian tidak menambah permintaan halaman ke server (T-02, T-20)', async ({ page }) => {
+  const diminta: string[] = [];
+  page.on('request', (r) => r.isNavigationRequest() && diminta.push(new URL(r.url()).search));
+  await page.goto('/');
+  const cari = page.getByRole('searchbox');
+  await cari.fill('nasi');
+  await cari.press('Enter');
+  await expect(page).toHaveURL(/\/jelajahi#cari=nasi$/);
+  await expect(page.getByRole('link', { name: 'Krawu Pojok' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Pudak Pawon' })).toBeHidden();
+  await page.getByRole('link', { name: 'Oleh-oleh', exact: true }).click();
+  await expect(cari).toHaveValue('nasi');
+  await expect(page.getByText('Belum ada usaha yang cocok')).toBeVisible();
+  await cari.fill('pudak');
+  await page.getByRole('link', { name: 'Pudak Pawon' }).click();
+  await page.goBack();
+  await expect(cari).toHaveValue('pudak');
+  await expect(page.getByRole('link', { name: 'Pudak Pawon' })).toBeVisible();
+  expect(diminta.every((s) => !s.includes('q='))).toBe(true);
+});
+
+test('pencarian tetap jalan tanpa JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/jelajahi');
+  await page.getByRole('searchbox').fill('kopi susu');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page).toHaveURL(/q=kopi/);
+  await expect(page.getByRole('link', { name: 'Kopi Gang Tiga' })).toBeVisible();
+  await page.close();
+});
+
 test('profil memuat kontak, dan data pribadi tidak ikut (T-03, T-05, T-19)', async ({ page }) => {
   const jawaban = await page.goto('/usaha/krawu-pojok');
   const html = await jawaban!.text();
@@ -58,4 +89,11 @@ test('usaha tersimpan tetap ada setelah dimuat ulang (T-06)', async ({ page }) =
 test('halaman yang tidak ada memberi status 404', async ({ page }) => {
   expect((await page.goto('/usaha/tidak-ada'))!.status()).toBe(404);
   await expect(page.getByText('Halaman ini tidak ada')).toBeVisible();
+});
+
+test('pencarian yang sangat panjang tidak menggagalkan halaman', async ({ page }) => {
+  // D1 menolak pola LIKE di atas 50 byte, dan tiruannya di test unit tidak.
+  expect((await page.goto(`/jelajahi?q=${'a'.repeat(200)}`))!.status()).toBe(200);
+  expect((await page.goto('/jelajahi?q=%25'))!.status()).toBe(200);
+  await expect(page.getByText('Belum ada usaha yang cocok')).toBeVisible();
 });

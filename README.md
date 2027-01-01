@@ -9,7 +9,7 @@
 *Pembeli menemukan usaha di sekitar dan langsung menghubungi penjualnya lewat WhatsApp*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0E4F6B?style=flat-square)](LICENSE)
-![Status](https://img.shields.io/badge/Status-Kerangka%20aplikasi-E9B949?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Siap%20diuji-E9B949?style=flat-square)
 [![Desain](https://img.shields.io/badge/Desain-Figma-16698A?style=flat-square&logo=figma&logoColor=white)](https://www.figma.com/design/xA1V6FtV4cqFZ3LAUgiECP)
 
 [Overview](#overview) •
@@ -25,13 +25,13 @@
 ---
 
 <p align="center">
-  <img src="docs/assets/screenshots/pengunjung-beranda.png" alt="Rancangan Beranda" width="24%" />
-  <img src="docs/assets/screenshots/pengunjung-profil-usaha.png" alt="Rancangan Profil usaha" width="24%" />
-  <img src="docs/assets/screenshots/mitra-daftar-produk.png" alt="Rancangan formulir mitra" width="24%" />
-  <img src="docs/assets/screenshots/admin-pengajuan.png" alt="Rancangan antrean admin" width="24%" />
+  <img src="docs/assets/aplikasi/beranda.webp" alt="Beranda" width="24%" />
+  <img src="docs/assets/aplikasi/profil.webp" alt="Profil usaha" width="24%" />
+  <img src="docs/assets/aplikasi/daftar.webp" alt="Formulir mitra" width="24%" />
+  <img src="docs/assets/aplikasi/admin.webp" alt="Panel admin" width="24%" />
 </p>
 
-<p align="center"><em>Rancangan di Figma dengan data fiktif. Halamannya belum dibuat.</em></p>
+<p align="center"><em>Tangkapan layar aplikasi dengan data fiktif dan foto contoh.</em></p>
 
 ## Overview
 
@@ -52,7 +52,7 @@ Proyek ini dibuat mahasiswa KKN BBK 9 Universitas Airlangga dan dirancang untuk 
 | **Persetujuan admin** | Semua pengajuan diperiksa. Data lama tetap tayang sampai perubahan disetujui. |
 | **Mudah diteruskan** | Pengurus dapat berganti, data dapat diekspor, dan semua tindakan tercatat. |
 
-Semua fitur masih direncanakan. Kemajuannya ada di [issues](https://github.com/rizqy-fadhil/etalase-karangturi/issues) dan [milestones](https://github.com/rizqy-fadhil/etalase-karangturi/milestones).
+Semua fitur di atas sudah dibuat dan lulus [pengujian lokal](docs/guides/TESTING.md#hasil-pengujian-lokal). Website belum tayang. Kemajuannya ada di [issues](https://github.com/rizqy-fadhil/etalase-karangturi/issues) dan [milestones](https://github.com/rizqy-fadhil/etalase-karangturi/milestones).
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 
 ## Quick Start
 
-Kerangka aplikasi memakai Astro, Cloudflare Workers, dan D1. Perlu [Node.js](https://nodejs.org/) 22.23.4 atau lebih baru.
+Aplikasi memakai Astro, Cloudflare Workers, dan D1. Perlu [Node.js](https://nodejs.org/) 22.23.4 atau lebih baru.
 
 ```sh
 git clone https://github.com/rizqy-fadhil/etalase-karangturi.git
@@ -92,14 +92,14 @@ Mulai dari [Project Overview](docs/PROJECT_OVERVIEW.md), lalu ambil issue berlab
 
 ```text
 etalase-karangturi/
-├── .github/             # Template issue dan pull request
+├── .github/             # Template issue, pull request, dan pemeriksaan otomatis
 ├── docs/
-│   ├── assets/          # Banner README dan galeri rancangan layar
+│   ├── assets/          # Banner README, tangkapan layar, dan galeri rancangan
 │   ├── guides/          # Persiapan lokal, pengujian, pendataan, panduan pengurus
 │   ├── operations/      # Penayangan, cadangan, dan serah terima
 │   ├── planning/        # PRD, backlog, sprint, keputusan, dan test plan
 │   └── reference/       # Arsitektur, model data, API, desain, dan privasi
-├── database/            # Migrasi D1 dan data contoh
+├── database/            # Migrasi D1, data contoh, dan pemulihan cadangan
 ├── public/images/
 │   ├── banner/          # Gambar banner beranda (contoh)
 │   └── logo/            # Logo kelompok KKN dan lambang Kabupaten Gresik
@@ -110,7 +110,7 @@ etalase-karangturi/
 └── LICENSE
 ```
 
-Isi folder kode bertambah mengikuti [rencana struktur kode](docs/reference/ARCHITECTURE.md#rencana-struktur-kode).
+Rincian folder kode ada di [arsitektur](docs/reference/ARCHITECTURE.md#struktur-kode).
 
 ---
 

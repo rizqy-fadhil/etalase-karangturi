@@ -30,6 +30,32 @@ function samakanAkun(slug: string, simpan: boolean) {
   }).catch(() => undefined);
 }
 
+const KUNCI_SELARAS = 'etalase:selaras';
+
+/**
+ * Menyamakan daftar di HP dengan akun. Setelah baru masuk, keduanya digabung. Sesudah itu
+ * daftar akun yang dipakai, supaya usaha yang dihapus di HP lain tidak muncul lagi.
+ */
+export async function selaraskan() {
+  try {
+    if (!document.cookie.includes('masuk=1')) {
+      localStorage.removeItem(KUNCI_SELARAS);
+      return;
+    }
+    const pertama = !localStorage.getItem(KUNCI_SELARAS);
+    const jawaban = await fetch('/api/tersimpan', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(pertama ? { tambah: bacaTersimpan() } : {}),
+    });
+    if (!jawaban.ok) return;
+    tulisTersimpan(((await jawaban.json()) as { slug: string[] }).slug);
+    localStorage.setItem(KUNCI_SELARAS, '1');
+  } catch {
+    // Tanpa jaringan atau penyimpanan, daftar di HP tetap dipakai.
+  }
+}
+
 function tampilkan(tombol: HTMLButtonElement, tersimpan: boolean) {
   tombol.setAttribute('aria-pressed', String(tersimpan));
 }

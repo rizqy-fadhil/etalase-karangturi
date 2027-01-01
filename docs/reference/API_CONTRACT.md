@@ -1,18 +1,20 @@
 # Kontrak halaman dan API
 
-Alamat dapat berubah sampai issue terkait selesai, kecuali alamat profil usaha yang harus tetap setelah QR dicetak.
+Alamat profil usaha tidak boleh berubah setelah QR dicetak.
 
 ## Halaman
 
 | Alamat | Halaman | Akses |
 | --- | --- | --- |
 | `/` | Beranda | Umum |
-| `/jelajahi?q=&kategori=` | Jelajahi dan pencarian | Umum |
+| `/jelajahi?q=&kategori=` | Jelajahi dan pencarian. Dengan JavaScript, kata ditulis di `#cari=` | Umum |
 | `/usaha/{slug}` | Profil usaha | Umum |
 | `/usaha/{slug}/menu` | Semua menu | Umum |
-| `/tersimpan` | Tersimpan | Umum, data di HP |
+| `/tersimpan` | Tersimpan | Umum, data di HP atau akun |
 | `/akun` dan `/masuk` | Akun dan masuk | Umum |
+| `/akun/usaha/{id}` | Ubah data usaha sendiri | Akun yang dihubungkan admin |
 | `/tentang` | Tentang | Umum |
+| `/privasi` | Kebijakan privasi | Umum |
 | `/daftar` | Pendaftaran 3 langkah | Umum |
 | `/ubah/{token}` | Ubah data usaha | Pemegang tautan khusus |
 | `/admin/pengajuan` | Antrean dan pemeriksaan | Admin |
@@ -34,10 +36,14 @@ Alamat dapat berubah sampai issue terkait selesai, kecuali alamat profil usaha y
 | `POST /api/ubah/{token}` | Mengirim perubahan atau perbaikan pendaftaran | Tautan khusus, dibatasi |
 | `GET /api/masuk/google` dan `GET /api/masuk/google/kembali` | Login Google | Umum |
 | `POST /api/keluar` | Mengakhiri sesi | Sesi aktif |
+| `POST /api/tersimpan` | Menambah atau menghapus usaha tersimpan di akun | Sesi aktif |
+| `POST /api/akun/usaha/{id}` | Mengirim perubahan usaha sendiri | Akun yang dihubungkan admin, dibatasi |
+| `POST /api/akun/hapus` | Menghapus akun | Sesi aktif |
 | `POST /api/admin/pengajuan/{id}/keputusan` | Setujui, minta perbaikan, atau tolak | Admin |
 | `POST /api/admin/usaha` dan `PUT /api/admin/usaha/{id}` | Tambah dan ubah usaha | Admin |
 | `POST /api/admin/usaha/{id}/status` | Tayangkan atau sembunyikan | Admin |
 | `POST` dan `DELETE /api/admin/usaha/{id}/tautan` | Buat ulang atau cabut tautan khusus | Admin |
+| `POST` dan `DELETE /api/admin/usaha/{id}/akun` | Hubungkan atau lepas akun pemilik | Admin |
 | `POST /api/admin/pengajuan/{id}/tautan` | Buat ulang tautan perbaikan pendaftaran | Admin |
 | `POST /api/admin/admin` dan `POST /api/admin/admin/{id}/keluarkan` | Kelola admin | Admin |
 | `POST /api/admin/impor?pratinjau=1` | Memeriksa isi spreadsheet tanpa menyimpan | Admin |

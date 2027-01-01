@@ -1,6 +1,6 @@
 # Arsitektur
 
-Status: rancangan. Teknologi sudah disepakati pada D-09, lihat [keputusan](../planning/DECISIONS.md). Yang sudah ada baru kerangka aplikasi.
+Status: sesuai kode per 30 Desember 2026. Teknologi disepakati pada D-09, lihat [keputusan](../planning/DECISIONS.md). Penayangan di Cloudflare belum dicoba.
 
 ## Gambaran sistem
 
@@ -52,11 +52,18 @@ sequenceDiagram
 
 ## Batas yang memengaruhi rancangan
 
-- **CPU 10 ms per permintaan** pada paket gratis Workers. Pengecilan foto dilakukan di HP, dan pencarian dijaga sederhana.
+- **CPU 10 ms per permintaan** pada paket gratis Workers. Pengecilan foto dilakukan di HP, dan halaman umum disajikan dari Workers Cache tanpa memakai CPU.
 - **500 MB per database D1.** Untuk 75 usaha dengan 3 foto usaha dan 10 foto produk, kebutuhan foto sekitar 145 MB.
-- **100.000 permintaan per hari.** Halaman dan foto publik memakai cache agar jauh dari batas.
+- **100.000 permintaan per hari.** Jawaban dari cache dan berkas statis tetap dihitung sebagai permintaan.
 
-Angka pertama harus dibuktikan di ENV-01 sebelum fitur lain bergantung padanya.
+Aturan cache ada di `src/middleware.ts`:
+
+- Halaman umum segar 1 menit, lalu salinan lama boleh dipakai paling lama 5 menit sambil diperbarui. Foto tayang disimpan 1 jam.
+- Perubahan oleh pengurus langsung mengosongkan cache halaman umum dan foto.
+- Pencarian menyaring daftar di HP, jadi semua kata memakai satu halaman dari cache. Tanpa JavaScript, server yang menyaring.
+- Halaman umum tidak pernah membaca sesi. Halaman lain selalu `no-store`.
+
+Hasil ukur CPU ada di [TESTING](../guides/TESTING.md).
 
 ## Lingkungan
 
@@ -68,18 +75,23 @@ Angka pertama harus dibuktikan di ENV-01 sebelum fitur lain bergantung padanya.
 
 Data produksi tidak disalin ke lingkungan lain.
 
-## Rencana struktur kode
+## Struktur kode
 
 ```text
 src/
 ├── components/     # Komponen tampilan
 ├── layouts/        # Kerangka halaman pengunjung, mitra, dan admin
-├── lib/            # Data, login, foto, validasi, dan aturan jam buka
+├── lib/
+│   ├── data/       # Semua query database, hanya jalan di server
+│   ├── usaha/      # Aturan usaha: validasi, jam buka, perbandingan, pesan WhatsApp
+│   └── klien/      # Skrip yang jalan di HP
+├── middleware.ts   # Sesi, izin admin, dan kepala keamanan
 ├── pages/          # Halaman dan endpoint
 └── styles/         # Token desain
 database/
 ├── migrations/     # Perubahan skema berurutan
-└── seed/           # Data contoh fiktif
+├── seed/           # Data contoh fiktif
+└── pulihkan.mjs    # Memulihkan cadangan
 tests/              # Unit, integrasi, dan browser
 ```
 

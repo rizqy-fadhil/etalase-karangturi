@@ -25,6 +25,7 @@ const pengembangan = import.meta.env.DEV && Astro.url.hostname === 'localhost';
     {pesan && <Pesan jenis="galat">{pesan}</Pesan>}
     <a class="tombol" href={`/api/masuk/google?ke=${encodeURIComponent(ke)}`}>Lanjut dengan Google</a>
     <a class="tombol garis" href="/">Lanjut tanpa masuk</a>
+    <p class="kecil">Data yang kami simpan dijelaskan di <a href="/privasi">kebijakan privasi</a>.</p>
     {
       pengembangan && (
         <form class="kartu" method="post" action="/api/masuk/lokal">

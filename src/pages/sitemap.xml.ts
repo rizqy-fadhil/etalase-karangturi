@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ url }) => {
   ).all<{ slug: string; kategori: string; tanggal: string }>();
   const kategori = KATEGORI.filter((k) => results.some((u) => u.kategori === k));
   const baris = [
-    ...['/', '/jelajahi', '/tentang', '/daftar'].map((jalur) => ({ jalur, tanggal: '' })),
+    ...['/', '/jelajahi', '/tentang', '/privasi', '/daftar'].map((jalur) => ({ jalur, tanggal: '' })),
     ...kategori.map((k) => ({ jalur: `/jelajahi?kategori=${k}`, tanggal: '' })),
     ...results.map((u) => ({ jalur: `/usaha/${u.slug}`, tanggal: u.tanggal })),
   ].map(

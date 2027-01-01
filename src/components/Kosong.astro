@@ -1,14 +1,17 @@
 ---
 interface Props {
   judul: string;
+  /** Judul halaman, untuk layar yang tidak punya judul lain. */
+  utama?: boolean;
 }
 
-const { judul } = Astro.props;
+const { judul, utama } = Astro.props;
+const Judul = utama ? 'h1' : 'h2';
 ---
 
 <section>
   <slot name="ikon" />
-  <h2>{judul}</h2>
+  <Judul class="judul">{judul}</Judul>
   <slot />
 </section>
 
@@ -28,7 +31,7 @@ const { judul } = Astro.props;
     color: var(--primer-600);
   }
 
-  h2 {
+  .judul {
     color: var(--teks-utama);
     font-size: 1.25rem;
     line-height: 1.4;

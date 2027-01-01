@@ -1,6 +1,6 @@
 # Reference
 
-Rancangan teknis dan desain. Semua isi masih rencana sampai issue terkait selesai.
+Acuan teknis dan desain dari kode yang sudah dibuat.
 
 - [Arsitektur](ARCHITECTURE.md): bagian sistem dan alur data.
 - [Model data](DATA_MODEL.md): tabel, status, dan kolom yang boleh tampil.
