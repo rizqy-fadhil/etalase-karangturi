@@ -45,13 +45,13 @@ export async function ubahTersimpan(db: Db, penggunaId: string, tambah: string[]
 export async function usahaSaya(db: Db, identitas: string) {
   const { results } = await db
     .prepare(
-      `SELECT u.id, u.nama, u.kategori, u.alamat, u.status,
+      `SELECT u.id, u.slug, u.nama, u.kategori, u.alamat, u.status,
         (SELECT foto_id FROM usaha_foto WHERE usaha_id = u.id ORDER BY urutan LIMIT 1) AS foto,
         (SELECT status FROM pengajuan WHERE usaha_id = u.id AND status IN ('menunggu', 'perlu_perbaikan')) AS perubahan
       FROM usaha_akun a JOIN usaha u ON u.id = a.usaha_id WHERE a.identitas = ? ORDER BY u.nama`,
     )
     .bind(identitas)
-    .all<BarisUsahaAdmin & { perubahan: 'menunggu' | 'perlu_perbaikan' | null }>();
+    .all<BarisUsahaAdmin & { slug: string; perubahan: 'menunggu' | 'perlu_perbaikan' | null }>();
   return results;
 }
 
