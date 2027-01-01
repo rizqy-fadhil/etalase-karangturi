@@ -45,7 +45,7 @@ test('tersimpan ikut ke akun, dan usaha saya bisa diubah (T-27)', async ({ page,
   await expect(pengurus.getByText('warga@contoh.id')).toHaveCount(0);
 });
 
-test('pengurus membagikan akun admin dengan kata sandi sementara (T-28)', async ({ page, browser }) => {
+test('pengurus membagikan akun admin dengan kata sandi sementara (T-29)', async ({ page, browser }) => {
   await masuk(page, 'admin1@contoh.id', '/admin/kelola');
   await page.getByRole('link', { name: 'Buat akun admin' }).click();
   await page.getByLabel('Nama pengurus').fill('Karang Taruna');
@@ -98,7 +98,7 @@ test('pengurus membagikan akun admin dengan kata sandi sementara (T-28)', async 
   await expect(baru).toHaveURL(/\/masuk/);
 });
 
-test('warga membuat akun dengan nomor WhatsApp, lalu lupa kata sandi (T-29)', async ({ page, browser }) => {
+test('warga membuat akun dengan nomor WhatsApp, lalu lupa kata sandi (T-30)', async ({ page, browser }) => {
   await page.goto('/daftar');
   await page.getByRole('link', { name: 'Buat akun' }).click();
   await page.getByLabel('Nama Anda').fill('Warga Baru');

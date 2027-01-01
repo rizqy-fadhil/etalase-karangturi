@@ -28,6 +28,8 @@ Akun Cloudflare belum diperlukan. Aplikasi dan database D1 berjalan di laptop.
 | `npm run dev` | Menjalankan aplikasi dengan data lokal |
 | `npm run db:migrate` | Menerapkan migrasi dari `database/migrations/` ke database lokal |
 | `npm run db:seed` | Mengisi database lokal dengan 8 usaha contoh. Data lokal sebelumnya diganti |
+| `npm run db:contoh` | Sama, ditambah pengajuan, riwayat, dan akun berkata sandi supaya panel pengurus terlihat ramai |
+| `npm run db:admin` | Membuat admin dengan kata sandi sementara, untuk admin pertama atau saat semua admin terkunci |
 | `npm run db:pulihkan` | Mengisi database kosong dari berkas cadangan, lihat [cadangan dan pemulihan](../operations/BACKUP_RESTORE.md) |
 | `npm run test:browser` | Memasang ulang data contoh, lalu menjalankan test browser. Butuh Google Chrome |
 | `npm run check` | Lint, pemeriksaan tipe, test, dan build sekaligus |
@@ -48,6 +50,8 @@ Nama Worker dan database diatur di `cloudflare.config.ts`. Setiap pull request d
 ## Masuk sebagai admin di laptop
 
 Buka http://localhost:4321/masuk, lalu pilih akun contoh. `admin1@contoh.id` dan `admin2@contoh.id` adalah pengurus, `warga@contoh.id` bukan. Tombol ini tidak ada di hasil build.
+
+Setelah `npm run db:contoh`, login dengan kata sandi juga bisa dicoba. Admin memakai `karangtaruna`, pemilik usaha memakai nomor `0800 0000 090`, dan kata sandi keduanya `contoh-pudak-senja`. Akun ini hanya ada di database laptop.
 
 Untuk mencoba login Google sungguhan, salin `.dev.vars.example` menjadi `.dev.vars` lalu isi `GOOGLE_CLIENT_ID` dan `GOOGLE_CLIENT_SECRET`. Berkas `.dev.vars` tidak ikut di-commit. Tanpa berkas itu, muncul peringatan `Missing required secrets` yang boleh diabaikan.
 

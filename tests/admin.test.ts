@@ -198,7 +198,7 @@ describe('admin', () => {
 });
 
 describe('akun admin dengan kata sandi', () => {
-  it('langsung bisa dipakai masuk, dan hilang setelah dikeluarkan (T-28)', async () => {
+  it('langsung bisa dipakai masuk, dan hilang setelah dikeluarkan (T-29)', async () => {
     await tambahAdmin(db, A, { nama: 'Karang Taruna', identitas: 'karangtaruna', kunci: 'sementara' });
     const masuk = await masukSandi(db, 'karangtaruna', 'sementara');
     expect(masuk).toMatchObject({ admin: true, sementara: true });
