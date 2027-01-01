@@ -18,6 +18,8 @@ Aplikasi memakai bahasa Indonesia sehari-hari yang dipahami warga dari semua umu
 | Daftarkan usaha | Submit UMKM |
 | Pengurus | Administrator (di layar untuk umum) |
 | Masuk | Login, sign in |
+| Kata sandi | Password |
+| Nama pengguna | Username |
 | Tersimpan | Favorit, wishlist |
 | Akun pemilik | Owner, user terhubung |
 | Sembunyikan | Nonaktifkan, hapus |
@@ -31,6 +33,7 @@ Aplikasi memakai bahasa Indonesia sehari-hari yang dipahami warga dari semua umu
 | Nomor salah | Nomor WhatsApp belum lengkap. |
 | Jaringan putus | Belum terkirim. Periksa internet, lalu coba lagi. Isian Anda masih ada. |
 | Pendaftaran terkirim | Pengurus memeriksa isian dan foto. Kabar dikirim ke nomor WhatsApp Anda. |
-| Email bukan admin | Akun ini belum terdaftar sebagai pengurus. |
+| Kata sandi salah | Nama pengguna, nomor, atau kata sandi belum cocok. |
+| Akun bukan admin | Akun ini belum terdaftar sebagai pengurus. |
 
 [Indeks reference](README.md) · [Beranda dokumentasi](../README.md)

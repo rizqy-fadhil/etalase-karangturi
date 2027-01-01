@@ -41,7 +41,7 @@ sequenceDiagram
   participant W as Website
   participant D as Database
   participant A as Admin
-  M->>W: Masuk dengan Google, lalu kirim pendaftaran
+  M->>W: Masuk, lalu kirim pendaftaran
   W->>D: Simpan pengajuan berstatus menunggu
   W-->>M: Layar Pendaftaran terkirim
   A->>W: Periksa dan setujui
