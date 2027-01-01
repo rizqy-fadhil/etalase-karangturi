@@ -13,7 +13,12 @@ const KEPALA: Record<string, string> = {
 
 // Isi halaman ini sama untuk semua orang, jadi boleh disimpan di cache bersama Cloudflare.
 // Sesi sengaja tidak dibaca di sini, jadi data pribadi tidak mungkin ikut tersimpan.
-const UMUM = ['/', '/jelajahi', '/tersimpan', '/tentang', '/kredit', '/privasi', '/sitemap.xml', '/robots.txt'];
+const UMUM = ['/', '/jelajahi', '/tersimpan', '/tentang', '/kredit', '/privasi', '/lupa-kata-sandi', '/sitemap.xml', '/robots.txt'];
+
+/** Halaman akun, yang isinya berbeda untuk setiap orang. */
+const PRIBADI = ['/admin', '/daftar', '/akun', '/masuk', '/buat-akun'];
+/** Yang tetap terbuka sebelum kata sandi sementara diganti. */
+const SAAT_GANTI_SANDI = ['/akun/kata-sandi', '/api/akun/sandi', '/api/keluar'];
 
 const diBawah = (jalur: string, awal: string) => jalur === awal || jalur.startsWith(`${awal}/`);
 
@@ -22,6 +27,7 @@ export const onRequest = defineMiddleware(async (konteks, lanjut) => {
   const jalur = url.pathname;
   locals.pengguna = null;
   locals.admin = null;
+  locals.wajibGanti = false;
 
   const umum = UMUM.includes(jalur) || jalur.startsWith('/usaha/');
   const token = umum ? undefined : cookies.get(namaCookie(url))?.value;
@@ -29,6 +35,7 @@ export const onRequest = defineMiddleware(async (konteks, lanjut) => {
   if (sesi) {
     locals.pengguna = sesi.pengguna;
     locals.admin = sesi.admin;
+    locals.wajibGanti = sesi.wajibGanti;
   }
 
   const api = diBawah(jalur, '/api');
@@ -37,6 +44,10 @@ export const onRequest = defineMiddleware(async (konteks, lanjut) => {
   let jawaban: Response;
   if (!membaca && request.headers.get('origin') !== url.origin) {
     jawaban = galat('TIDAK_BERHAK', 'Permintaan dari situs lain ditolak.');
+  } else if (locals.wajibGanti && !SAAT_GANTI_SANDI.includes(jalur) && [...PRIBADI, '/api'].some((a) => diBawah(jalur, a))) {
+    jawaban = api
+      ? galat('TIDAK_BERHAK', 'Ganti kata sandi sementara dulu.')
+      : konteks.redirect(`/akun/kata-sandi?ke=${encodeURIComponent(jalur + url.search)}`);
   } else if (khususAdmin && !locals.admin) {
     jawaban = !api
       ? konteks.redirect(
@@ -68,7 +79,7 @@ export const onRequest = defineMiddleware(async (konteks, lanjut) => {
   // Website uji berisi data contoh, jadi tidak boleh muncul di Google.
   if (url.hostname.includes('-uji.')) hasil.headers.set('x-robots-tag', 'noindex');
   if (!hasil.headers.has('cache-control')) {
-    const pribadi = api || token || ['/admin', '/daftar', '/akun', '/masuk'].some((a) => diBawah(jalur, a));
+    const pribadi = api || token || PRIBADI.some((a) => diBawah(jalur, a));
     hasil.headers.set('cache-control', pribadi ? 'private, no-store' : 'public, max-age=60');
   }
   // Selain yang ditandai di sini, adapter selalu mengirim `no-store` ke Cloudflare.
