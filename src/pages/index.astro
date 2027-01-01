@@ -1,49 +1,18 @@
 ---
 import { env } from 'cloudflare:workers';
-import { MapPin, Store } from '@lucide/astro';
-import FotoAtauIkon from '../components/FotoAtauIkon.astro';
 import KartuUsaha from '../components/KartuUsaha.astro';
+import KategoriBento from '../components/KategoriBento.astro';
 import KolomCari from '../components/KolomCari.astro';
+import Merek from '../components/Merek.astro';
+import SlideBeranda from '../components/SlideBeranda.astro';
 import Publik from '../layouts/Publik.astro';
 import { daftarUsaha } from '../lib/data/publik';
-import { KATEGORI } from '../lib/konstanta';
 import { statusBuka } from '../lib/waktu';
 
 const usaha = await daftarUsaha(env.DB);
 const buka = usaha.filter((u) => statusBuka(u.jamBuka)?.buka);
 // Saat tidak ada yang buka, beranda tetap menawarkan usaha untuk dilihat.
 const pilihan = (buka.length ? buka : usaha).slice(0, 10);
-const kategori = KATEGORI.map((nama) => ({
-  nama,
-  foto: usaha.find((u) => u.kategori === nama && u.foto)?.foto ?? null,
-}));
-
-const BANNER = [
-  {
-    gambar: 'makanan-khas',
-    judul: 'Rasa rumahan dari tetangga',
-    teks: 'Makanan khas Gresik di sekitar Karangturi.',
-    tombol: 'Lihat makanan',
-    ke: '/jelajahi?kategori=Makanan',
-    gelap: true,
-  },
-  {
-    gambar: 'camilan-oleh-oleh',
-    judul: 'Camilan dan oleh-oleh',
-    teks: 'Buat teman santai atau dibawa pulang.',
-    tombol: 'Lihat oleh-oleh',
-    ke: '/jelajahi?kategori=Oleh-oleh',
-    gelap: false,
-  },
-  {
-    gambar: 'warung',
-    judul: 'Punya usaha di Karangturi?',
-    teks: 'Daftar gratis, cukup dengan akun Google.',
-    tombol: 'Daftarkan usaha',
-    ke: '/daftar',
-    gelap: true,
-  },
-];
 
 const data = {
   '@context': 'https://schema.org',
@@ -61,54 +30,18 @@ const data = {
   data={data}
   aktif="/"
 >
-  <header class="kepala">
-    <div>
-      <h1><Store size={26} aria-hidden="true" /> Etalase Karangturi</h1>
-      <p><MapPin size={18} aria-hidden="true" /> Gresik</p>
-      <KolomCari />
-    </div>
-  </header>
-
   <div class="isi">
-    <section aria-label="Pilihan" class="geser banner" tabindex="0">
-      {
-        BANNER.map((b, i) => (
-          <a href={b.ke} class:list={['slide', { gelap: b.gelap }]}>
-            <img
-              src={`/images/banner/${b.gambar}.webp`}
-              alt=""
-              width="720"
-              height="354"
-              loading={i ? 'lazy' : 'eager'}
-              fetchpriority={i ? undefined : 'high'}
-            />
-            <span class="judul">{b.judul}</span>
-            <span class="teks">{b.teks}</span>
-            <span class="ajakan">{b.tombol}</span>
-          </a>
-        ))
-      }
-    </section>
+    <header>
+      <p class="merek"><Merek /> Etalase Karangturi</p>
+      <h1>Mau jajan apa <br />hari ini?</h1>
+      <KolomCari />
+    </header>
+
+    <SlideBeranda />
 
     <section class="bagian">
-      <div class="atas">
-        <h2>Mau cari apa?</h2>
-        <a href="/jelajahi">Lihat semua</a>
-      </div>
-      <ul class="geser kategori">
-        {
-          kategori.map(({ nama, foto }) => (
-            <li>
-              <a href={`/jelajahi?kategori=${nama}`}>
-                <span class="bulat">
-                  <FotoAtauIkon foto={foto} kategori={nama} ikon={28} />
-                </span>
-                {nama}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <h2>Pilih yang dicari</h2>
+      <KategoriBento />
     </section>
 
     <section class="bagian">
@@ -118,7 +51,7 @@ const data = {
       </div>
       {
         pilihan.length ? (
-          <ul class="geser usaha">
+          <ul class="usaha">
             {pilihan.map((u) => (
               <li>
                 <KartuUsaha usaha={u} />
@@ -126,171 +59,54 @@ const data = {
             ))}
           </ul>
         ) : (
-          <div class="kartu">
-            <p>Belum ada usaha yang tampil. Jadilah yang pertama.</p>
-            <a class="tombol" href="/daftar">
-              Daftarkan usaha
-            </a>
-          </div>
+          <p class="redup">Belum ada usaha yang tampil. Jadilah yang pertama.</p>
         )
       }
     </section>
+
+    <section class="ajakan">
+      <h2>Punya usaha di Karangturi?</h2>
+      <p>Tampilkan di sini, gratis. Pengurus siap membantu.</p>
+      <a class="tombol putih" href="/daftar">Daftarkan usaha</a>
+      <img src="/images/potongan/rempeyek.webp" alt="" width="420" height="400" loading="lazy" />
+    </section>
+
+    <footer>
+      <img src="/images/logo/lambang-kabupaten-gresik.png" alt="Lambang Kabupaten Gresik" width="407" height="384" loading="lazy" />
+      <img src="/images/logo/logo-bbk9-karangturi.png" alt="Logo KKN BBK 9 Karangturi" width="657" height="339" loading="lazy" />
+      <p>Etalase usaha warga Karangturi.<a href="/kredit">Dibuat oleh BBK 9 UNAIR</a></p>
+    </footer>
   </div>
 </Publik>
 
 <style>
-  .kepala {
-    position: relative;
-    padding: 12px 16px 8px;
-    background: var(--biru);
-    color: var(--putih);
-  }
-
-  .kepala > div {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 14px 12px;
-    max-width: 992px;
-    margin: 0 auto;
-  }
-
-  .kepala h1,
-  .kepala p {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .kepala h1 {
-    font-size: 1.25rem;
-    line-height: 1.4;
-  }
-
-  .kepala h1 :global(svg) {
-    color: var(--kuning);
-  }
-
-  .kepala p {
-    gap: 4px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .kepala div > :global(form) {
-    grid-column: 1 / -1;
-  }
-
-  .kepala :global(form:focus-within) {
-    outline-color: var(--kuning);
-  }
-
-  /* Tepi kanopi warung. */
-  .kepala::after {
-    content: '';
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 12px;
-    margin-top: -1px;
-    background: radial-gradient(circle at 50% 0, var(--biru) 11px, transparent 11.5px) 0 0 / 24px
-      12px repeat-x;
-  }
-
   .isi {
-    padding-top: 28px;
+    gap: 32px;
   }
 
-  .geser {
+  header {
+    display: grid;
+    gap: 20px;
+    margin-bottom: -12px;
+  }
+
+  .merek {
     display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    margin: 0 -16px;
-    padding: 4px 16px;
-    scroll-padding: 0 16px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
-  .geser > * {
-    flex: none;
-    scroll-snap-align: start;
-  }
-
-  .slide {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    overflow: hidden;
-    width: min(316px, 82vw);
-    min-height: 172px;
-    padding: 18px;
-    border-radius: 20px;
-    background: var(--kuning-muda);
-    color: var(--tinta);
-    text-decoration: none;
-  }
-
-  .slide.gelap {
-    background: var(--malam);
-    color: var(--putih);
-  }
-
-  .slide img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right;
-  }
-
-  /* Lapisan di belakang teks menjaga kontras di atas foto. */
-  .slide::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgb(251 241 214 / 96%) 45%, rgb(251 241 214 / 0%) 90%);
-  }
-
-  .slide.gelap::after {
-    background: linear-gradient(90deg, rgb(8 54 74 / 92%) 45%, rgb(8 54 74 / 0%) 95%);
-  }
-
-  .slide span {
-    position: relative;
-    z-index: 1;
-  }
-
-  .judul {
-    max-width: 9.5em;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .teks {
-    max-width: 14em;
-    margin: 4px 0 10px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.4615;
-  }
-
-  .ajakan {
-    margin-top: auto;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--putih);
-    color: var(--biru);
-    font-size: 0.8125rem;
-    font-weight: 600;
+  h1 {
+    margin-top: 8px;
   }
 
   .bagian {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: 14px;
   }
 
   .atas {
@@ -300,61 +116,133 @@ const data = {
   }
 
   .atas a {
-    padding: 12px 0 12px 12px;
-    font-size: 0.8125rem;
-    font-weight: 600;
+    margin: -11px 0;
+    padding: 11px 0 11px 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
     text-decoration: none;
   }
 
-  .kategori a {
-    display: grid;
-    justify-items: center;
-    gap: 8px;
-    width: 72px;
-    color: var(--tinta);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .bulat {
-    overflow: hidden;
-    width: 68px;
-    height: 68px;
-    border-radius: 999px;
+  .usaha {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    margin: 0 -20px;
+    padding: 4px 20px;
+    scroll-padding: 0 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
   .usaha li {
-    width: 174px;
+    flex: none;
+    width: 168px;
+    scroll-snap-align: start;
+  }
+
+  .redup {
+    color: var(--redup);
+  }
+
+  .ajakan {
+    position: relative;
+    overflow: hidden;
+    margin: 4px -8px 0;
+    padding: 26px 24px;
+    border-radius: 32px;
+    background: var(--biru);
+    color: var(--putih);
+  }
+
+  .ajakan h2 {
+    max-width: 240px;
+    font-size: 1.4375rem;
+    line-height: 1.1739;
+    letter-spacing: -0.03em;
+  }
+
+  .ajakan p {
+    max-width: 240px;
+    margin: 8px 0 18px;
+    font-size: 0.875rem;
+  }
+
+  .ajakan img {
+    position: absolute;
+    right: -44px;
+    bottom: -40px;
+    width: 150px;
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--redup);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4167;
+  }
+
+  footer img {
+    flex: none;
+    width: auto;
+    height: 36px;
+  }
+
+  footer a {
+    display: block;
+    padding: 6px 0;
+    font-weight: 700;
+    text-decoration: none;
   }
 
   @media (min-width: 768px) {
-    .kepala h1,
-    .kepala p {
+    .isi {
+      gap: 48px;
+    }
+
+    header {
+      grid-template-columns: 1fr minmax(0, 420px);
+      align-items: end;
+      margin: 16px 0 -20px;
+    }
+
+    .merek {
       display: none;
     }
 
-    .kepala {
-      padding: 20px 24px 12px;
+    h1 {
+      font-size: 3rem;
     }
 
-    .geser {
+    .usaha {
       margin: 0 -24px;
       padding: 4px 24px;
       scroll-padding: 0 24px;
-    }
-
-    .slide {
-      width: 420px;
-      min-height: 210px;
     }
 
     .usaha li {
       width: 220px;
     }
 
-    .kategori {
-      gap: 24px;
+    .ajakan {
+      margin: 0;
+      padding: 40px 48px;
+    }
+
+    .ajakan :is(h2, p) {
+      max-width: 420px;
+    }
+
+    .ajakan h2 {
+      font-size: 2rem;
+    }
+
+    .ajakan img {
+      right: 24px;
+      bottom: -70px;
+      width: 300px;
     }
   }
 </style>
