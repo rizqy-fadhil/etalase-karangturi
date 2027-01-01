@@ -3,24 +3,25 @@ import type { IsiUsaha } from '../usaha/tipe';
 import type { Admin } from './sesi';
 import { kini, type Db } from './umum';
 
+/** Lanjutan dari nama pengurus, misalnya "Admin Satu menyetujui pendaftaran Krawu Pojok". */
 export const TINDAKAN = {
-  tambah: 'Menambahkan usaha',
-  ubah: 'Mengubah data',
-  sembunyikan: 'Menyembunyikan usaha',
-  tayangkan: 'Menayangkan usaha',
-  setujui_pendaftaran: 'Menyetujui pendaftaran',
-  setujui_perubahan: 'Menyetujui perubahan',
-  minta_perbaikan: 'Meminta perbaikan',
-  tolak: 'Menolak pengajuan',
+  tambah: 'menambahkan',
+  ubah: 'mengubah data',
+  sembunyikan: 'menyembunyikan',
+  tayangkan: 'menayangkan',
+  setujui_pendaftaran: 'menyetujui pendaftaran',
+  setujui_perubahan: 'menyetujui perubahan',
+  minta_perbaikan: 'meminta perbaikan',
+  tolak: 'menolak pengajuan',
   // Dua tindakan ini hanya ada di catatan lama.
-  buat_tautan: 'Membuat tautan khusus baru',
-  cabut_tautan: 'Mencabut tautan khusus',
-  tambah_admin: 'Menambahkan admin',
-  keluarkan_admin: 'Mengeluarkan admin',
-  hubungkan_akun: 'Menghubungkan akun pemilik',
-  lepas_akun: 'Melepas akun pemilik',
-  sandi_baru: 'Membuatkan kata sandi baru',
-  impor: 'Mengimpor data',
+  buat_tautan: 'membuat tautan khusus baru untuk',
+  cabut_tautan: 'mencabut tautan khusus',
+  tambah_admin: 'membuat akun admin',
+  keluarkan_admin: 'mengeluarkan admin',
+  hubungkan_akun: 'menghubungkan akun pemilik',
+  lepas_akun: 'melepas akun pemilik',
+  sandi_baru: 'membuat kata sandi baru untuk',
+  impor: 'mengimpor data',
 } as const;
 export type Tindakan = keyof typeof TINDAKAN;
 
@@ -79,4 +80,10 @@ export async function bacaRiwayat(db: Db, saring: { usahaId?: string; sebelumId?
     ),
     masihAda: results.length > PER_HALAMAN,
   };
+}
+
+/** Memisahkan "Nama (akun)" yang tersimpan di kolom pelaku. */
+export function bacaPelaku(pelaku: string) {
+  const cocok = /^(.*) \((.*)\)$/.exec(pelaku);
+  return cocok ? { nama: cocok[1], akun: cocok[2] } : { nama: pelaku, akun: null };
 }

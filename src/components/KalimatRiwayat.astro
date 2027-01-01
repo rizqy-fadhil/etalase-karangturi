@@ -1,0 +1,31 @@
+---
+import { bacaPelaku, TINDAKAN, type BarisRiwayat } from '../lib/data/riwayat';
+
+interface Props {
+  catatan: Pick<BarisRiwayat, 'pelaku' | 'tindakan' | 'judul' | 'usahaId'>;
+}
+
+const { pelaku, tindakan, judul, usahaId } = Astro.props.catatan;
+---
+
+<p><strong>{bacaPelaku(pelaku).nama}</strong> {TINDAKAN[tindakan]} {usahaId ? <a href={`/admin/umkm/${usahaId}`}>{judul}</a> : judul}</p>
+
+<style>
+  p {
+    color: #4a4c5e;
+    font-size: 0.875rem;
+    line-height: 1.4286;
+  }
+
+  strong {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  a {
+    color: inherit;
+    font-weight: 400;
+    text-decoration-color: var(--garis-tegas);
+    text-underline-offset: 3px;
+  }
+</style>

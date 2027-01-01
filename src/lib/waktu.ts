@@ -99,5 +99,22 @@ export function tulisLalu(iso: string, waktu = new Date()) {
   return tulisTanggal(iso);
 }
 
+const HARI_MS = SEHARI * 60_000;
+
+/** Tujuh tanggal terakhir menurut WIB, dari yang paling lama. */
+export const tujuhHari = (waktu = new Date()) =>
+  Array.from({ length: 7 }, (_, i) => {
+    const wib = new Date(waktu.getTime() + WIB - (6 - i) * HARI_MS);
+    return { tanggal: wib.toISOString().slice(0, 10), hari: HARI[wib.getUTCDay()].slice(0, 3) };
+  });
+
+export function salam(waktu = new Date()) {
+  const jam = sekarangWib(waktu).menit / 60;
+  return `Selamat ${jam < 3 ? 'malam' : jam < 11 ? 'pagi' : jam < 15 ? 'siang' : jam < 18 ? 'sore' : 'malam'}`;
+}
+
+export const tulisHariIni = (waktu = new Date()) =>
+  `${HARI[sekarangWib(waktu).hari]}, ${tulisTanggal(waktu.toISOString())}`;
+
 export const tulisTanggal = (iso: string) => tanggal.format(new Date(iso));
 export const tulisWaktu = (iso: string) => `${tanggalJam.format(new Date(iso))} WIB`;

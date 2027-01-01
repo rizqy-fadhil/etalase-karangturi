@@ -114,3 +114,10 @@ export function gabungIsi(kini: IsiUsaha, dasar: IsiUsaha, baru: IsiUsaha): IsiU
   }
   return hasil as unknown as IsiUsaha;
 }
+
+/** Misalnya "Pendaftaran baru", "Ubah jam buka", atau "Ubah 3 isian". */
+export function ringkasPengajuan(pengajuan: { isi: IsiUsaha; dasar: IsiUsaha | null }) {
+  if (!pengajuan.dasar) return 'Pendaftaran baru';
+  const beda = bedaIsi(pengajuan.dasar, pengajuan.isi);
+  return beda.length === 1 ? `Ubah ${beda[0].judul.toLowerCase()}` : `Ubah ${beda.length} isian`;
+}
