@@ -58,7 +58,7 @@ const produk = tanpaFoto ? isi.produk.map((p) => ({ ...p, fotoId: null })) : isi
 </section>
 <section class="kartu">
   <h2>Produk dan harga, {isi.produk.length} produk</h2>
-  <DaftarProduk produk={produk} kategori={isi.kategori} />
+  <DaftarProduk produk={produk} />
 </section>
 
 <style>

@@ -20,12 +20,9 @@ if (!usaha) Astro.response.status = 404;
       kanonik={`/usaha/${usaha.slug}/menu`}
       aktif="/jelajahi"
     >
-      <KepalaHalaman judul={`Menu ${usaha.nama}`} kembali={`/usaha/${usaha.slug}`} />
-      <div class="isi">
-        <h2>{usaha.produk.length} produk</h2>
-        <section class="kartu">
-          <DaftarProduk produk={usaha.produk} kategori={usaha.kategori} />
-        </section>
+      <KepalaHalaman judul={`Menu ${usaha.nama}`} ket={`${usaha.produk.length} produk`} kembali={`/usaha/${usaha.slug}`} />
+      <div class="isi isi-sempit">
+        <DaftarProduk produk={usaha.produk} />
       </div>
     </Publik>
   )

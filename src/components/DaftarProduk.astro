@@ -1,71 +1,67 @@
 ---
-import type { Kategori } from '../lib/konstanta';
 import type { Produk } from '../lib/usaha/tipe';
 import { tulisHarga } from '../lib/format';
-import FotoAtauIkon from './FotoAtauIkon.astro';
+import { alamatFoto } from '../lib/foto';
 
 interface Props {
   produk: Produk[];
-  kategori: Kategori;
 }
 
-const { produk, kategori } = Astro.props;
+const { produk } = Astro.props;
 ---
 
 <ul>
   {
     produk.map((barang) => (
       <li>
-        <div class="foto">
-          <FotoAtauIkon foto={barang.fotoId} kategori={kategori} />
-        </div>
         <div>
           <p class="nama">{barang.nama}</p>
           <p class="harga">{tulisHarga(barang)}</p>
         </div>
+        {barang.fotoId && <img src={alamatFoto(barang.fotoId)} alt="" width="64" height="64" loading="lazy" decoding="async" />}
       </li>
     ))
   }
 </ul>
 
 <style>
-  ul {
-    display: grid;
-    gap: 16px;
-  }
-
   li {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 72px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--garis);
   }
 
-  li > div:last-child {
+  li > div {
     min-width: 0;
   }
 
-  .foto {
+  img {
     flex: none;
-    overflow: hidden;
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    object-fit: cover;
   }
 
   .nama {
-    font-weight: 600;
-    line-height: 1.4667;
+    font-weight: 700;
   }
 
   .harga {
-    color: var(--biru);
-    font-size: 0.8125rem;
-    font-weight: 600;
+    color: var(--redup);
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 
   @media (min-width: 768px) {
     ul {
+      display: grid;
       grid-template-columns: 1fr 1fr;
+      column-gap: 40px;
     }
   }
 </style>
