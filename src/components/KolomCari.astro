@@ -7,7 +7,7 @@ interface Props {
   label?: string;
 }
 
-const { nilai = '', aksi = '/jelajahi', label = 'Cari usaha atau produk' } = Astro.props;
+const { nilai = '', aksi = '/jelajahi', label = 'Cari nasi, kopi, penjahit' } = Astro.props;
 ---
 
 <form action={aksi} role="search">
@@ -35,13 +35,12 @@ const { nilai = '', aksi = '/jelajahi', label = 'Cari usaha atau produk' } = Ast
   form {
     display: flex;
     align-items: center;
-    gap: 10px;
-    height: 52px;
-    padding: 0 18px;
-    border: 1px solid var(--garis);
+    gap: 12px;
+    height: 54px;
+    padding: 0 20px;
     border-radius: 999px;
-    background: var(--putih);
-    color: var(--redup);
+    background: var(--abu);
+    color: var(--tinta);
   }
 
   form:focus-within {

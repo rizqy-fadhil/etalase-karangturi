@@ -9,6 +9,7 @@ import {
   Store,
   User,
 } from '@lucide/astro';
+import Merek from './Merek.astro';
 
 interface Props {
   aktif?: string;
@@ -34,7 +35,7 @@ const menu = admin ? MENU_ADMIN : MENU;
 ---
 
 <nav aria-label={admin ? 'Menu pengurus' : 'Menu utama'} class:list={[{ 'sembunyi-hp': sembunyiDiHp }]}>
-  <a class="merek" href="/"><Store size={24} aria-hidden="true" /> Etalase Karangturi{admin && ', pengurus'}</a>
+  <a class="merek" href="/"><Merek /> Etalase Karangturi{admin && ', pengurus'}</a>
   <ul>
     {
       menu.map(({ ke, nama, ikon: Ikon, utama }) => (
@@ -77,8 +78,8 @@ const menu = admin ? MENU_ADMIN : MENU;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    padding: 10px 0 8px;
+    gap: 3px;
+    padding: 8px 0 10px;
     color: var(--redup);
     font-size: 0.6875rem;
     font-weight: 600;
@@ -91,21 +92,17 @@ const menu = admin ? MENU_ADMIN : MENU;
   .ikon {
     display: grid;
     place-items: center;
-    width: 50px;
-    height: 32px;
+    width: 48px;
+    height: 36px;
     border-radius: 999px;
   }
 
-  a[aria-current] {
+  li a[aria-current] {
     color: var(--biru);
   }
 
   a[aria-current] .ikon {
     background: var(--biru-muda);
-  }
-
-  a.utama {
-    color: var(--biru);
   }
 
   a.utama .ikon {
@@ -139,10 +136,10 @@ const menu = admin ? MENU_ADMIN : MENU;
       display: flex;
       min-height: 44px;
       align-items: center;
-      gap: 8px;
-      color: var(--biru);
-      font-size: 1.125rem;
+      gap: 10px;
+      color: var(--tinta);
       font-weight: 800;
+      letter-spacing: -0.02em;
       text-decoration: none;
       white-space: nowrap;
     }
@@ -167,7 +164,7 @@ const menu = admin ? MENU_ADMIN : MENU;
       height: auto;
     }
 
-    a[aria-current] {
+    li a[aria-current] {
       background: var(--biru-muda);
     }
 
