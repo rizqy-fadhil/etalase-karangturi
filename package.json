@@ -19,6 +19,7 @@
     "build:uji": "astro build --mode uji",
     "db:seed": "node database/seed/contoh.mjs",
     "db:contoh": "node database/seed/contoh.mjs --ramai",
+    "db:nyata": "node database/seed/contoh.mjs --nyata",
     "db:admin": "node database/sandi-admin.mjs",
     "db:pulihkan": "node database/pulihkan.mjs"
   },

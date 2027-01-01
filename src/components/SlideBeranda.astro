@@ -10,7 +10,7 @@ const SLIDE = [
   },
   {
     warna: 'warna-oleh-oleh',
-    gambar: 'pudak',
+    gambar: 'oleh-oleh',
     judul: 'Oleh-oleh buat dibawa pulang',
     teks: 'Pudak, jubung, dan lainnya.',
     tombol: 'Lihat oleh-oleh',
@@ -18,7 +18,7 @@ const SLIDE = [
   },
   {
     warna: 'warna-minuman',
-    gambar: 'es-siwalan',
+    gambar: 'minuman',
     judul: 'Gerah? Cari yang dingin',
     teks: 'Es, kopi, dan legen.',
     tombol: 'Lihat minuman',
@@ -31,13 +31,15 @@ const SLIDE = [
   <div class="geser" tabindex="0" role="group" aria-label="Geser untuk melihat pilihan lain" data-geser>
     {
       SLIDE.map(({ warna, gambar, judul, teks, tombol, ke }, i) => (
-        <a href={ke} class:list={['slide', warna, gambar]}>
+        <a href={ke} class:list={['slide', warna]}>
           <strong>{judul}</strong>
           <span>{teks}</span>
           <span class="tombol ringkas tinta">{tombol}</span>
           <img
-            src={`/images/potongan/${gambar}.webp`}
+            src={`/images/vektor/${gambar}.svg`}
             alt=""
+            width="200"
+            height="200"
             loading={i ? 'lazy' : 'eager'}
             fetchpriority={i ? undefined : 'high'}
           />
@@ -120,15 +122,10 @@ const SLIDE = [
 
   img {
     position: absolute;
-    right: -46px;
-    bottom: -34px;
-    width: 196px;
-  }
-
-  .es-siwalan img {
-    right: 12px;
-    bottom: -28px;
-    width: 118px;
+    right: -14px;
+    bottom: -12px;
+    width: 148px;
+    height: auto;
   }
 
   .titik {
@@ -163,6 +160,10 @@ const SLIDE = [
     .slide {
       flex: 1;
       width: auto;
+    }
+
+    img {
+      width: 172px;
     }
 
     .titik {

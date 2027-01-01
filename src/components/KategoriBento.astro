@@ -1,14 +1,6 @@
 ---
-import { KATEGORI, type Kategori } from '../lib/konstanta';
-
-const GAMBAR: Record<Kategori, string> = {
-  Makanan: 'otak-otak-bandeng',
-  Minuman: 'es-siwalan',
-  Camilan: 'rempeyek',
-  'Oleh-oleh': 'pudak',
-  Jasa: 'jahit',
-  Toko: 'sembako',
-};
+import { KATEGORI } from '../lib/konstanta';
+import { VEKTOR_KATEGORI } from '../lib/vektor';
 ---
 
 <ul>
@@ -17,7 +9,7 @@ const GAMBAR: Record<Kategori, string> = {
       <li>
         <a href={`/jelajahi?kategori=${nama}`} class={`warna-${nama.toLowerCase()}`}>
           {nama}
-          <img src={`/images/potongan/${GAMBAR[nama]}.webp`} alt="" loading="lazy" decoding="async" />
+          <img src={`/images/vektor/${VEKTOR_KATEGORI[nama]}.svg`} alt="" width="200" height="200" loading="lazy" decoding="async" />
         </a>
       </li>
     ))
@@ -47,20 +39,11 @@ const GAMBAR: Record<Kategori, string> = {
 
   img {
     position: absolute;
-    right: -14px;
-    bottom: -20px;
-    width: 104px;
-    transition: transform 0.2s;
-  }
-
-  .warna-minuman img {
-    right: 10px;
-    bottom: -18px;
-    width: 62px;
-  }
-
-  .warna-jasa img {
+    right: 4px;
     bottom: -8px;
+    width: 80px;
+    height: auto;
+    transition: transform 0.2s;
   }
 
   a:hover img {
@@ -77,12 +60,8 @@ const GAMBAR: Record<Kategori, string> = {
     }
 
     img {
-      right: -10px;
-      width: 128px;
-    }
-
-    .warna-minuman img {
-      width: 84px;
+      right: 6px;
+      width: 124px;
     }
   }
 

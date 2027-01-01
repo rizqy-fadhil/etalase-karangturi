@@ -65,7 +65,7 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
         </div>
       ) : cari ? (
         <Kosong judul="Belum ada usaha yang cocok">
-          <GambarBulat slot="ikon" gambar="es-siwalan" warna="minuman" />
+          <GambarBulat slot="ikon" gambar="minuman" warna="minuman" />
           <p>
             Tidak ada hasil untuk "{cari}"{kategori && ` di ${kategori}`}. Coba kata yang lebih umum,
             misalnya "nasi" atau "makanan".
@@ -76,7 +76,7 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
         </Kosong>
       ) : (
         <Kosong judul={kategori ? `Belum ada usaha ${kategori}` : 'Belum ada usaha'}>
-          <GambarBulat slot="ikon" gambar="es-siwalan" warna="minuman" />
+          <GambarBulat slot="ikon" gambar="minuman" warna="minuman" />
           <p>Punya usaha di Karangturi? Mendaftar gratis.</p>
           <a class="tombol tinta" href={kategori ? '/jelajahi' : '/daftar'}>
             {kategori ? 'Lihat semua usaha' : 'Daftarkan usaha'}
@@ -88,7 +88,7 @@ const judul = cari ? `Hasil untuk "${cari}"` : (kategori ?? 'Jelajahi usaha');
       !cari && usaha.length > 0 && (
         <div data-kosong aria-live="polite" hidden>
           <Kosong judul="Belum ada usaha yang cocok">
-            <GambarBulat slot="ikon" gambar="es-siwalan" warna="minuman" />
+            <GambarBulat slot="ikon" gambar="minuman" warna="minuman" />
             <p>
               Tidak ada hasil untuk "<span data-kata />"{kategori && ` di ${kategori}`}. Coba kata yang
               lebih umum, misalnya "nasi" atau "makanan".

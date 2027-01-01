@@ -1,5 +1,6 @@
 // Mengisi database LOKAL dengan usaha fiktif. Jalankan: npm run db:seed
 // Dengan isi panel pengurus yang ramai untuk dilihat-lihat: npm run db:contoh
+// Dengan usaha sungguhan di sekitar Jalan Usman Sadar, dari internet: npm run db:nyata
 // Nomor memakai awalan 62800 (nomor bebas pulsa), jadi bukan nomor HP siapa pun.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -57,8 +58,9 @@ const sql = [
   masuk('admin', { id: id('9000', 2), identitas: 'admin2@contoh.id', nama: 'Admin Dua', dibuat_pada: waktu }),
 ];
 
+const nyata = process.argv.includes('--nyata');
 const nomorFoto = new Map();
-for (const untuk of ['usaha', 'produk']) {
+for (const untuk of nyata ? [] : ['usaha', 'produk']) {
   for (const nama of ['nasi-krawu', 'es-kopi-susu', 'pudak', 'otak-otak-bandeng', 'es-siwalan', 'jahit', 'rempeyek', 'sembako', 'ikan-asap']) {
     const nomor = id('8000', nomorFoto.size + 1);
     nomorFoto.set(`${untuk}/${nama}`, nomor);
@@ -66,7 +68,7 @@ for (const untuk of ['usaha', 'produk']) {
   }
 }
 
-USAHA.forEach((u, i) => {
+if (!nyata) USAHA.forEach((u, i) => {
   const usaha_id = id('a000', i + 1);
   sql.push(masuk('usaha', { id: usaha_id, slug: u.slug, nama: u.nama, kategori: u.kategori, alamat: u.alamat,
     whatsapp: `6280000000${String(i + 1).padStart(2, '0')}`, deskripsi: u.deskripsi, jam_buka: u.jam && JSON.stringify(u.jam),
@@ -77,6 +79,24 @@ USAHA.forEach((u, i) => {
   u.produk.forEach(([nama, harga, f, satuan], urutan) =>
     sql.push(masuk('produk', { usaha_id, urutan, nama, harga, satuan, foto_id: f ? nomorFoto.get(`produk/${f}`) : null })));
 });
+
+// Data sungguhan belum punya foto, jadi halaman memakai gambar vektor.
+if (nyata) {
+  const slug = (nama) => nama.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  JSON.parse(readFileSync(new URL('./usaha-nyata.json', import.meta.url), 'utf8')).forEach((u, i) => {
+    const usaha_id = id('a000', i + 1);
+    sql.push(
+      masuk('usaha', { id: usaha_id, slug: slug(u.nama), nama: u.nama, kategori: u.kategori, alamat: u.alamat,
+        whatsapp: `62800000${String(i + 1).padStart(4, '0')}`, deskripsi: u.deskripsi, jam_buka: JSON.stringify(u.jam),
+        metode_bayar: JSON.stringify(['Tunai']), instagram: u.instagram, nama_pemilik: 'Belum diketahui', titik_maps: u.maps,
+        persetujuan_pada: waktu, status: 'tayang', catatan_admin: `${u.catatan} Sumber: ${u.sumber}`, dibuat_pada: waktu, diubah_pada: waktu }),
+      ...u.produk.map(([nama, harga, satuan], urutan) => masuk('produk', { usaha_id, urutan, nama, harga, satuan })),
+      masuk('riwayat', { pelaku: 'Admin Satu (admin1@contoh.id)', tindakan: 'tambah', usaha_id, judul: u.nama, waktu }),
+    );
+  });
+  const kt = { identitas: 'karangtaruna', nama: 'Karang Taruna' };
+  sql.push(sqlAdmin(kt), ...sqlAkunSandi({ ...kt, sandi: 'contoh-pudak-senja' }));
+}
 
 if (process.argv.includes('--ramai')) {
   const lalu = (menit) => new Date(Date.now() - menit * 60_000).toISOString();

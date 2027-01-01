@@ -29,6 +29,7 @@ Akun Cloudflare belum diperlukan. Aplikasi dan database D1 berjalan di laptop.
 | `npm run db:migrate` | Menerapkan migrasi dari `database/migrations/` ke database lokal |
 | `npm run db:seed` | Mengisi database lokal dengan 8 usaha contoh. Data lokal sebelumnya diganti |
 | `npm run db:contoh` | Sama, ditambah pengajuan, riwayat, dan akun berkata sandi supaya panel pengurus terlihat ramai |
+| `npm run db:nyata` | Mengisi 44 usaha sungguhan di sekitar Jalan Usman Sadar. Datanya dari internet, belum dicek ke pemilik, dan sebagian harga serta jam masih perkiraan. Hanya untuk laptop |
 | `npm run db:admin` | Membuat admin dengan kata sandi sementara, untuk admin pertama atau saat semua admin terkunci |
 | `npm run db:pulihkan` | Mengisi database kosong dari berkas cadangan, lihat [cadangan dan pemulihan](../operations/BACKUP_RESTORE.md) |
 | `npm run test:browser` | Memasang ulang data contoh, lalu menjalankan test browser. Butuh Google Chrome |

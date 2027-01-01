@@ -1,6 +1,6 @@
 ---
 interface Props {
-  /** Nama berkas di public/images/potongan. */
+  /** Nama berkas di public/images/vektor. */
   gambar: string;
   /** Kategori yang warnanya dipakai sebagai latar. */
   warna: string;
@@ -9,7 +9,7 @@ interface Props {
 const { gambar, warna } = Astro.props;
 ---
 
-<div class={`warna-${warna}`}><img src={`/images/potongan/${gambar}.webp`} alt="" /></div>
+<div class={`warna-${warna}`}><img src={`/images/vektor/${gambar}.svg`} alt="" width="200" height="200" /></div>
 
 <style>
   div {
@@ -22,8 +22,7 @@ const { gambar, warna } = Astro.props;
   }
 
   img {
-    width: auto;
-    max-width: 136px;
-    max-height: 110px;
+    width: 132px;
+    height: auto;
   }
 </style>

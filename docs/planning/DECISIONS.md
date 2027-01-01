@@ -19,6 +19,7 @@ Baseline 30 Desember 2026, Asia/Jakarta. `Disepakati` berarti sudah diputuskan F
 | D-11 | Akun bisa dibuat dengan kata sandi, selain Google. Warga memakai nomor WhatsApp, sedangkan akun admin memakai nama pengguna dan kata sandi sementara | Disepakati 1 Januari 2027 | Akun admin bisa diserahkan ke Karang Taruna tanpa akun Google. Melengkapi D-10. Aturannya ada di [privasi dan keamanan](../reference/PRIVACY_SECURITY.md#kata-sandi) |
 | D-12 | Desain baru: latar putih, biru, pastel per kategori, dan dashboard pengurus yang lebih tenang | Disepakati 1 Januari 2027 | Menggantikan palet di D-05. Nilainya ada di [panduan desain](../reference/DESIGN_GUIDELINES.md) |
 | D-13 | Website punya halaman khusus pembuatnya, BBK 9 Karangturi | Disepakati 1 Januari 2027 | Halaman `/kredit` |
+| D-14 | Gambar makanan buatan AI diganti gambar vektor, dan data percobaan memakai usaha sungguhan di sekitar Jalan Usman Sadar | Disepakati 1 Januari 2027 | Data ini tidak ditayangkan sebelum dicek dan disetujui pemiliknya. Nomor telepon tidak disimpan di repository |
 
 ## Usulan teknis
 

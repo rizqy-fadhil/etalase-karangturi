@@ -18,7 +18,7 @@ const { ke, nama, ket, foto, kategori, lencana, ringkas } = Astro.props;
 ---
 
 <article class:list={['baris', { ringkas }]}>
-  <div class="foto"><FotoAtauIkon foto={foto} kategori={kategori} /></div>
+  <div class="foto"><FotoAtauIkon foto={foto} kategori={kategori} nama={nama} /></div>
   <div class="teks">
     <h2><a href={ke}>{nama}</a></h2>
     <p class="kecil">{ket}</p>
