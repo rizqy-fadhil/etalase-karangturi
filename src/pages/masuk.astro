@@ -1,43 +1,35 @@
 ---
-import { Store } from '@lucide/astro';
+import FormAkun from '../components/FormAkun.astro';
+import Isian from '../components/Isian.astro';
+import IsianSandi from '../components/IsianSandi.astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import MasukGoogle from '../components/MasukGoogle.astro';
 import Pesan from '../components/Pesan.astro';
-import Dasar from '../layouts/Dasar.astro';
+import Publik from '../layouts/Publik.astro';
 import { tujuanAman } from '../lib/google';
 
 const PESAN: Record<string, string> = {
   gagal: 'Belum berhasil masuk. Coba lagi.',
-  'belum-siap': 'Login Google belum disiapkan. Anda tetap bisa melihat dan menghubungi semua usaha.',
+  'belum-siap': 'Masuk dengan Google belum disiapkan. Pakai nomor WhatsApp dan kata sandi dulu.',
 };
 const ke = tujuanAman(Astro.url.searchParams.get('ke'), Astro.url.origin);
 if (Astro.locals.pengguna) return Astro.redirect(ke);
 
 const pesan = PESAN[Astro.url.searchParams.get('pesan') ?? ''];
-// Google menolak login dari browser di dalam aplikasi seperti Instagram.
-const dalamAplikasi = /Instagram|FBAN|FBAV|BytedanceWebview|musical_ly|Line\/|; wv\)/.test(
-  Astro.request.headers.get('user-agent') ?? '',
-);
 const pengembangan = import.meta.env.DEV && Astro.url.hostname === 'localhost';
 ---
 
-<Dasar judul="Masuk">
-  <main>
-    <Store size={48} aria-hidden="true" />
-    <h1>Masuk ke Etalase</h1>
-    <p class="redup">
-      Satu akun untuk pengunjung, mitra UMKM, dan pengurus. Tidak ada kata sandi yang perlu diingat.
-    </p>
+<Publik judul="Masuk" aktif="/akun" tanpaNav>
+  <KepalaHalaman judul="Masuk" ket="Untuk pemilik usaha dan pengurus." kembali="/akun" />
+  <div class="isi isi-sempit">
     {pesan && <Pesan jenis="galat">{pesan}</Pesan>}
-    {
-      dalamAplikasi && (
-        <Pesan jenis="galat">
-          Google tidak mengizinkan masuk dari dalam aplikasi ini. Buka menu titik tiga di pojok atas,
-          lalu pilih buka di Chrome atau browser.
-        </Pesan>
-      )
-    }
-    <a class="tombol" href={`/api/masuk/google?ke=${encodeURIComponent(ke)}`}>Lanjut dengan Google</a>
-    <a class="tombol garis" href="/">Lanjut tanpa masuk</a>
-    <p class="kecil">Data yang kami simpan dijelaskan di <a href="/privasi">kebijakan privasi</a>.</p>
+    <FormAkun jenis="masuk" api="/api/masuk/sandi" ke={ke} tombol="Masuk">
+      <Isian nama="identitas" label="Nama pengguna atau nomor WhatsApp" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength={40} />
+      <IsianSandi nama="sandi" label="Kata sandi" />
+    </FormAkun>
+    <p class="tengah"><a href="/lupa-kata-sandi">Lupa kata sandi</a></p>
+    <MasukGoogle ke={ke} teks="Masuk dengan Google" />
+    <p class="tengah">Belum punya akun? <a href={`/buat-akun?ke=${encodeURIComponent(ke)}`}>Buat akun</a></p>
     {
       pengembangan && (
         <form class="kartu" method="post" action="/api/masuk/lokal">
@@ -54,48 +46,5 @@ const pengembangan = import.meta.env.DEV && Astro.url.hostname === 'localhost';
         </form>
       )
     }
-    <footer>
-      <p class="kecil">Program KKN di Kelurahan Karangturi, Kabupaten Gresik</p>
-      <img src="/images/logo/logo-bbk9-karangturi.png" alt="Logo KKN BBK 9 Karangturi" width="657" height="339" />
-      <img src="/images/logo/lambang-kabupaten-gresik.png" alt="Lambang Kabupaten Gresik" width="407" height="384" />
-    </footer>
-  </main>
-</Dasar>
-
-<style>
-  main {
-    display: grid;
-    align-content: center;
-    gap: 14px;
-    max-width: 440px;
-    min-height: 100dvh;
-    margin: 0 auto;
-    padding: 40px 24px;
-  }
-
-  main > :global(svg) {
-    color: var(--biru);
-  }
-
-  .redup {
-    margin-bottom: 8px;
-    color: var(--redup);
-  }
-
-  footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
-    margin-top: 32px;
-  }
-
-  footer p {
-    width: 100%;
-  }
-
-  footer img {
-    width: auto;
-    height: 48px;
-  }
-</style>
+  </div>
+</Publik>

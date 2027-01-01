@@ -1,0 +1,33 @@
+---
+/** Formulir yang memuat kata sandi. Diperiksa dan dikirim oleh src/lib/klien/akun.ts. */
+interface Props {
+  jenis: 'masuk' | 'buat' | 'ganti';
+  api: string;
+  ke: string;
+  tombol: string;
+  /** Pemilik kata sandi, hanya untuk mengganti kata sandi. */
+  identitas?: string;
+}
+
+const { jenis, api, ke, tombol, identitas } = Astro.props;
+---
+
+<form method="post" data-akun={jenis} data-api={api} data-ke={ke} data-identitas={identitas} novalidate>
+  <noscript><p class="galat">Aktifkan JavaScript di browser untuk melanjutkan.</p></noscript>
+  <slot />
+  <p class="galat" role="alert" data-galat-umum hidden></p>
+  <button class="tombol lebar" type="submit">{tombol}</button>
+</form>
+
+<script>
+  import { pasangFormAkun } from '../lib/klien/akun';
+  pasangFormAkun();
+</script>
+
+<style>
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+</style>

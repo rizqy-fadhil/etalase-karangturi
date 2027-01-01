@@ -412,6 +412,14 @@ button {
   width: 100%;
 }
 
+.tengah {
+  text-align: center;
+}
+
+p > a {
+  font-weight: 600;
+}
+
 /* Kisi kartu usaha: dua kolom di HP, bertambah di layar lebar. */
 .kisi {
   display: grid;

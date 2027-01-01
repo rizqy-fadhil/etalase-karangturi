@@ -1,0 +1,21 @@
+---
+import { Check, Lock, MessageCircle } from '@lucide/astro';
+import KepalaHalaman from '../components/KepalaHalaman.astro';
+import Langkah from '../components/Langkah.astro';
+import TombolPengurus from '../components/TombolPengurus.astro';
+import Publik from '../layouts/Publik.astro';
+---
+
+<Publik judul="Lupa kata sandi" aktif="/akun" tanpaNav>
+  <KepalaHalaman judul="Lupa kata sandi?" ket="Pengurus membantu membuat kata sandi baru." kembali="/masuk" />
+  <div class="isi isi-sempit">
+    <Langkah
+      langkah={[
+        { ikon: MessageCircle, warna: 'hijau', judul: 'Hubungi pengurus', teks: 'Sebutkan nama usaha dan nomor WhatsApp yang terdaftar.' },
+        { ikon: Lock, warna: 'kuning', judul: 'Terima kata sandi sementara', teks: 'Pengurus mengirimnya ke nomor itu saja.' },
+        { ikon: Check, warna: 'langit', judul: 'Masuk, lalu ganti', teks: 'Anda diminta membuat kata sandi sendiri.' },
+      ]}
+    />
+    <TombolPengurus pesan="Halo pengurus Etalase Karangturi, saya lupa kata sandi. Nama usaha saya: " />
+  </div>
+</Publik>

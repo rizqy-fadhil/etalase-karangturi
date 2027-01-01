@@ -1,0 +1,19 @@
+---
+import { MessageCircle } from '@lucide/astro';
+import { WHATSAPP_PENGURUS } from '../lib/konstanta';
+import { tautanWhatsapp } from '../lib/format';
+
+interface Props {
+  pesan: string;
+}
+---
+
+{
+  WHATSAPP_PENGURUS ? (
+    <a class="tombol" href={tautanWhatsapp(WHATSAPP_PENGURUS, Astro.props.pesan)} target="_blank" rel="noopener">
+      <MessageCircle size={20} aria-hidden="true" /> Hubungi pengurus
+    </a>
+  ) : (
+    <p class="kartu">Temui pengurus Karang Taruna atau mahasiswa KKN BBK 9 di Kelurahan Karangturi.</p>
+  )
+}
