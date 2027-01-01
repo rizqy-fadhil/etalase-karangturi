@@ -16,6 +16,9 @@ Baseline 30 Desember 2026, Asia/Jakarta. `Disepakati` berarti sudah diputuskan F
 | D-08 | Commit memakai identitas anggota tim, tanpa atribusi alat bantu | Disepakati | Berlaku seterusnya, lihat [panduan kontribusi](../../CONTRIBUTING.md) |
 | D-09 | Teknologi memakai Astro, Cloudflare Workers, dan D1 (sebelumnya usulan A-01) | Disepakati 30 Desember 2026 | Batas CPU, foto, dan login Google tetap dibuktikan pada layanan sebenarnya di ENV-01 |
 | D-10 | Mendaftarkan dan mengubah usaha wajib masuk dengan Google. Hanya akun pemilik yang bisa mengajukan perubahan. Usaha milik orang tanpa akun Google diisi dan diubah admin. Tautan khusus dihapus | Disepakati 30 Desember 2026 | Setiap perubahan jelas asal akunnya, dan semua tetap diperiksa admin karena akun tidak membuktikan kepemilikan usaha |
+| D-11 | Akun bisa dibuat dengan kata sandi, selain Google. Warga memakai nomor WhatsApp, sedangkan akun admin memakai nama pengguna dan kata sandi sementara | Disepakati 1 Januari 2027 | Akun admin bisa diserahkan ke Karang Taruna tanpa akun Google. Melengkapi D-10. Aturannya ada di [privasi dan keamanan](../reference/PRIVACY_SECURITY.md#kata-sandi) |
+| D-12 | Desain baru: latar putih, biru, pastel per kategori, dan dashboard pengurus yang lebih tenang | Disepakati 1 Januari 2027 | Menggantikan palet di D-05. Nilainya ada di [panduan desain](../reference/DESIGN_GUIDELINES.md) |
+| D-13 | Website punya halaman khusus pembuatnya, BBK 9 Karangturi | Disepakati 1 Januari 2027 | Halaman `/kredit` |
 
 ## Usulan teknis
 
@@ -24,7 +27,7 @@ Baseline 30 Desember 2026, Asia/Jakarta. `Disepakati` berarti sudah diputuskan F
 | A-02 | Foto dikecilkan di HP lalu disimpan di database, disajikan dengan cache | Tidak perlu layanan penyimpanan terpisah | ENV-01, DATA-02 |
 | A-03 | Paling banyak 3 foto usaha dan 1 foto per produk; tanpa foto memakai ikon | Hemat kuota dan tidak menyesatkan pembeli | DATA-02, UI-04 |
 | A-05 | Usaha disembunyikan, bukan dihapus | Kesalahan pengurus bisa dibatalkan | ADM-02 |
-| A-06 | Login Google dengan daftar email admin | Tidak ada kata sandi yang harus dikelola | AUTH-01 |
+| A-06 | Login Google dengan daftar email admin | Diganti D-11, login Google tetap tersedia | AUTH-01 |
 | A-07 | Satu QR beranda untuk stiker bersama dan satu QR per usaha | Stiker tetap berlaku walau daftar usaha berubah | QR-01 |
 | A-08 | Akun layanan dimiliki akun Google proyek | Serah terima tidak bergantung pada satu mahasiswa | ENV-02, OPS-03 |
 
@@ -63,6 +66,7 @@ Usulan A-02 sampai A-07, selain A-04 yang batal karena D-10, sudah diterapkan di
 | Pengurus berganti | Website tidak terurus | Minimal dua admin, panduan singkat, dan akun milik proyek |
 | Alamat website berubah setelah QR dicetak | QR tidak berfungsi | W-05 diputuskan sebelum cetak |
 | Orang lain mendaftarkan usaha yang bukan miliknya | Data usaha dikuasai akun yang salah | Admin mengecek lewat nomor WhatsApp usaha sebelum menyetujui, dan akun dapat dilepas |
-| Pemilik tidak punya akun Google | Tidak bisa mendaftar sendiri | Tim atau pengurus mengisi lewat panel admin saat kunjungan |
+| Pemilik atau pengurus lupa kata sandi | Tidak bisa masuk | Pengurus membuatkan kata sandi sementara. Bila semua admin terkunci, pakai `npm run db:admin` |
+| Akun admin dipakai bersama | Riwayat tidak menunjukkan siapa pelakunya | Sarankan satu akun per orang, dan ganti kata sandi saat pengurus berganti |
 
 [Indeks planning](README.md) · [Beranda dokumentasi](../README.md)

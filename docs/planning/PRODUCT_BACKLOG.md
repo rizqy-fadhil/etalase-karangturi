@@ -202,7 +202,7 @@ Requirement: FR-11, FR-12. Test case: T-06, T-14, T-15.
 
 Membuat halaman untuk menambah dan mengeluarkan admin supaya pergantian pengurus tidak membutuhkan mahasiswa.
 
-- Admin dapat menambah email admin baru dan mengeluarkan admin lain.
+- Admin dapat membuat akun admin baru dengan kata sandi sementara (D-11) dan mengeluarkan admin lain.
 - Sistem menolak tindakan yang membuat jumlah admin kurang dari dua.
 - Penambahan dan pengeluaran tercatat di riwayat.
 
@@ -256,7 +256,7 @@ Requirement: FR-10. Test case: T-10, T-11.
 
 Membuat formulir untuk pemilik usaha. Tim yang membantu saat kunjungan memakai panel admin.
 
-- Pemilik wajib masuk dengan Google, dan akunnya menjadi akun pemilik setelah disetujui (D-10).
+- Pemilik wajib masuk dengan akunnya (D-11), dan akunnya menjadi akun pemilik setelah disetujui (D-10).
 - Langkah: data usaha, produk dan harga, foto dan persetujuan.
 - Isian tetap ada saat berpindah langkah, halaman dimuat ulang, atau pengiriman gagal.
 - Persetujuan tayang wajib dicentang dan waktunya disimpan.
