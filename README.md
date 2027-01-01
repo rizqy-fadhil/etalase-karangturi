@@ -106,7 +106,7 @@ etalase-karangturi/
 │   └── reference/       # Arsitektur, model data, API, desain, dan privasi
 ├── database/            # Migrasi D1, data contoh, dan pemulihan cadangan
 ├── public/images/
-│   ├── potongan/        # Potongan gambar untuk banner dan kategori
+│   ├── vektor/          # Gambar vektor untuk banner, kategori, dan usaha tanpa foto
 │   └── logo/            # Logo kelompok KKN dan lambang Kabupaten Gresik
 ├── src/                 # Kode aplikasi Astro
 ├── tests/               # Pengujian otomatis

@@ -83,7 +83,7 @@ Ikon di Figma berasal dari [Lucide](https://lucide.dev/), ukuran 24 px dengan ga
 | --- | --- | --- |
 | `public/images/logo/` | Logo kelompok KKN dan lambang Kabupaten Gresik | Jangan mengubah warna, bentuk, atau perbandingan ukuran |
 | `database/seed/foto/` | Foto produk contoh | Gambar buatan AI, hanya dipasang `npm run db:seed` di laptop dan tidak ikut ditayangkan |
-| `public/images/potongan/` | Potongan gambar untuk banner dan kategori | Gambar buatan AI, diganti atau disetujui sebelum tayang |
+| `public/images/vektor/` | Gambar vektor untuk banner, kategori, dan usaha yang belum punya foto. Pilihannya diatur di `src/lib/vektor.ts` | Digambar untuk proyek ini |
 | `public/images/tim-bbk9.webp` | Foto tim di halaman pembuat website | Hanya dengan izin orang di dalamnya |
 | `docs/assets/` | Gambar dokumentasi | Tidak ikut tayang di website |
 
