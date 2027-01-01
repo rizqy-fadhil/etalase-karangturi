@@ -97,3 +97,19 @@ test('pencarian yang sangat panjang tidak menggagalkan halaman', async ({ page }
   expect((await page.goto('/jelajahi?q=%25'))!.status()).toBe(200);
   await expect(page.getByText('Belum ada usaha yang cocok')).toBeVisible();
 });
+
+test('harga dan status kartu usaha sejajar walau panjang namanya berbeda', async ({ page }) => {
+  await page.goto('/jelajahi');
+  const kartu = await page.locator('article:has(h3)').evaluateAll((semua) =>
+    semua.map((satu) => {
+      const atas = satu.getBoundingClientRect().top;
+      const nama = satu.querySelector('h3')!;
+      return {
+        harga: Math.round(satu.querySelector('.harga')!.getBoundingClientRect().top - atas),
+        terpotong: nama.scrollHeight > nama.clientHeight + 2,
+      };
+    }),
+  );
+  expect(new Set(kartu.map((satu) => satu.harga)).size).toBe(1);
+  expect(kartu.some((satu) => satu.terpotong)).toBe(true);
+});

@@ -61,6 +61,7 @@ Satu keluarga huruf: **Plus Jakarta Sans**. Berkas huruf disajikan dari situs se
 - Tombol dan pilihan berbentuk pil, tinggi 52 px atau 44 px untuk yang ringkas.
 - Sudut foto dan panel 24 sampai 32 px, kolom isian 18 px.
 - Area sentuh minimal 44 x 44 px.
+- Kartu usaha yang berdampingan selalu sejajar: nama mendapat ruang dua baris, dan yang lebih panjang dipotong dengan tanda …
 - Dialog muncul dari bawah layar di HP.
 
 ## Navigasi

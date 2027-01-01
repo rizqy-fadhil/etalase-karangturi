@@ -26,7 +26,7 @@ Endpoint percobaannya sudah dihapus setelah diganti `POST /api/foto`. Dijalankan
 
 ## Hasil pengujian lokal
 
-Dijalankan ulang 1 Januari 2027 di Linux, Node.js 22.24, dan Chromium setelah desain baru dan akun berkata sandi dipasang: 66 test unit dan 26 test browser lulus. Baris T-22 sampai T-25 berasal dari pemeriksaan 30 Desember 2026 pada desain lama, jadi perlu diulang. Belum ada yang diuji di HP sungguhan.
+Dijalankan ulang 1 Januari 2027 di Linux, Node.js 22.24, dan Chromium setelah desain baru dan akun berkata sandi dipasang: 66 test unit dan 27 test browser lulus. Baris T-22 sampai T-25 berasal dari pemeriksaan 30 Desember 2026 pada desain lama, jadi perlu diulang. Belum ada yang diuji di HP sungguhan.
 
 | Test case | Cara | Hasil |
 | --- | --- | --- |
