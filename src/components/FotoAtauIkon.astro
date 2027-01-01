@@ -1,18 +1,19 @@
 ---
 import type { Kategori } from '../lib/konstanta';
 import { alamatFoto } from '../lib/foto';
-import IkonKategori from './IkonKategori.astro';
+import { vektorUsaha } from '../lib/vektor';
 
 interface Props {
   foto: string | null;
   kategori: Kategori;
+  /** Dipakai untuk memilih gambar yang cocok saat belum ada foto. */
+  nama?: string;
   alt?: string;
   ukuran?: 'besar' | 'kecil';
   utama?: boolean;
-  ikon?: number;
 }
 
-const { foto, kategori, alt = '', ukuran = 'kecil', utama, ikon } = Astro.props;
+const { foto, kategori, alt = '', ukuran = 'kecil', utama, nama } = Astro.props;
 ---
 
 {
@@ -26,6 +27,8 @@ const { foto, kategori, alt = '', ukuran = 'kecil', utama, ikon } = Astro.props;
       decoding="async"
     />
   ) : (
-    <IkonKategori kategori={kategori} ukuran={ikon} />
+    <span class={`ikon-kategori warna-${kategori.toLowerCase()}`}>
+      <img src={`/images/vektor/${vektorUsaha(kategori, nama)}.svg`} alt="" width="200" height="200" decoding="async" />
+    </span>
   )
 }

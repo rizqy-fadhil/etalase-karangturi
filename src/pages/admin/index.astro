@@ -47,7 +47,7 @@ const TINGGI = 105;
             {antrean.map((p) => (
               <li>
                 <a href={`/admin/pengajuan/${p.id}`}>
-                  <span class="foto"><FotoAtauIkon foto={p.isi.foto[0]} kategori={p.isi.kategori} /></span>
+                  <span class="foto"><FotoAtauIkon foto={p.isi.foto[0]} kategori={p.isi.kategori} nama={p.isi.nama} /></span>
                   <span class="teks">
                     <strong>{p.isi.nama}</strong>
                     <small>{ringkasPengajuan(p)}</small>

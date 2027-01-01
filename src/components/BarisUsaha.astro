@@ -13,7 +13,7 @@ const { ke, foto, kategori, nama } = Astro.props;
 ---
 
 <article class="baris">
-  <div class="foto"><FotoAtauIkon foto={foto} kategori={kategori} /></div>
+  <div class="foto"><FotoAtauIkon foto={foto} kategori={kategori} nama={nama} /></div>
   <div class="teks">
     <h2><a href={ke}>{nama}</a></h2>
     <slot />

@@ -560,7 +560,12 @@ p > a {
   width: 100%;
   height: 100%;
   background: var(--pastel);
-  color: var(--tinta);
+}
+
+/* Batas 200px supaya gambar tidak memenuhi halaman usaha yang lebar. */
+.ikon-kategori img {
+  width: min(74%, 200px);
+  height: auto;
 }
 
 .tombol-simpan {

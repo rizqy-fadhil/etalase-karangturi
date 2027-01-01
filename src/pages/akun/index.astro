@@ -72,7 +72,7 @@ const menu = [
           <h2>Usaha saya</h2>
           {pendaftaran.map(({ id, isi, status, catatan, dikirimPada }) => (
             <article class="milik">
-              {status !== 'ditolak' && <div class="foto"><FotoAtauIkon foto={isi.foto[0] ?? null} kategori={isi.kategori} /></div>}
+              {status !== 'ditolak' && <div class="foto"><FotoAtauIkon foto={isi.foto[0] ?? null} kategori={isi.kategori} nama={isi.nama} /></div>}
               <div class="isi-milik">
                 <h3>{isi.nama}</h3>
                 <p class="kecil">Pendaftaran dikirim {tulisTanggal(dikirimPada)}</p>
@@ -92,7 +92,7 @@ const menu = [
           ))}
           {milik.map((usaha) => (
             <article class="milik">
-              <div class="foto"><FotoAtauIkon foto={usaha.foto} kategori={usaha.kategori} /></div>
+              <div class="foto"><FotoAtauIkon foto={usaha.foto} kategori={usaha.kategori} nama={usaha.nama} /></div>
               <div class="isi-milik">
                 <h3>{usaha.nama}</h3>
                 <p class="kecil">

@@ -15,7 +15,7 @@ const { usaha, utama } = Astro.props;
 
 <article>
   <div class="foto">
-    <FotoAtauIkon foto={usaha.foto} kategori={usaha.kategori} utama={utama} ikon={36} />
+    <FotoAtauIkon foto={usaha.foto} kategori={usaha.kategori} nama={usaha.nama} utama={utama} />
   </div>
   <h3><a href={`/usaha/${usaha.slug}`}>{usaha.nama}</a></h3>
   <p class="kecil">{usaha.kategori}</p>
