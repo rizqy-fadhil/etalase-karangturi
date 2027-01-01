@@ -1,8 +1,10 @@
 // Mengisi database LOKAL dengan usaha fiktif. Jalankan: npm run db:seed
+// Dengan isi panel pengurus yang ramai untuk dilihat-lihat: npm run db:contoh
 // Nomor memakai awalan 62800 (nomor bebas pulsa), jadi bukan nomor HP siapa pun.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { sqlAdmin, sqlAkunSandi } from '../sandi.mjs';
 
 const DB_LOKAL = '00000000-0000-4000-8000-000000000001';
 const akar = fileURLToPath(new URL('../../', import.meta.url));
@@ -49,7 +51,7 @@ const waktu = new Date().toISOString();
 
 const sql = [
   'DROP TRIGGER IF EXISTS riwayat_tidak_diubah;',
-  ...['usaha_akun', 'tersimpan', 'riwayat', 'pengajuan_foto', 'pengajuan', 'usaha_foto', 'produk', 'usaha', 'foto', 'sesi', 'pengguna', 'admin', 'batas_kiriman'].map((t) => `DELETE FROM ${t};`),
+  ...['usaha_akun', 'tersimpan', 'riwayat', 'pengajuan_foto', 'pengajuan', 'usaha_foto', 'produk', 'usaha', 'foto', 'sandi', 'sesi', 'pengguna', 'admin', 'batas_kiriman'].map((t) => `DELETE FROM ${t};`),
   `CREATE TRIGGER riwayat_tidak_diubah BEFORE UPDATE ON riwayat BEGIN SELECT RAISE(ABORT, 'riwayat tidak boleh diubah'); END;`,
   masuk('admin', { id: id('9000', 1), identitas: 'admin1@contoh.id', nama: 'Admin Satu', dibuat_pada: waktu }),
   masuk('admin', { id: id('9000', 2), identitas: 'admin2@contoh.id', nama: 'Admin Dua', dibuat_pada: waktu }),
@@ -75,6 +77,62 @@ USAHA.forEach((u, i) => {
   u.produk.forEach(([nama, harga, f, satuan], urutan) =>
     sql.push(masuk('produk', { usaha_id, urutan, nama, harga, satuan, foto_id: f ? nomorFoto.get(`produk/${f}`) : null })));
 });
+
+if (process.argv.includes('--ramai')) {
+  const lalu = (menit) => new Date(Date.now() - menit * 60_000).toISOString();
+  const jam = 60;
+  const hari = 24 * jam;
+  const SATU = 'Admin Satu (admin1@contoh.id)';
+  const DUA = 'Admin Dua (admin2@contoh.id)';
+  const isi = (u, ubah = {}) => ({
+    nama: u.nama, kategori: u.kategori, alamat: u.alamat, whatsapp: '628000000090', deskripsi: u.deskripsi, jamBuka: u.jam,
+    metodeBayar: u.bayar, titikMaps: null, instagram: u.ig ?? null, tiktok: null, namaPemilik: 'Pemilik Contoh',
+    foto: u.foto.map((f) => nomorFoto.get(`usaha/${f}`)),
+    produk: u.produk.map(([nama, harga, f, satuan]) => ({ nama, harga, satuan: satuan ?? null, fotoId: f ? nomorFoto.get(`produk/${f}`) : null })),
+    ...ubah,
+  });
+  const riwayat = (pelaku, tindakan, n, menit, teks) =>
+    masuk('riwayat', { pelaku, tindakan, usaha_id: id('a000', n + 1), judul: USAHA[n].nama, sesudah: teks && JSON.stringify({ teks }), waktu: lalu(menit) });
+  const ajukan = (n, baru, dasar, lain) => {
+    const nomor = id('b000', n);
+    sql.push(masuk('pengajuan', { id: nomor, jenis: dasar ? 'perubahan' : 'pendaftaran', isi: JSON.stringify(baru),
+      dasar: dasar && JSON.stringify(dasar), status: 'menunggu', ...lain }));
+    for (const f of new Set([...baru.foto, ...baru.produk.flatMap((p) => p.fotoId ?? [])])) {
+      sql.push(masuk('pengajuan_foto', { pengajuan_id: nomor, foto_id: f }));
+    }
+  };
+
+  // Mulai tayang dalam tujuh hari terakhir: 2, 0, 1, 3, 1, 1.
+  [6, 6, 4, 3, 3, 3, 2, 1].forEach((h, n) => sql.push(riwayat(n % 2 ? DUA : SATU, n % 3 ? 'tambah' : 'setujui_pendaftaran', n, h * hari)));
+  sql.push(
+    riwayat(DUA, 'ubah', 6, 26 * jam, 'Alamat'),
+    riwayat(DUA, 'minta_perbaikan', 2, 3 * jam, 'Foto kurang terang. Mohon kirim foto yang lebih jelas.'),
+    riwayat(SATU, 'sembunyikan', 5, 50),
+    `UPDATE usaha SET status = 'disembunyikan' WHERE id = ${q(id('a000', 6))};`,
+  );
+
+  const warga = { identitas: '628000000090', nama: 'Pemilik Contoh' };
+  const bandeng = { nama: 'Bandeng Asap Pesisir', kategori: 'Makanan', alamat: 'RT 05/RW 02, Karangturi', deskripsi: 'Bandeng asap dengan kayu kelapa.',
+    jam: setiap('08:00', '16:00'), bayar: ['Tunai'], foto: ['ikan-asap'], produk: [['Bandeng asap', 45000, 'ikan-asap', 'ekor']] };
+  const kue = { nama: 'Jajanan Pasar Melati', kategori: 'Camilan', alamat: 'RT 03/RW 01, Karangturi', deskripsi: null,
+    jam: null, bayar: ['Tunai', 'QRIS'], foto: ['pudak'], produk: [['Pudak kecil', 3000, 'pudak'], ['Jubung', 4000]] };
+  ajukan(1, isi(bandeng), null, { identitas: warga.identitas, dikirim_pada: lalu(26 * jam) });
+  ajukan(2, isi(USAHA[1], { jamBuka: setiap('14:00', '00:30'), deskripsi: 'Kopi susu gula aren, kopi tubruk, dan minuman dingin.', metodeBayar: ['Tunai', 'QRIS', 'Transfer'] }),
+    isi(USAHA[1]), { usaha_id: id('a000', 2), identitas: 'warga@contoh.id', dikirim_pada: lalu(3 * jam) });
+  ajukan(3, isi(kue), null, { identitas: 'warga@contoh.id', dikirim_pada: lalu(jam) });
+  ajukan(4, isi(USAHA[4], { jamBuka: setiap('10:00', '17:00') }), isi(USAHA[4]), { usaha_id: id('a000', 5), identitas: warga.identitas, dikirim_pada: lalu(20) });
+  ajukan(5, isi(USAHA[2]), isi(USAHA[2], { deskripsi: 'Pudak buatan rumah.' }), { usaha_id: id('a000', 3), identitas: warga.identitas,
+    status: 'perlu_perbaikan', catatan: 'Foto kurang terang. Mohon kirim foto yang lebih jelas.', dikirim_pada: lalu(5 * jam), diputuskan_pada: lalu(3 * jam) });
+
+  const kt = { identitas: 'karangtaruna', nama: 'Karang Taruna' };
+  sql.push(
+    sqlAdmin(kt),
+    ...sqlAkunSandi({ ...kt, sandi: 'contoh-pudak-senja' }),
+    ...sqlAkunSandi({ ...warga, sandi: 'contoh-pudak-senja' }),
+    ...[3, 5].map((n) => masuk('usaha_akun', { usaha_id: id('a000', n), identitas: warga.identitas, dibuat_pada: lalu(hari) })),
+    masuk('usaha_akun', { usaha_id: id('a000', 2), identitas: 'warga@contoh.id', dibuat_pada: lalu(hari) }),
+  );
+}
 
 const folder = `${akar}.cloudflare/seed`;
 rmSync(folder, { recursive: true, force: true });

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { sqlAkunSandi, turunkan } from '../database/sandi.mjs';
 import { buatAkun, gantiSandi, masukSandi, perintahAkunSandi } from '../src/lib/data/sandi';
 import { bacaSesi } from '../src/lib/data/sesi';
 import { Bentrok } from '../src/lib/data/umum';
@@ -19,6 +20,15 @@ describe('identitas', () => {
     expect(rapikanIdentitas(' KarangTaruna ')).toBe('karangtaruna');
     for (const teks of ['', 'a b', 'ab', '1abc', 'a@contoh.id', '12345']) expect(rapikanIdentitas(teks)).toBeNull();
     expect(tulisIdentitas(NOMOR)).toBe('0800-0000-001');
+  });
+});
+
+describe('kata sandi dari laptop', () => {
+  it('bisa dipakai masuk di website', async () => {
+    const [sandi, identitas] = ['pudak senja enak', 'karangtaruna'];
+    expect(turunkan(sandi, identitas)).toBe(await turunkanKunci(sandi, identitas));
+    await db.batch(sqlAkunSandi({ identitas, nama: "Karang 'Taruna'", sandi, sementaraHari: 7 }).map((sql) => db.prepare(sql)));
+    expect(await masukSandi(db, identitas, await turunkanKunci(sandi, identitas))).toMatchObject({ sementara: true });
   });
 });
 

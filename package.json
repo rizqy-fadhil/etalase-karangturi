@@ -18,6 +18,8 @@
     "db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local --dir database/migrations",
     "build:uji": "astro build --mode uji",
     "db:seed": "node database/seed/contoh.mjs",
+    "db:contoh": "node database/seed/contoh.mjs --ramai",
+    "db:admin": "node database/sandi-admin.mjs",
     "db:pulihkan": "node database/pulihkan.mjs"
   },
   "dependencies": {
