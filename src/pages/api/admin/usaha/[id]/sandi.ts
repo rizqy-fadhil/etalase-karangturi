@@ -18,6 +18,7 @@ export const POST: APIRoute = async ({ locals, params, request, url }) => {
     const usaha = await sandiPemilik(env.DB, locals.admin!, params.id!, { identitas, kunci });
     if (!usaha) return galat('TIDAK_DITEMUKAN', 'Usaha tidak ditemukan.');
     return Response.json({
+      judul: `Akun pemilik ${usaha.nama} siap dipakai`,
       kirim: siapKirim(identitas, PESAN.sandi(usaha.nama, tulisWhatsapp(identitas), `${url.origin}/masuk`)),
     });
   } catch (sebab) {

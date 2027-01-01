@@ -68,7 +68,8 @@ const { aktif, tanpaNav, admin, ...dasar } = Astro.props;
 
   @media (min-width: 1024px) {
     main.panel {
-      margin-left: 248px;
+      --samping: 248px;
+      margin-left: var(--samping);
       padding-bottom: 44px;
     }
 

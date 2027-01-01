@@ -1,6 +1,7 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import { ChevronLeft } from '@lucide/astro';
+import AkunSiap from '../components/AkunSiap.astro';
 import SiapKirim from '../components/SiapKirim.astro';
 import Publik from './Publik.astro';
 
@@ -34,6 +35,7 @@ const { judul, ket, kembali, lebar, ...lain } = Astro.props;
   </div>
   <slot name="bawah" />
   <SiapKirim />
+  <AkunSiap />
   <p class="kabar" role="status" data-kabar hidden></p>
 </Publik>
 
@@ -82,7 +84,7 @@ const { judul, ket, kembali, lebar, ...lain } = Astro.props;
 
   .kabar {
     position: fixed;
-    inset: auto 16px calc(96px + env(safe-area-inset-bottom));
+    inset: auto 16px calc(96px + env(safe-area-inset-bottom)) calc(16px + var(--samping, 0px));
     z-index: 30;
     max-width: 480px;
     margin: 0 auto;
