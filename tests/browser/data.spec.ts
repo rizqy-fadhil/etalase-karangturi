@@ -30,7 +30,7 @@ test('cadangan lengkap memuat foto dan riwayat', async ({ page }) => {
 test('QR menuju alamat yang tepat dan lembar cetak muat (T-23)', async ({ page }) => {
   await masuk(page, 'admin1@contoh.id', '/admin/umkm');
   await page.getByRole('link', { name: 'Krawu Pojok' }).click();
-  await page.getByRole('link', { name: 'QR usaha' }).click();
+  await page.getByRole('link', { name: 'Cetak QR' }).click();
   await expect(page.getByText('http://localhost:4321/usaha/krawu-pojok')).toBeVisible();
   await page.getByRole('link', { name: 'Cetak stiker A6' }).click();
   await expect(page.getByRole('heading', { name: 'Krawu Pojok' })).toBeVisible();

@@ -15,9 +15,9 @@ test('dari pendaftaran, perbaikan, tayang, sampai ubah harga (T-08 sampai T-11)'
 
   // Tanpa akun, halaman hanya menjelaskan dan mengajak masuk.
   await page.goto('/daftar');
-  await expect(page.getByText('Tidak punya akun Google?')).toBeVisible();
+  await expect(page.getByText('Ingin dibantu?')).toBeVisible();
   await expect(page.locator('form[data-form-usaha]')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Masuk dengan Google' })).toHaveAttribute('href', '/masuk?ke=/daftar');
+  await expect(page.getByRole('link', { name: 'Sudah punya akun' })).toHaveAttribute('href', '/masuk?ke=/daftar');
   await masuk(page, 'pemilik@contoh.id', '/daftar');
   await page.locator('form[data-siap]').waitFor();
   await page.getByRole('button', { name: 'Lanjut' }).click();
@@ -53,8 +53,8 @@ test('dari pendaftaran, perbaikan, tayang, sampai ubah harga (T-08 sampai T-11)'
   await expect(page.getByText('Belum terkirim. Periksa internet')).toBeVisible();
   await page.unroute('**/api/pengajuan');
   await page.getByRole('button', { name: 'Kirim pendaftaran' }).click();
-  await expect(page.getByRole('heading', { name: 'Pendaftaran terkirim' })).toBeVisible();
-  await expect(page.getByText('Bandeng Uji sudah masuk')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Terkirim, terima kasih!' })).toBeVisible();
+  await expect(page.getByText('memeriksa isian dan foto Bandeng Uji')).toBeVisible();
   expect((await page.request.get('/usaha/bandeng-uji')).status()).toBe(404);
 
   // Pengurus meminta perbaikan.
@@ -71,7 +71,7 @@ test('dari pendaftaran, perbaikan, tayang, sampai ubah harga (T-08 sampai T-11)'
 
   await page.goto('/akun');
   await expect(page.getByText('Perlu diperbaiki')).toBeVisible();
-  await page.getByRole('link', { name: 'Bandeng Uji' }).click();
+  await page.getByRole('link', { name: 'Ubah data Bandeng Uji' }).click();
   await expect(page).toHaveURL(/\/akun\/pendaftaran\//);
   const perbaikan = new URL(page.url()).pathname;
   await expect(page.getByText('Tambahkan harga suwir.')).toBeVisible();
@@ -96,7 +96,7 @@ test('dari pendaftaran, perbaikan, tayang, sampai ubah harga (T-08 sampai T-11)'
 
   // Pendaftar langsung menjadi pemilik. Harga lama tetap tampil sampai perubahannya disetujui.
   await page.goto('/akun');
-  await page.getByRole('link', { name: 'Bandeng Uji' }).click();
+  await page.getByRole('link', { name: 'Ubah data Bandeng Uji' }).click();
   await expect(page).toHaveURL(/\/akun\/usaha\//);
   await page.locator('form[data-siap]').waitFor();
   await page.getByLabel('Harga').first().fill('47000');
@@ -142,7 +142,7 @@ test('hanya akun pemilik yang bisa mengirim data usaha (T-09)', async ({ page, b
 test('kiriman berulang dari satu akun dibatasi (T-26)', async ({ page }) => {
   const asal = { origin: 'http://localhost:4321' };
   await masuk(page, 'berulang@contoh.id', '/akun');
-  await page.getByRole('heading', { name: 'berulang' }).waitFor();
+  await page.getByRole('heading', { name: 'Halo, berulang' }).waitFor();
   const foto = await berkasFoto(page, 100, 100);
   const isiFoto = foto.buffer.toString('base64');
   const { id } = (await (
