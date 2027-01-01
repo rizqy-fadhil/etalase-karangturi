@@ -69,8 +69,12 @@ import Admin from '../../layouts/Admin.astro';
       margin: 16mm;
     }
 
-    body:has(.panduan) :is(nav, header a, [data-cetak]) {
-      display: none;
+    body:has(.panduan) :is(nav, [aria-label='Kembali'], [data-cetak]) {
+      display: none !important;
+    }
+
+    body:has(.panduan) :is(main, main > div) {
+      padding: 0 !important;
     }
 
     body {
@@ -80,6 +84,7 @@ import Admin from '../../layouts/Admin.astro';
     .panduan.kartu {
       display: block;
       padding: 0;
+      background: none;
       box-shadow: none;
       font-size: 11pt;
     }
@@ -89,6 +94,10 @@ import Admin from '../../layouts/Admin.astro';
       break-after: avoid;
     }
 
+    .panduan > p:not(:has(img)) {
+      margin: 2mm 0;
+    }
+
     .panduan p:has(img) {
       float: right;
       margin: 0 0 4mm 6mm;
@@ -96,7 +105,7 @@ import Admin from '../../layouts/Admin.astro';
     }
 
     .panduan img {
-      width: 42mm;
+      width: 38mm;
     }
 
     .panduan h2:has(+ p > img) {
@@ -104,7 +113,7 @@ import Admin from '../../layouts/Admin.astro';
     }
 
     /* Gambar yang mengapung tidak boleh terpotong ke halaman berikutnya. */
-    .panduan h2:is(:nth-of-type(3), :nth-of-type(5)) {
+    .panduan h2:is(:nth-of-type(3), :nth-of-type(6), :nth-of-type(8)) {
       break-before: page;
     }
 
